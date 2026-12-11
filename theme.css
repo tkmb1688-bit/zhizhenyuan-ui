@@ -91,6 +91,17 @@
   --ease-state: 120ms ease-out;
   --ease-enter: 240ms cubic-bezier(0.2, 0, 0, 1);
   --ease-exit:  150ms cubic-bezier(0.3, 0, 1, 1);
+
+  /* ---------- 深色沉浸页（启动页 001、客服页 049）：与调色后的整屏插画/照片无缝衔接 ---------- */
+  --bg-deep:                 #0A2055;  /* 深藏蓝底，取样自启动图顶部 */
+  --bg-deep-bar:             #071841;  /* 深色页底部导航栏 */
+  --text-on-deep-secondary:  #AEBBD6;  /* 深底上的次要文字 */
+  --text-on-deep-muted:      #7E8CAD;  /* 深底上的未选中 Tab */
+  --divider-on-deep:         rgba(255, 255, 255, 0.14);
+  --primary-bright:          #2F6FD6;  /* 深底上主按钮的亮端 */
+  --gradient-cta-on-deep:    linear-gradient(to right, var(--primary-bright), var(--primary-start));
+  --gradient-fade-to-deep:   linear-gradient(to bottom, rgba(10, 32, 85, 0), var(--bg-deep) 92%);
+  --shadow-glow-on-deep:     0 8px 22px -6px rgba(47, 111, 214, 0.6);
 }
 
 /* ==================== 基础重置 ==================== */

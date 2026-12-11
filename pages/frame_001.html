@@ -7,15 +7,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
 <link rel="stylesheet" href="../theme.css">
 <style>
-  .phone { height: 844px; background: var(--bg-page); cursor: pointer; }
-  .splash-logo { position: absolute; left: 132px; top: 96px; width: 107px; height: 118px; }
-  .splash-hero { position: absolute; left: 0; top: 219px; width: 390px; height: 543px; }
+  .phone { height: 844px; background: var(--bg-deep); cursor: pointer; }
+  /* 整屏启动图：原版画面整张调色，Logo 与插画为同一张图，位置与原版一致 */
+  .splash-full { position: absolute; inset: 0; width: 390px; height: 844px; object-fit: cover; }
 </style>
 </head>
 <body>
 <div class="phone" data-href="frame_002.html">
-  <img class="img splash-logo" src="../assets/f001_logo.png" alt="品牌 Logo">
-  <img class="img splash-hero" src="../assets/f001_hero.png" alt="机器人与购物车插画">
+  <img class="splash-full" src="../assets/f001_splash.png" alt="智臻源品牌 Logo 与机器人购物车插画">
 </div>
 <script src="../interaction.js"></script>
 </body>
