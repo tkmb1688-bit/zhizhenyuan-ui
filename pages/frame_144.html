@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>144 无忧易贷</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { min-height: 845px; background: linear-gradient(to bottom, var(--primary-start), var(--primary) 150px, var(--primary-hover) 242px, var(--bg-page) 242px); }
+  .head { position: relative; height: 108px; }
+  .head .illus { position: absolute; left: 225px; top: 29px; width: 160px; height: 112px; }
+  .head .statusbar, .head .navbar { position: relative; z-index: 1; }
+  .navbar .title { color: var(--on-primary); }
+  .navbar .back-btn { background: var(--surface-glass-20); }
+  .navbar .right { right: 14px; color: var(--on-primary); }
+  .navbar .right .ms { font-size: 28px; }
+  .quota { position: relative; z-index: 1; margin: 0 17px; height: 113px; border-radius: var(--radius-md); background: var(--surface-glass-15); border: 1px solid var(--on-primary-25); color: var(--on-primary); padding: 14px 16px 0; }
+  .quota .k { font: 400 14px/20px var(--font-body); color: var(--on-primary-90); }
+  .quota .v { font: 700 25px/34px var(--font-display); font-variant-numeric: tabular-nums; }
+  .quota .sub { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; padding: 0 16px; border-top: 1px solid var(--on-primary-20); font: 400 11.5px/30px var(--font-body); color: var(--on-primary-80); }
+  .quota .sub b { font-weight: 600; color: var(--on-primary); }
+  .panel { margin-top: 21px; padding: 15px 17px 30px; }
+  .loan { height: 152px; padding: 13px 12.5px 0; border-color: var(--border-outline); }
+  .loan .t { font: 600 14.5px/18px var(--font-display); color: var(--text-primary); }
+  .loan .ipt { margin-top: 14px; height: 50px; border-radius: var(--radius); background: var(--bg-page-secondary); display: flex; align-items: center; padding: 0 13px; }
+  .loan .ipt input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0; font: 400 20px/28px var(--font-display); color: var(--text-primary); }
+  .loan .ipt input::placeholder { color: var(--text-muted); }
+  .loan .ipt input:focus { outline: none; }
+  .loan .ipt span { font: 500 13.5px/1 var(--font-body); color: var(--text-primary); }
+  .loan .h1 { margin-top: 11px; font: 400 12px/18px var(--font-body); color: var(--text-muted); }
+  .loan .h2 { font: 500 12px/18px var(--font-body); color: var(--primary); }
+  .apply { display: block; margin-top: 10px; height: 49px; text-align: center; font: 600 15px/49px var(--font-body); }
+  .due { padding: 0 12.5px; }
+  .due .row1 { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; }
+  .due .k { font: 500 15px/20px var(--font-display); color: var(--text-primary); }
+  .due .v { margin-top: 5px; font: 500 25px/32px var(--font-display); color: var(--text-price); font-variant-numeric: tabular-nums; }
+  .due .pay { width: 83px; height: 33px; text-align: center; font: 600 14px/33px var(--font-body); margin-top: 4px; }
+  .line { margin-top: 13px; border-top: 1px solid var(--divider-soft); }
+  .row2 { display: flex; align-items: center; justify-content: space-between; height: 33px; padding: 0 12.5px; }
+  .row2 span { font: 400 13px/1 var(--font-body); color: var(--text-secondary); }
+  .row2 a { height: 24px; padding: 0 6px 0 12px; display: inline-flex; align-items: center; gap: 2px; font: 500 12px/1 var(--font-body); }
+  .row2 a .ms { font-size: 14px; }
+  .tips { margin-top: 10px; padding: 12px 12.5px 14px; }
+  .tips .t { font: 400 13.5px/20px var(--font-body); color: var(--text-secondary); }
+  .tips p { margin: 6px 0 0; font: 400 15px/18.75px var(--font-body); color: var(--text-secondary); text-align: justify; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="head">
+    <img class="illus" src="../assets/f134_illus.png" alt="插画">
+    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <div class="navbar">
+      <span class="left"><a class="back-btn" href="frame_071.html" data-back="frame_071.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
+      <span class="title">无忧易贷</span>
+      <span class="right"><a href="frame_145.html" aria-label="贷款记录"><span class="ms">description</span></a></span>
+    </div>
+  </div>
+
+  <div class="quota">
+    <div class="k">当前可贷金额(USDT)</div>
+    <div class="v">884,573</div>
+    <div class="sub">已贷金额(USDT) <b>325434</b></div>
+  </div>
+
+  <section class="panel">
+    <div class="card loan">
+      <div class="t">贷款金额</div>
+      <label class="ipt"><input type="text" placeholder="0"><span>USDT</span></label>
+      <div class="h1">金额范围 200-50000 USDT</div>
+      <div class="h2">三星会员投资8.8折 | 实际支付 880 USDT</div>
+    </div>
+    <a class="btn-primary apply" href="frame_147.html">申请贷款</a>
+
+    <div class="due">
+      <div class="row1">
+        <div><div class="k">待还金额(USDT)</div><div class="v">1605344.42</div></div>
+        <a class="btn-primary pay" href="frame_149.html">申请还款</a>
+      </div>
+    </div>
+    <div class="line"></div>
+    <div class="row2"><span>已还金额 200 USDT</span><a class="btn-outline" href="frame_150.html">还款记录 <span class="ms">chevron_right</span></a></div>
+
+    <div class="card tips">
+      <div class="t">温馨提示：</div>
+      <p>投资项目或者认购股权套餐获得的授信额度，单次最低申请借贷额度为3000USDT，申请通过的贷款资金会直接进入投资金额。该贷款无担保无利息，还款期限为一年，借贷金额到期后会生成一个待还款金额，请务必联系客服及时还款，否则届时您的提现和转账等相关功能将暂时冻结。</p>
+    </div>
+  </section>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>180 商品详情页（底部栏吸底固定态）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { display: flex; flex-direction: column; height: 844px; min-height: 0; }
+  .scroll { flex: 1; overflow: hidden; }
+  .statusbar { background: var(--surface); }
+  .hero { position: relative; height: 389px; background: var(--surface-muted); }
+  .hero .back-btn { position: absolute; top: 10px; left: 12px; }
+  .info { background: var(--surface); padding: 16px 16px 20px; border-bottom: 1px solid var(--border); border-radius: 0 0 var(--radius-md) var(--radius-md); }
+  .info h1 { margin: 0; font: 600 16px/24px var(--font-display); color: var(--text-primary); }
+  .info .price { margin-top: 10px; font: 700 22px/30px var(--font-display); color: var(--text-price); font-variant-numeric: tabular-nums; }
+  .qty { margin-top: 10px; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+         padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+  .qty .label { font-weight: 500; color: var(--text-primary); }
+  .stepper { display: flex; align-items: center; gap: 22px; }
+  .stepper button { width: 24px; height: 24px; border-radius: var(--radius-sm); background: var(--bg-page-secondary); color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center; }
+  .stepper button .ms { font-size: 16px; }
+  .stepper [data-step-value] { font: 600 14px/1 var(--font-mono); color: var(--text-primary); min-width: 10px; text-align: center; }
+  .rules { margin-top: 10px; background: var(--surface); border-top: 1px solid var(--border); padding: 16px; }
+  .rules h2 { margin: 0 0 8px; font: 600 16px/24px var(--font-display); color: var(--text-primary); }
+  .rules p { margin: 0 0 6px; font: 500 13px/20px var(--font-body); color: var(--text-secondary); }
+  .bar { background: var(--surface); border-top: 1px solid var(--border-bar); padding: 10px 20px 36px; display: flex; align-items: center; gap: 18px; }
+  .bar .side { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--text-secondary); font-size: 10px; line-height: 14px; }
+  .bar .side .ms { font-size: 21px; }
+  .bar .side.is-on .ms { color: var(--error); font-variation-settings: "FILL" 1; }
+  .bar .buy { flex: 1; height: 48px; margin-left: 12px; font: 500 16px/48px var(--font-body); text-align: center; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="scroll">
+    <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+
+    <div class="hero">
+      <img class="img-cover" src="../assets/f180_product.png" alt="商品主图">
+      <a class="back-btn" href="frame_176.html" data-back="frame_176.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+    </div>
+
+    <section class="info">
+      <h1>荣耀X50 智能手机5G 全球首款瑞士SGS整机五星抗跌耐摔</h1>
+      <div class="price">268 USDT</div>
+    </section>
+
+    <section class="qty">
+      <span class="label">购买/兑换数量</span>
+      <div class="stepper" data-stepper>
+        <button type="button" data-step="-1" aria-label="减少"><span class="ms">remove</span></button>
+        <span data-step-value>1</span>
+        <button type="button" data-step="1" aria-label="增加"><span class="ms">add</span></button>
+      </div>
+    </section>
+
+    <section class="rules">
+      <h2>兑换规则</h2>
+      <p>1. 平台正式会员均可参与积分兑换商品活动</p>
+      <p>2.兑换订单的审核结果或者物流信息请在约定时间后关注积分页面的兑换记录</p>
+      <p>3.兑换订单24小时内完成审核，兑换失败会显示原因</p>
+    </section>
+  </div>
+
+  <div class="bar">
+    <button type="button" class="side" data-toggle><span class="ms">favorite</span>收藏</button>
+    <a class="side" href="frame_187.html"><span class="ms">shopping_cart</span>加购物车</a>
+    <a class="btn-primary buy" href="frame_182.html">立即购买</a>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

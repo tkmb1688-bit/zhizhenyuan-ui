@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智臻源商城 UI · 开发交付</title>
+<meta name="claude:search" content="一个仿 Figma 开发模式的移动端 UI 交付浏览器，收录 229 个手机画板。左侧是画板列表，中间可以在画布总览和可点击原型之间切换，右侧检查面板列出每页的交互跳转、HTML 源码、切图素材和设计令牌。开发者可以复制代码和颜色变量直接开发。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* VOICE  冷静、工具感，像设计软件的开发模式，不抢画板的戏
+   IDEA   Figma 的开发交付视图：图层列表 + 画布 + 检查面板
+   PICTURE 画布中央的手机画板本身就是主图
+   COLOUR  沿用原型的 theme.css：浅灰画布、白色面板、海军蓝选中、香槟金点缀
+   TYPE    Commissioner 正文，Spline Sans Mono 代码与数值；LAYOUT 三栏，窄屏下面板可收起 */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg-page);color:var(--text-primary);font:14px/1.5 var(--font-body,'Commissioner'),'Microsoft YaHei',sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{display:grid;grid-template-rows:52px minmax(0,1fr);height:100vh}
+/* 顶栏 */
+.bar{display:flex;align-items:center;gap:12px;padding:0 12px;background:var(--surface);border-bottom:1px solid var(--border)}
+.logo{width:30px;height:30px;border-radius:var(--radius);background:var(--gradient-primary);color:var(--on-primary);display:grid;place-items:center;flex:none}
+.logo .ms{font-size:18px}
+.file{display:flex;flex-direction:column;line-height:1.2}
+.file b{font-size:14px}.file small{color:var(--text-muted);font-size:12px}
+.modes{margin:0 auto;display:flex;background:var(--bg-page-secondary);border-radius:var(--radius);padding:3px;gap:2px}
+.modes button{border:0;background:none;padding:6px 14px;border-radius:6px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);min-height:32px}
+.modes button .ms{font-size:18px}
+.modes button.on{background:var(--surface);color:var(--primary);box-shadow:var(--shadow-sm);font-weight:600}
+.tool{border:1px solid var(--border-outline);background:var(--surface);border-radius:var(--radius);padding:6px 12px;font-size:13px;display:flex;align-items:center;gap:6px;min-height:34px;text-decoration:none;color:var(--text-primary)}
+.tool .ms{font-size:18px}
+.tool.pri{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+/* 三栏 */
+.main{display:grid;grid-template-columns:260px minmax(0,1fr) 340px;min-height:0}
+.side,.insp{background:var(--surface);min-height:0;display:flex;flex-direction:column}
+.side{border-right:1px solid var(--border)}
+.insp{border-left:1px solid var(--border)}
+.side .q{margin:10px;position:relative}
+.side .q .ms{position:absolute;left:10px;top:8px;font-size:18px;color:var(--text-muted)}
+.side input{width:100%;height:36px;border:1px solid var(--border-control);border-radius:var(--radius);padding:0 10px 0 34px;font-size:14px;background:var(--bg-page);color:var(--text-primary)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.tree{overflow:auto;flex:1;padding:0 6px 20px}
+.grp>button{width:100%;border:0;background:none;display:flex;align-items:center;gap:4px;padding:8px 6px;font-size:12px;font-weight:600;color:var(--text-secondary);text-align:left}
+.grp>button .ms{font-size:18px;transition:transform .15s}
+.grp.shut>button .ms{transform:rotate(-90deg)}.grp.shut ul{display:none}
+.grp>button span.c{margin-left:auto;color:var(--text-muted);font-weight:400}
+.tree ul{list-style:none;margin:0;padding:0}
+.tree li a{display:flex;gap:8px;padding:5px 8px 5px 26px;border-radius:6px;color:var(--text-primary);text-decoration:none;font-size:13px;line-height:1.35}
+.tree li a i{font-style:normal;color:var(--text-muted);font-family:'Spline Sans Mono',monospace;font-size:12px;flex:none;padding-top:1px}
+.tree li a:hover{background:var(--bg-page-secondary)}
+.tree li a.on{background:var(--surface-tinted);color:var(--on-surface-tinted);font-weight:600}
+.tree li a.on i{color:var(--primary)}
+/* 画布 */
+.canvas{position:relative;overflow:auto;background-color:var(--bg-page-secondary);background-image:radial-gradient(color-mix(in srgb,var(--text-muted) 35%,transparent) 1px,transparent 1px);background-size:20px 20px}
+.board{display:none;padding:28px 32px 60px}
+.board.show{display:block}
+.board h3{margin:8px 0 14px;font-size:13px;color:var(--text-secondary);font-weight:600}
+.board .row{display:flex;flex-wrap:wrap;gap:28px 22px;margin-bottom:34px}
+.fr{width:195px;cursor:pointer}
+.fr .lb{font-size:12px;color:var(--text-secondary);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr .lb b{color:var(--text-muted);font-family:'Spline Sans Mono',monospace;font-weight:500;margin-right:4px}
+.fr .sc{position:relative;width:195px;height:422px;overflow:hidden;background:var(--surface);border-radius:4px;box-shadow:var(--shadow-card);outline:2px solid transparent;outline-offset:2px}
+.fr .sc iframe{width:390px;height:844px;border:0;transform:scale(.5);transform-origin:0 0;pointer-events:none}
+.fr .sc::after{content:"";position:absolute;inset:0}
+.fr.on .sc{outline-color:var(--primary)}
+.fr.on .lb{color:var(--primary);font-weight:600}
+.fr:hover .sc{outline-color:color-mix(in srgb,var(--primary) 45%,transparent)}
+.single{display:none;min-height:100%;padding:20px 20px 40px;flex-direction:column;align-items:center}
+.single.show{display:flex}
+.sbar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+.sbar .nm{font-weight:600;font-size:14px;max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar .nm b{color:var(--primary);font-family:'Spline Sans Mono',monospace;margin-right:6px}
+.ib{width:34px;height:34px;border:1px solid var(--border-outline);background:var(--surface);border-radius:var(--radius);display:grid;place-items:center}
+.ib .ms{font-size:20px}
+.zoom{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--text-secondary);min-width:44px;text-align:center}
+.dev{width:390px;height:844px;flex:none;transform-origin:top center;background:var(--surface);border-radius:6px;box-shadow:var(--shadow-pop);overflow:hidden}
+.dev iframe{width:390px;height:844px;border:0;display:block}
+.hint{font-size:12px;color:var(--text-muted);margin-top:10px;text-align:center}
+/* 检查面板 */
+.tabs{display:flex;border-bottom:1px solid var(--border);padding:0 8px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 10px;font-size:13px;color:var(--text-secondary);border-bottom:2px solid transparent;flex:none}
+.tabs button.on{color:var(--primary);border-bottom-color:var(--primary);font-weight:600}
+.pane{overflow:auto;flex:1;padding:14px 16px 30px}
+.sec{margin-bottom:18px}
+.sec h4{margin:0 0 8px;font-size:12px;color:var(--text-muted);font-weight:600}
+.kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 10px;font-size:13px}
+.kv dt{color:var(--text-secondary)}.kv dd{margin:0;overflow-wrap:anywhere}
+.mono{font-family:'Spline Sans Mono',monospace;font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--radius-full);background:var(--surface-tinted);color:var(--on-surface-tinted);font-size:12px;margin:0 4px 4px 0;border:0;text-decoration:none}
+.lk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:8px 0;border-bottom:1px solid var(--divider-soft);font-size:13px}
+.lk .t{background:var(--accent-soft);color:var(--on-accent-soft);border-radius:var(--radius-sm);padding:0 6px;justify-self:start}
+.lk .k{color:var(--text-muted);font-size:12px}
+.lk button{grid-column:1/-1;justify-self:start;border:0;background:none;padding:0;color:var(--primary);text-align:left;font-size:12px}
+.empty{color:var(--text-muted);font-size:13px;padding:8px 0}
+pre{margin:0;background:var(--bg-page);border:1px solid var(--border);border-radius:var(--radius);padding:12px;font:12px/1.55 'Spline Sans Mono',monospace;white-space:pre;overflow:auto;max-height:60vh;color:var(--text-primary)}
+.cp{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.ag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ag a{display:block;border:1px solid var(--border);border-radius:var(--radius);padding:6px;text-decoration:none;color:var(--text-secondary);font-size:11px;overflow-wrap:anywhere}
+.ag img{width:100%;height:90px;object-fit:contain;background:var(--bg-page-secondary);border-radius:4px;display:block;margin-bottom:4px}
+.tk{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;align-items:center;width:100%;border:0;background:none;padding:6px 4px;border-radius:6px;text-align:left}
+.tk:hover{background:var(--bg-page-secondary)}
+.tk .sw{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);grid-row:span 2}
+.tk b{font:600 12px 'Spline Sans Mono',monospace;color:var(--text-primary)}
+.tk small{font:11px 'Spline Sans Mono',monospace;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast2{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--text-primary);color:var(--surface);padding:8px 16px;border-radius:var(--radius-full);font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast2.show{opacity:1}
+dialog{border:0;border-radius:var(--radius-lg);padding:0;max-width:640px;width:calc(100% - 32px);box-shadow:var(--shadow-pop);color:var(--text-primary);background:var(--surface)}
+dialog::backdrop{background:var(--bg-mask)}
+.dl{padding:22px 26px;max-height:80vh;overflow:auto;font-size:14px;line-height:1.7}
+.dl h2{margin:0 0 10px;font-size:20px}.dl h3{font-size:15px;margin:16px 0 4px}
+.dl code{font-family:'Spline Sans Mono',monospace;font-size:12px;background:var(--bg-page-secondary);padding:1px 5px;border-radius:4px}
+.dl ul{padding-left:20px;margin:4px 0}
+.dl .end{display:flex;justify-content:flex-end;margin-top:14px}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--text-secondary)}
+@media (max-width:1100px){.main{grid-template-columns:220px minmax(0,1fr)}.insp{display:none}.main.insp-on{grid-template-columns:minmax(0,1fr) 340px}.main.insp-on .side{display:none}.main.insp-on .insp{display:flex}}
+@media (max-width:700px){.main{grid-template-columns:minmax(0,1fr)}.side{display:none}.file small,.tool .lbl{display:none}.modes button span.lbl{display:none}.modes{flex:none}.modes button{padding:6px 10px}.bar{gap:6px;padding:0 8px}.tool{padding:6px 8px}}
+@media (max-width:480px){.file{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="logo"><span class="ms">phone_iphone</span></div>
+    <div class="file"><b>智臻源商城 UI</b><small id="sub">229 个画板 · 390 × 844</small></div>
+    <nav class="modes" aria-label="视图">
+      <button data-m="canvas"><span class="ms">grid_view</span><span class="lbl">画布</span></button>
+      <button data-m="proto"><span class="ms">play_arrow</span><span class="lbl">原型</span></button>
+      <button data-m="dev"><span class="ms">code</span><span class="lbl">开发</span></button>
+    </nav>
+    <button class="tool" id="inspBtn" hidden><span class="ms">tune</span><span class="lbl">检查</span></button>
+    <a class="tool" href="flow.html" target="_blank"><span class="ms">account_tree</span><span class="lbl">交互关系图</span></a>
+    <button class="tool pri" id="helpBtn"><span class="ms">help</span><span class="lbl">开发说明</span></button>
+  </header>
+  <div class="main" id="main">
+    <aside class="side">
+      <div class="q"><span class="ms">search</span><input id="q" type="search" placeholder="搜索画板编号或名称" aria-label="搜索画板"></div>
+      <div class="tree" id="tree"></div>
+    </aside>
+    <section class="canvas" id="canvas">
+      <div class="load" id="load">正在载入画板清单…</div>
+      <div class="board" id="board"></div>
+      <div class="single" id="single">
+        <div class="sbar">
+          <button class="ib" id="prev" aria-label="上一个画板"><span class="ms">chevron_left</span></button>
+          <div class="nm" id="nm"></div>
+          <button class="ib" id="next" aria-label="下一个画板"><span class="ms">chevron_right</span></button>
+          <button class="ib" id="zo" aria-label="缩小"><span class="ms">remove</span></button>
+          <span class="zoom" id="zv">100%</span>
+          <button class="ib" id="zi" aria-label="放大"><span class="ms">add</span></button>
+          <button class="ib" id="reload" aria-label="重置当前画板"><span class="ms">refresh</span></button>
+          <a class="ib" id="open" target="_blank" aria-label="在新标签页打开"><span class="ms">open_in_new</span></a>
+        </div>
+        <div id="wrap"><div class="dev" id="dev"><iframe id="ifr" title="画板预览"></iframe></div></div>
+        <p class="hint" id="hint">原型模式：直接在画板里点按钮，会跳到对应页面；左右方向键切换画板。</p>
+      </div>
+    </section>
+    <aside class="insp" id="insp">
+      <div class="tabs" id="tabs">
+        <button data-t="info" class="on">概览</button><button data-t="links">交互</button><button data-t="code">代码</button><button data-t="assets">切图</button><button data-t="tokens">设计令牌</button>
+      </div>
+      <div class="pane" id="pane"></div>
+    </aside>
+  </div>
+</div>
+<div class="toast2" id="toast" role="status"></div>
+<dialog id="help"><div class="dl">
+  <h2>开发说明</h2>
+  <p>这是一套已经做好换肤的移动端 UI，共 229 个画板。每个画板都是可以直接运行的静态 HTML 页面，宽 390px，与 iPhone 14 的逻辑宽度一致。</p>
+  <h3>怎么用这个页面</h3>
+  <ul>
+    <li><b>画布</b>：一次看到全部画板，按功能模块排成行，单击选中，双击进入原型。</li>
+    <li><b>原型</b>：画板可以点，按钮会跳到真实的目标页，返回、弹窗、Tab、数量加减、开关都能操作。</li>
+    <li><b>开发</b>：右侧检查面板列出当前画板的交互跳转、完整 HTML 源码（可复制）、切图素材和设计令牌。</li>
+  </ul>
+  <h3>文件结构</h3>
+  <ul>
+    <li><code>theme.css</code>：唯一样式源。颜色、渐变、阴影、圆角、字体都是 CSS 变量，页面里没有任何写死的颜色。</li>
+    <li><code>interaction.js</code>：统一的交互脚本，靠 <code>data-*</code> 属性驱动：<code>data-back</code> 返回、<code>data-open</code> / <code>data-close</code> 弹窗、<code>data-tabs</code> + <code>data-tab</code> 切换、<code>data-stepper</code> 数量、<code>data-toggle</code> 开关、<code>data-radio</code> 单选、<code>data-toggle-password</code> 密码显隐、<code>data-copy</code> 复制、<code>data-href</code> 跳转。</li>
+    <li><code>pages/frame_001.html</code> … <code>frame_229.html</code>：每个画板一个文件，编号与设计稿一致。</li>
+    <li><code>assets/</code>：从设计稿裁出的照片、3D 图标、Logo、Banner 等位图。线性图标用的是 Google 的 Material Symbols 字体。</li>
+  </ul>
+  <h3>开发建议</h3>
+  <ul>
+    <li>先把 <code>theme.css</code> 的变量映射到你们框架的主题（如 Tailwind 的 theme、小程序的 page 变量、Flutter 的 ThemeData）。</li>
+    <li>同一画板的 p2、p3 续图已经合并成一个完整长页面；标题里带「弹窗」的画板包含底层页和遮罩。</li>
+    <li>文案、数据、按钮名与设计稿逐字一致，示例数据仅作展示。</li>
+    <li>第 131 号画板因原图含第三方品牌名称，未收录在共享版中。</li>
+  </ul>
+  <div class="end"><button class="tool pri" id="helpClose">知道了</button></div>
+</div></dialog>
+<script>
+{
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(3,'0'), url=n=>'pages/frame_'+pad(n)+'.html';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let M=null, P={}, cur=1, mode=store.get('zz-mode')||'canvas', tab='info', zoom=0, tokens=null, codeCache={};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1600)};
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'已复制')}catch(e){toast('浏览器不允许复制，请手动选中复制')}}
+
+function buildTree(){
+  $('#tree').innerHTML=M.modules.map((m,i)=>{
+    const ps=M.pages.filter(p=>p.mod===i);
+    return `<div class="grp" data-g="${i}"><button type="button"><span class="ms">expand_more</span>${esc(m.name)}<span class="c">${ps.length}</span></button><ul>`+
+      ps.map(p=>`<li data-k="${pad(p.n)} ${esc(p.title.toLowerCase())}"><a href="#frame-${pad(p.n)}" data-n="${p.n}"><i>${pad(p.n)}</i><span>${esc(p.title)}</span></a></li>`).join('')+'</ul></div>';
+  }).join('');
+}
+function buildBoard(){
+  $('#board').innerHTML=M.modules.map((m,i)=>`<h3>${esc(m.name)} · ${pad(m.lo)}–${pad(m.hi)}</h3><div class="row">`+
+    M.pages.filter(p=>p.mod===i).map(p=>`<div class="fr" data-n="${p.n}" id="fr-${p.n}"><div class="lb"><b>${pad(p.n)}</b>${esc(p.title)}</div><div class="sc"><iframe loading="lazy" tabindex="-1" src="${url(p.n)}" title="${esc(p.title)}"></iframe></div></div>`).join('')+'</div>').join('');
+}
+const noBar=f=>{try{const d=f.contentDocument,s=d.createElement("style");s.textContent="html,body{scrollbar-width:none}::-webkit-scrollbar{display:none}";d.head.appendChild(s)}catch(e){}};
+function setMode(m){
+  mode=m;store.set('zz-mode',m);
+  document.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  $('#board').classList.toggle('show',m==='canvas');
+  $('#single').classList.toggle('show',m!=='canvas');
+  if(m!=='canvas'){$('#canvas').scrollTop=0;loadFrame(true);fit()}
+  if(m==='dev'&&tab==='info')setTab('code');
+  $('#hint').textContent=m==='dev'?'开发模式：画板同样可以点击；右侧面板随当前画板更新。':'原型模式：直接在画板里点按钮，会跳到对应页面；左右方向键切换画板。';
+}
+function loadFrame(force){const f=$('#ifr');if(force||!f.src.endsWith(url(cur)))f.src=url(cur)}
+function fit(){
+  const c=$('#canvas'),h=c.clientHeight-110,w=c.clientWidth-40;
+  const s=zoom||Math.min(1,h/844,w/390);const d=$('#dev');
+  d.style.transform=`scale(${s})`;$('#wrap').style.height=(844*s)+'px';$('#wrap').style.width=(390*s)+'px';
+  d.style.transformOrigin='top left';$('#zv').textContent=Math.round(s*100)+'%';
+}
+function select(n,o={}){
+  if(!P[n])return;cur=n;
+  document.querySelectorAll('.tree a.on,.fr.on').forEach(e=>e.classList.remove('on'));
+  const a=document.querySelector(`.tree a[data-n="${n}"]`);if(a){a.classList.add('on');a.closest('.grp').classList.remove('shut');if(!o.noScroll)a.scrollIntoView({block:'nearest'})}
+  const f=$('#fr-'+n);if(f){f.classList.add('on');if(o.scrollBoard)f.scrollIntoView({block:'center',behavior:'smooth'})}
+  $('#nm').innerHTML=`<b>${pad(n)}</b>${esc(P[n].title)}`;$('#open').href=url(n);
+  if(mode!=='canvas'&&!o.fromFrame)loadFrame();
+  history.replaceState(null,'','#frame-'+pad(n));
+  renderPane();
+}
+function setTab(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));renderPane()}
+const pl=n=>`<button type="button" class="chip" data-go="${n}">${pad(n)} ${esc(P[n]?P[n].title:'')}</button>`;
+async function renderPane(){
+  const p=P[cur],el=$('#pane');if(!p)return;
+  if(tab==='info'){
+    el.innerHTML=`<div class="sec"><h4>画板</h4><dl class="kv"><dt>编号</dt><dd class="mono">${pad(p.n)}</dd><dt>名称</dt><dd>${esc(p.title)}</dd><dt>模块</dt><dd>${esc(M.modules[p.mod].name)}</dd><dt>尺寸</dt><dd class="mono">390 × 844（逻辑像素）</dd><dt>文件</dt><dd class="mono">${url(p.n)}</dd><dt>大小</dt><dd class="mono">${(p.bytes/1024).toFixed(1)} KB</dd><dt>依赖</dt><dd class="mono">theme.css · interaction.js</dd></dl></div>
+    <div class="sec"><h4>从这些画板进入（${p.from.length}）</h4>${p.from.map(pl).join('')||'<div class="empty">没有其他画板指向这里</div>'}</div>
+    <div class="sec"><h4>交互出口（${p.links.length}）</h4>${p.links.length?`<button class="chip" data-tab2="links">查看全部交互 →</button>`:'<div class="empty">本画板没有可点击的跳转（设计稿上无按钮）</div>'}</div>`;
+  }else if(tab==='links'){
+    el.innerHTML=p.links.length?p.links.map(l=>`<div class="lk"><span class="t">${esc(l.text)}</span><span class="k">${esc(l.kind)}</span><button type="button" data-go="${l.to}">→ ${pad(l.to)} ${esc(P[l.to]?P[l.to].title:'')}</button></div>`).join(''):'<div class="empty">本画板没有可点击的跳转（设计稿上无按钮）</div>';
+  }else if(tab==='code'){
+    el.innerHTML=`<div class="cp"><button class="tool pri" id="cpHtml"><span class="ms">content_copy</span>复制 HTML</button><button class="tool" id="cpCss"><span class="ms">palette</span>复制 theme.css</button><button class="tool" id="cpJs"><span class="ms">bolt</span>复制 interaction.js</button></div><pre id="src">正在读取源码…</pre>`;
+    const t=await getText(url(cur));if(tab==='code'&&P[cur]===p)$('#src').textContent=t;
+  }else if(tab==='assets'){
+    await inl();if(tab!=='assets'||P[cur]!==p)return;
+    el.innerHTML=p.assets.length?`<div class="sec"><h4>本画板用到的切图（${p.assets.length}）· 点击在新标签页打开原图</h4><div class="ag">${p.assets.map(a=>`<a href="${asrc(a)}" target="_blank"><img src="${asrc(a)}" alt="" loading="lazy">${esc(a)}</a>`).join('')}</div></div>`:'<div class="empty">本画板没有位图切图，图标均为 Material Symbols 字体图标。</div>';
+  }else{
+    if(!tokens)tokens=parseTokens(await getText('theme.css'));
+    el.innerHTML=tokens.map(g=>`<div class="sec"><h4>${g.name}（${g.items.length}）· 点击复制变量</h4>${g.items.map(([k,v])=>`<button type="button" class="tk" data-cp="var(${k})"><span class="sw" style="background:var(${k})"></span><b>${esc(k)}</b><small>${esc(v)}</small></button>`).join('')}</div>`).join('');
+  }
+}
+let INL=null;async function inl(){if(!INL){try{INL=await (await fetch('inline.json')).json()}catch(e){INL={}}}return INL}
+const asrc=a=>(INL&&INL[a])||'assets/'+a;
+async function getText(u){if(!codeCache[u]){try{const r=await fetch(u);let t=await r.text();if(u.startsWith('pages/')){const m=await inl();for(const k in m)t=t.split(m[k]).join('../assets/'+k)}codeCache[u]=t}catch(e){return '读取失败：'+u}}return codeCache[u]}
+function parseTokens(css){
+  const root=(css.match(/:root\s*\{([\s\S]*?)\n\}/)||[,''])[1],items=[...root.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(m=>[m[1],m[2].trim().replace(/\s+/g,' ')]);
+  const g=[['颜色',/^--(bg|surface|primary|on-|accent|tag|success|info|warning|error|text|border|divider)/],['渐变',/gradient/],['阴影',/shadow/],['圆角',/radius/]];
+  const used=new Set(),out=[];
+  for(const[n,re]of g){const it=items.filter(([k])=>!used.has(k)&&re.test(k)&&(n!=='颜色'||!/gradient|shadow|radius/.test(k)));it.forEach(([k])=>used.add(k));out.push({name:n,items:it})}
+  out.push({name:'间距、字体与其他',items:items.filter(([k])=>!used.has(k))});
+  return out.filter(x=>x.items.length);
+}
+function step(d){const ns=M.pages.map(p=>p.n),i=ns.indexOf(cur);select(ns[(i+d+ns.length)%ns.length])}
+function fromHash(){const m=location.hash.match(/^#frame-(\d{3})$/);return m?+m[1]:null}
+
+document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-go]');if(go){e.preventDefault();select(+go.dataset.go,{scrollBoard:true});return}
+  const cp=e.target.closest('[data-cp]');if(cp){copy(cp.dataset.cp,'已复制 '+cp.dataset.cp);return}
+  const t2=e.target.closest('[data-tab2]');if(t2){setTab(t2.dataset.tab2);return}
+  const a=e.target.closest('.tree a');if(a){e.preventDefault();select(+a.dataset.n,{noScroll:true,scrollBoard:true});return}
+  const g=e.target.closest('.grp>button');if(g){g.parentElement.classList.toggle('shut');return}
+  const fr=e.target.closest('.fr');if(fr){select(+fr.dataset.n,{});return}
+  if(e.target.closest('#cpHtml'))getText(url(cur)).then(t=>copy(t,'已复制 '+url(cur)));
+  if(e.target.closest('#cpCss'))getText('theme.css').then(t=>copy(t,'已复制 theme.css'));
+  if(e.target.closest('#cpJs'))getText('interaction.js').then(t=>copy(t,'已复制 interaction.js'));
+});
+$('#board').addEventListener('dblclick',e=>{const fr=e.target.closest('.fr');if(fr){select(+fr.dataset.n);setMode('proto')}});
+document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#zi').onclick=()=>{zoom=Math.min(2,(zoom||parseFloat($('#zv').textContent)/100)+.1);fit()};
+$('#zo').onclick=()=>{zoom=Math.max(.3,(zoom||parseFloat($('#zv').textContent)/100)-.1);fit()};
+$('#reload').onclick=()=>loadFrame(true);
+$('#helpBtn').onclick=()=>$('#help').showModal();$('#helpClose').onclick=()=>$('#help').close();
+$('#inspBtn').onclick=()=>$('#main').classList.toggle('insp-on');
+$('#ifr').addEventListener('load',()=>{noBar($('#ifr'));try{const m=$('#ifr').contentWindow.location.pathname.match(/frame_(\d{3})\.html$/);if(m&&+m[1]!==cur)select(+m[1],{fromFrame:true})}catch(e){}});
+$('#q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('.tree li').forEach(li=>li.hidden=!!v&&!li.dataset.k.includes(v));
+  document.querySelectorAll('.grp').forEach(g=>{g.hidden=!!v&&!g.querySelector('li:not([hidden])');if(v)g.classList.remove('shut')});
+  document.querySelectorAll('.fr').forEach(f=>{const p=P[f.dataset.n];f.hidden=!!v&&!(pad(p.n)+' '+p.title.toLowerCase()).includes(v)})});
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+addEventListener('resize',()=>{if(mode!=='canvas')fit()});
+addEventListener('hashchange',()=>{const n=fromHash();if(n&&n!==cur)select(n,{scrollBoard:true})});
+new ResizeObserver(()=>{$('#inspBtn').hidden=innerWidth>1100}).observe(document.body);
+
+fetch('manifest.json').then(r=>r.json()).then(m=>{
+  M=m;m.pages.forEach(p=>P[p.n]=p);$('#load').remove();
+  $('#sub').textContent=`${m.pages.length} 个画板 · 390 × 844 · ${m.pages.reduce((s,p)=>s+p.links.length,0)} 个交互`;
+  buildTree();buildBoard();document.querySelectorAll(".fr iframe").forEach(f=>f.addEventListener("load",()=>noBar(f)));setMode(mode);select(fromHash()||cur,{scrollBoard:true});
+}).catch(()=>{$('#load').textContent='画板清单载入失败，请刷新页面重试。'});
+}
+</script>
+</body>
+</html>

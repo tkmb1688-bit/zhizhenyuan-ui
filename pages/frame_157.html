@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>157 实名认证 - 已实名认证状态页</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 845px; }
+  .body { padding: 0 17px; }
+  .badge { display: block; width: 97px; height: 102px; margin: 33px auto 0; }
+  .state { margin: 26px 0 0; text-align: center; font: 600 18px/24px var(--font-display); color: var(--text-primary); }
+  .sub { margin: 1px 0 0; text-align: center; font: 500 13px/18px var(--font-body); }
+  .sub.warn { color: var(--warning); }
+  .sub.err { color: var(--error); }
+  .info { margin-top: 17px; background: var(--surface-tinted); border-radius: var(--radius-lg); padding: 0 3px 3px; }
+  .info h2 { margin: 0; padding: 0 0 0 18px; height: 39px; font: 600 13px/39px var(--font-display); color: var(--on-surface-tinted); }
+  .info .rows { background: var(--surface); border-radius: var(--radius-md); padding: 0 9px; }
+  .info .row { height: 48px; display: flex; align-items: center; justify-content: space-between; }
+  .info .row + .row { border-top: 1px solid var(--divider-soft); }
+  .info .row span:first-child { color: var(--text-secondary); font-size: 13.5px; }
+  .info .row span:last-child { color: var(--text-primary); font-size: 13.5px; font-weight: 500; }
+  .redo { display: block; margin-top: 18px; height: 48px; font: 600 15px/46px var(--font-body); text-align: center; color: var(--text-primary); }
+  .tips { margin-top: 16px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 12px 12px 14px; box-shadow: var(--shadow-sm); }
+  .tips p { margin: 0 0 9px; font: 400 13.5px/19px var(--font-body); color: var(--text-secondary); }
+  .tips p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <div class="left"><a class="back-btn" href="frame_074.html" data-back="frame_074.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+    <div class="title">实名认证</div>
+  </div>
+  <div class="body">
+    <img class="badge" src="../assets/f157_badge.png" alt="认证状态徽章">
+    <div class="state">已实名认证</div>
+    <section class="info">
+      <h2>实名信息</h2>
+      <div class="rows">
+        <div class="row"><span>真实姓名</span><span>王*小</span></div>
+        <div class="row"><span>身份证号码</span><span>11011319**************</span></div>
+      </div>
+    </section>
+    <section class="tips">
+      <p>温馨提示：</p>
+      <p>1 实名年龄在18岁-65岁及以上才会发放推广注册奖励给推荐人，平台其它收益和奖励不受此限制</p>
+      <p>2 审核时间为客服在线的2个小时内，审核结果会显示在本页面</p>
+      <p>3 审核失败请重新提交（不超过3次）</p>
+      <p>4 审核失败请检查证件上传顺序和资料是否清晰真实</p>
+      <p>5 照片文件过大会增加上传时间，请耐心等待照片显示出来再进行下一步操作</p>
+    </section>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>057 投资中心 - 列表滚动吸顶态</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 846px; min-height: 0; }
+  .statusbar { height: 46px; }
+  .search { position: absolute; left: 16px; right: 17px; top: 50px; height: 40px; }
+  .search input { width: 100%; height: 40px; padding: 0 60px 0 13px; font: 400 14px/1 var(--font-body); border-radius: var(--radius-full); }
+  .search .go { position: absolute; right: 2px; top: 3px; width: 52px; height: 34px; border-radius: var(--radius-full); background: var(--surface-tinted); color: var(--primary); display: flex; align-items: center; justify-content: center; }
+  .search .go .ms { font-size: 22px; }
+  .cats { position: absolute; left: 0; right: 0; top: 104px; display: flex; height: 30px; }
+  .cats a { flex: 1; text-align: center; font: 500 16px/22px var(--font-body); color: var(--text-muted); position: relative; }
+  .cats a.is-active { color: var(--text-primary); font-weight: 700; }
+  .cats a.is-active::after { content: ""; position: absolute; left: 50%; top: 25px; width: 20px; height: 3px; margin-left: -10px; border-radius: var(--radius-full); background: var(--primary); }
+  .panel { position: absolute; left: 0; right: 0; top: 142px; bottom: 0; background: var(--bg-page-secondary); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .chips { position: absolute; left: 0; right: 0; top: 16px; display: flex; gap: 8px; padding-left: 16px; white-space: nowrap; overflow: hidden; }
+  .chips button { flex: none; width: 69px; height: 30px; border-radius: var(--radius-full); border: 1px solid var(--border-control); background: var(--surface); color: var(--text-secondary); font: 500 14px/28px var(--font-body); }
+  .chips button.is-active { background: var(--surface-tinted); border-color: var(--primary); color: var(--primary); font-weight: 700; }
+  .scroll { position: absolute; left: 0; right: 0; top: 64px; bottom: 0; overflow-y: auto; scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+  .list { padding: 0 17px 0 18px; }
+  .list .pcard:first-child { margin-top: -58px; }
+  .list .pcard:last-child { margin-bottom: 0; }
+  .pcard { position: relative; display: block; height: 242px; border-radius: var(--radius-md); background: var(--gradient-primary-card); color: var(--on-primary); margin-bottom: 12px; box-shadow: var(--shadow-card); }
+  .pcard .top { position: absolute; left: 3px; right: 3px; top: 3px; height: 111px; background: var(--surface); border-radius: var(--radius-md); border: 1px solid var(--border-card); }
+  .pcard .cover { position: absolute; left: 9px; top: 9px; width: 124px; height: 70px; border-radius: var(--radius); overflow: hidden; }
+  .pcard .badge { position: absolute; left: 3px; top: 3px; padding: 0 5px; height: 19px; font: 500 12px/19px var(--font-body); border-radius: var(--radius-sm); background: var(--primary); color: var(--on-primary); }
+  .pcard .name { position: absolute; left: 141px; right: 8px; top: 12px; font: 700 16px/22px var(--font-display); color: var(--text-primary); white-space: nowrap; overflow: hidden; }
+  .pcard .line { position: absolute; left: 141px; font: 400 12px/16px var(--font-body); color: var(--text-secondary); white-space: nowrap; }
+  .pcard .l1 { top: 41px; } .pcard .l2 { top: 60px; }
+  .pcard .bar { position: absolute; left: 9px; width: 294px; top: 89px; height: 6px; border-radius: var(--radius-full); background: var(--bg-page-secondary); }
+  .pcard .bar i { display: block; width: 50px; height: 6px; border-radius: var(--radius-full); background: var(--primary); }
+  .pcard .pct { position: absolute; right: 8px; top: 84px; font: 500 13px/16px var(--font-body); color: var(--primary); }
+  .pcard .m { position: absolute; top: 128px; }
+  .pcard .m b { display: block; font: 700 17px/22px var(--font-display); color: var(--on-primary); }
+  .pcard .m span { display: block; margin-top: 2px; font: 400 12px/16px var(--font-body); color: var(--on-primary-80); }
+  .pcard .m1 { left: 14px; } .pcard .m2 { left: 125px; } .pcard .m3 { right: 13px; text-align: right; }
+  .pcard .go { position: absolute; left: 14px; right: 14px; top: 190px; height: 40px; font: 600 16px/38px var(--font-body); text-align: center; }
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 89px; display: flex; padding-top: 7px; z-index: 5; }
+  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font: 400 12px/18px var(--font-body); color: var(--text-muted); }
+  .tabbar a .ms { font-size: 25px; }
+  .tabbar a img { width: 25px; height: 25px; }
+  .tabbar a.is-active { color: var(--primary); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="search">
+    <input class="input" type="text" placeholder="搜索投资">
+    <a class="go" href="frame_017.html" aria-label="搜索"><span class="ms">search</span></a>
+  </div>
+  <nav class="cats">
+    <a class="is-active" href="frame_056.html">项目</a>
+    <a href="frame_065.html">拼团</a>
+    <a href="frame_124.html">股权</a>
+  </nav>
+  <div class="panel">
+    <div class="chips" data-tabs>
+      <button type="button" data-tab class="is-active">新手区</button>
+      <button type="button" data-tab>稳健区</button>
+      <button type="button" data-tab>会员区</button>
+      <button type="button" data-tab>活动区</button>
+      <button type="button" data-tab>精选区</button>
+    </div>
+    <div class="scroll">
+      <div class="list">
+        <div class="pcard" data-href="frame_058.html">
+          <div class="top"></div>
+          <div class="cover"><img class="img-cover" src="../assets/f056_cover.png" alt="项目封面"><span class="badge">进行中</span></div>
+          <div class="name">高性能硅基MEMS传感器...</div>
+          <div class="line l1">分红模式：按天付收益，到期返本</div>
+          <div class="line l2">开放时间：2025.12.12 23:00:00</div>
+          <div class="bar"><i></i></div><div class="pct">50%</div>
+          <div class="m m1"><b>2.88%</b><span>项目收益</span></div>
+          <div class="m m2"><b>120天</b><span>投资周期</span></div>
+          <div class="m m3"><b>1000-50000</b><span>限投金额(USDT)</span></div>
+          <a class="btn-outline go" href="frame_058.html">立即投资</a>
+        </div>
+        <div class="pcard" data-href="frame_058.html">
+          <div class="top"></div>
+          <div class="cover"><img class="img-cover" src="../assets/f056_cover.png" alt="项目封面"><span class="badge">进行中</span></div>
+          <div class="name">高性能硅基MEMS传感器...</div>
+          <div class="line l1">分红模式：按天付收益，到期返本</div>
+          <div class="line l2">开放时间：2025.12.12 23:00:00</div>
+          <div class="bar"><i></i></div><div class="pct">50%</div>
+          <div class="m m1"><b>2.88%</b><span>项目收益</span></div>
+          <div class="m m2"><b>120天</b><span>投资周期</span></div>
+          <div class="m m3"><b>1000-50000</b><span>限投金额(USDT)</span></div>
+          <a class="btn-outline go" href="frame_058.html">立即投资</a>
+        </div>
+        <div class="pcard" data-href="frame_058.html">
+          <div class="top"></div>
+          <div class="cover"><img class="img-cover" src="../assets/f056_cover.png" alt="项目封面"><span class="badge">进行中</span></div>
+          <div class="name">高性能硅基MEMS传感器...</div>
+          <div class="line l1">分红模式：按天付收益，到期返本</div>
+          <div class="line l2">开放时间：2025.12.12 23:00:00</div>
+          <div class="bar"><i></i></div><div class="pct">50%</div>
+          <div class="m m1"><b>2.88%</b><span>项目收益</span></div>
+          <div class="m m2"><b>120天</b><span>投资周期</span></div>
+          <div class="m m3"><b>1000-50000</b><span>限投金额(USDT)</span></div>
+          <a class="btn-outline go" href="frame_058.html">立即投资</a>
+        </div>
+        <div class="pcard" data-href="frame_058.html">
+          <div class="top"></div>
+          <div class="cover"><img class="img-cover" src="../assets/f056_cover.png" alt="项目封面"><span class="badge">进行中</span></div>
+          <div class="name">高性能硅基MEMS传感器...</div>
+          <div class="line l1">分红模式：按天付收益，到期返本</div>
+          <div class="line l2">开放时间：2025.12.12 23:00:00</div>
+          <div class="bar"><i></i></div><div class="pct">50%</div>
+          <div class="m m1"><b>2.88%</b><span>项目收益</span></div>
+          <div class="m m2"><b>120天</b><span>投资周期</span></div>
+          <div class="m m3"><b>1000-50000</b><span>限投金额(USDT)</span></div>
+          <a class="btn-outline go" href="frame_058.html">立即投资</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="tabbar">
+    <a href="frame_037.html"><span class="ms fill">home</span>首页</a>
+    <a href="frame_051.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAE/ElEQVR42rWXWXPbRhCEv1mA4AESEEWTug9bVmzFfkhVHvL3/CPjslVWJOtgJEu0KN4kjt08AOBhybGUlLeKRRRrsT3T0z07lK3GH4YfLGMMSgmloksQBoRhyP9d6tEbxWJtaZ1f1l9RKXkLQf1U4GxVnRq/rr9ldXkNEfn5GRsgjjXaQFG57DcOONh+Q8Wt/Kfs7UcDG80wGKBNjCjBEsWKu8ay+4yL2zOaN+cEUTAN4EdsPDpjbTTdYYeJmSBKEBQiQk4cntdf8tvL31mtrT6afvshBWcvK6XwXJ8ld4kwiuiNurQHX3GdEo5dAEAERAS/UOXNtk+jes3p1V90B920RAZB/h04q5Eg1JdW2Knt4ubSGoqAMoyiAUaAFDD7FhGUKFb9NZZcn5OrYy5bTSIdPUi9ZD7OQG3LZru+y4a/Rc7KpQgJcPauWEJsIkQUlrLSuGQhmNjEXNyccnJ5zGQynu2Zz3gGmmOn8Zx1f5OcyiVAkvGZMEGWLUJMhCAJ+DcM2NhsNrYxwOcUfKGMGailbHbqz9nwN8lZOUQJKEkzTT4okt8wtAe3fDx7z033S1LH+X0iiBKcXJ7NlW0a1RWUqPs1FhHqXp16ZYWc7aR8zjKYfzYYWr0WR81DeoMu/dGAvFOk5j+DNIBZaQTHcVhvbNLp39HptUEUiSdSilf8NdxCKWFVkWY89yyJpc5bp3w4/ZP+MFHtaNzn8+URg3EPZVlzYksCtiyLsuvhlsqIqKQTZT72ij7FfAlRakqnzKkVAU3M6fUxJ5dHTIJxon2RxN/9Dt1BZ9pcUDL7FkGltGdCTHq/KApOAUvZs/rI4ssGzd+3TS5uzpiEk6lCM6FEOqYz6BBEQdJcpueQsiYL+wFsEUGUQix5wJtgBEbjEVdfm4wmQ0TU9IBEmMmBxXwR27bv6SIrGWIwmHlxGRSCEknApw5PBGLQ9EZdJmGw4MXphSBQrVSpLzdw8gUEMwVO0QEYT8bEcTwHbGASjdHoGRXzSjagdYxBZ6fNdThY9mvsvzjA83xEzH1HYBiM+ownI7TR0zorbTR3gzbDcJAKK1Vy1gZVosrMZlNQgeXqM17vvWV5qTYDUjNBiqWIdMSX1iWDYX+hZ9sAQRRwcXOGWyxTLlamDQEBJYqK61Gv1hmOh4RhgG3ZbKxtsb/7ilKxPKvOXKcTSYJsd9vcfL0hCCaJndJlee7GOwyMgwkajVf2cXLOtPuICJal8Mo+YRQwCsZsrW2zv/uaUtFNbZewlDkh831/2OPTXx+5vW2lgalFVRtjiOOI5vU52kTsbb3CTTORNIN8ocD+iwPKFY9lv0apWEo0+p1e3und8eHwPdc3V/CY20lEKLtlXmzts17fxLKsBcEEUUCn38ZxHLxyFWWp6a2FCDqOOL885+j4kH6/lwrUwPeA54cAYwyWZVOvNdjbeUnVqyU0poHFOuaq1aTTvaO2XKdS9tBac9264vTshP6g/8MRSB6aq+dfsC2bRn2F3e09ql4NpZIGEsUhR58P+Xx2PJ2znzLsWb67+e5eNHNRaqPp9XtcfmkymgzwKh75Qh7LsnDdMp1Om36/9+Tx9kHgB4c9rbnr3HFxeUYQBXieh+MUCMKATrdDGIZPmrPtp0YaBAGfjg5pNs/Z2Ngkny+Qy+UYj0dPOkce89/poYEwK4lt22itieP452b87SURRdE9XTxm/QPc4BMaGqa7KQAAAABJRU5ErkJggg==" alt="">智臻源</a>
+    <a class="is-active" href="frame_056.html"><span class="ms fill">area_chart</span>投资</a>
+    <a href="frame_049.html"><span class="ms">headset_mic</span>客服</a>
+    <a href="frame_071.html"><span class="ms fill">person</span>我的</a>
+  </nav>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

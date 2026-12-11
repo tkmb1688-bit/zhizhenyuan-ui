@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>013 验证密钥页（已填入12位密钥态）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 844px; }
+  .navbar .back-btn { width: 33px; height: 33px; }
+  .verify { position: absolute; left: 24px; top: 109px; width: 341px; height: 406px; padding: 8px 9px 0; }
+  .verify .art { width: 323px; height: 182px; border-radius: var(--radius-md); border: 1px solid var(--border-card); }
+  .verify h2 { margin: 26px 0 0; text-align: center; font: 700 18px/24px var(--font-display); color: var(--text-primary); }
+  .keybox { display: flex; align-items: center; justify-content: center; margin: 13px 16px 0; height: 66px; border-radius: var(--radius-full);
+            background: var(--surface-tinted); font: 700 15px/1 var(--font-body); color: var(--primary); width: 291px; }
+  .keybox.filled { font: 700 26px/1 var(--font-display); color: var(--text-primary); letter-spacing: 0.5px; word-spacing: 6px; }
+  .verify .submit { display: block; margin: 14px 0 0 16px; width: 299px; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
+  .notice { position: absolute; left: 24px; top: 533px; width: 341px; padding: 9px 12px 10px 13px; }
+  .notice p { margin: 0; font: 400 14px/20px var(--font-body); color: var(--text-secondary); letter-spacing: 0.8px; }
+  .notice p + p { margin-top: 7px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <a class="left back-btn" href="frame_012.html" data-back="frame_012.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+    <span class="title">验证密钥</span>
+  </div>
+
+  <section class="card verify">
+    <img class="img art" src="../assets/f012_lock.png" alt="挂锁插画">
+    <h2>粘贴或输入您的密钥</h2>
+    <div class="keybox filled">1234 5678 9012</div>
+    <a class="btn-primary submit" href="frame_014.html">提交确认</a>
+  </section>
+
+  <section class="card notice">
+    <p>请先妥善保管密钥到本地再进行下一步!(包括但不限于纸质文件，收藏夹，备忘录，截图到相册等，建议同时保存多份)。</p>
+    <p>密钥是重置登录密码和支付密码的唯一途径，如果密钥遗失，（可到APP的个人中心--资料修改页面使用支付密码查看再次保存）需要您提供账号的相关信息，比如充值记录证明，您的推荐人信息等，并且需要本人身份证文本发送客服审核处理才能恢复账号请勿把密钥告知任何人!</p>
+  </section>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

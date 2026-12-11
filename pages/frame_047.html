@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>047 系统公告弹窗（独立模态弹窗组件）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 845px; min-height: 0; background: var(--bg-backdrop); }
+  .notice-modal { position: relative; width: 356px; height: 625px; padding: 20px 18px 18px; display: flex; flex-direction: column; overflow: hidden; }
+  .notice-modal h2 { margin: 0 0 14px; text-align: center; font: 600 18px/26px var(--font-display); color: var(--text-primary); flex: none; }
+  .notice-body { position: relative; flex: 1; overflow-y: auto; scrollbar-width: none; padding-bottom: 16px; }
+  .notice-body::-webkit-scrollbar { display: none; }
+  .notice-body p { margin: 0; font: 400 14px/21px var(--font-body); color: var(--text-secondary); }
+  .pic { margin: 22px auto; width: 100%; height: 156px; background: var(--surface-tinted); border: 1px solid var(--border-card); display: flex; align-items: center; justify-content: center; }
+  .pic .ms { font-size: 96px; color: color-mix(in srgb, var(--primary) 25%, transparent); }
+  .fade { position: absolute; left: 0; right: 0; bottom: 62px; height: 34px; pointer-events: none;
+          background: linear-gradient(to bottom, color-mix(in srgb, var(--surface) 0%, transparent), var(--surface)); }
+  .actions { position: relative; z-index: 2; display: flex; gap: 12px; padding-top: 8px; background: var(--surface); flex: none; }
+  .actions a, .actions button { flex: 1; height: 44px; display: inline-flex; align-items: center; justify-content: center; font: 600 14px/1 var(--font-body); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="overlay" data-modal>
+    <div class="modal notice-modal" role="dialog" aria-label="公告">
+      <h2>公告</h2>
+      <div class="notice-body">
+        <p>公告内容文案，超出换行公告内容文案，归属中国证监会直接管理。其主要职能包括：提供证券交易的场所和设施；制定证券交易所的业务规则；接受上市申请，安排证券上市；组织、监督证券交易；时间优先的原则自动撮合成交。2009年11月，上交所升级新一代交易系统后，峰值订单处理能力达到80000笔。</p>
+        <div class="pic"><span class="ms fill">image</span></div>
+        <p>公告内容文案，超出换行公告内容文案，归属中国证监会直接管理。其主要职能包括：提供证券交易的场所和设施；制定证券交易所的业务规则；接受上市申请，安排证券上市；组织、监督证券交易；时间优先的原则自动撮合成交。2009年11月，上交所升级新一代交易系统后，峰值订单处理能力达到80000笔。</p>
+      </div>
+      <div class="fade"></div>
+      <div class="actions">
+        <a class="btn-outline" href="frame_048.html">查看历史公告</a>
+        <button type="button" class="btn-primary" data-close="frame_037.html">关闭</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

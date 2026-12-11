@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>130 我要转让（市价交易）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { min-height: 971px; }
+  .head { height: 225px; background: var(--gradient-primary-card); }
+  .navbar .title { color: var(--on-primary); }
+  .navbar .back-btn { background: var(--surface-glass-20); }
+  .order-btn { display: inline-block; height: 36px; line-height: 34px; padding: 0 12px; border: 1px solid var(--on-primary-25); font: 600 15px/34px var(--font-body); background: var(--accent); color: var(--on-accent); border-radius: var(--radius-full); }
+  .navbar .right { right: 13px; }
+  .asset { margin: 17px 17px 0; height: 81px; padding: 14px 16px; border-radius: var(--radius-md); background: var(--surface-glass-15); border: 1px solid var(--on-primary-25); color: var(--on-primary); }
+  .asset .lb { font: 400 14px/18px var(--font-body); color: var(--on-primary-90); }
+  .asset .num { font: 700 26px/34px var(--font-display); font-variant-numeric: tabular-nums; }
+  .panel { position: relative; margin-top: -17px; background: var(--bg-page); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 34px 24px 30px; }
+  .panel .seg { width: 302px; margin: 0 auto 10px; padding: 0; background: var(--bg-page-secondary); }
+  .panel .seg > * { height: 30px; line-height: 30px; font-size: 14px; }
+  .row { height: 42px; display: flex; align-items: center; justify-content: space-between; padding: 0 9px; border-bottom: 1px solid var(--border); font: 500 15px/20px var(--font-body); color: var(--text-primary); }
+  .row input { border: 0; background: transparent; text-align: right; font: 400 14px/20px var(--font-body); color: var(--text-primary); width: 160px; padding: 0; }
+  .row input::placeholder { color: var(--text-muted); }
+  .row input:focus { outline: none; }
+  .row .pick { display: inline-flex; align-items: center; gap: 6px; color: var(--text-primary); }
+  .row .pick .ms { font-size: 16px; color: var(--text-secondary); }
+  .fees { margin-top: 37px; }
+  .fees div { display: flex; justify-content: space-between; font: 400 14px/22px var(--font-body); color: var(--text-muted); }
+  .fees b { font-weight: 400; color: var(--text-primary); }
+  .apply { display: block; margin: 15px -12px 0; height: 40px; line-height: 40px; text-align: center; font: 600 15px/40px var(--font-body); }
+  .tips { margin: 18px -12px 0; padding: 14px 12px 14px; }
+  .tips p { margin: 0 0 6px; font: 400 14px/22px var(--font-body); color: var(--text-secondary); }
+  .tips p:first-child { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="head">
+    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <div class="navbar">
+      <span class="left"><a class="back-btn" href="frame_127.html" data-back="frame_127.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
+      <span class="title">我要转让</span>
+      <span class="right"><a class="order-btn" href="frame_128.html">我的订单</a></span>
+    </div>
+    <div class="asset">
+      <div class="lb">我的股权(股)</div>
+      <div class="num">884,573</div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="seg" data-tabs>
+      <a data-tab href="frame_129.html">限价交易</a>
+      <a data-tab class="is-active" href="frame_130.html">市价交易</a>
+    </div>
+    <div class="row"><span>股权数量(个)</span><input type="text" placeholder="请输入股权数量"></div>
+    <div class="row"><span>每股成交价(USDT)</span><span>市场最优价</span></div>
+    <div class="row"><span>手续费承担方</span><button type="button" class="pick">购买方 <span class="ms">chevron_right</span></button></div>
+
+    <div class="fees">
+      <div><span>股权总价格</span><b>1000 USDT</b></div>
+      <div><span>手续费</span><b>0 USDT(对方承担)</b></div>
+      <div><span>预计收入</span><b>1000 USDT</b></div>
+    </div>
+
+    <a class="btn-primary apply" href="frame_170.html">申请交易</a>
+
+    <div class="card tips">
+      <p>温馨提示：</p>
+      <p>1股权市价交易规则:平台以当日股价回购会员质押的股权。并且会收取每笔订单金额的5%做为交易手续费。</p>
+      <p>2 股权限价交易规则:限价交易为转让方自行定价,(单价不能低于当日股价)并且会收取每笔订单金额的5%做为交易手续费。注意!平台的市价交易和限价交易规则有别于股市或者交易所的通用交易规则!股权的交易规则以此处的说明为准!请知悉!</p>
+      <p>3 投资项目或认购股权套餐金额累积达到1000 USDT即可出售</p>
+      <p>4 股权的最低交易数量为100股</p>
+    </div>
+  </section>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

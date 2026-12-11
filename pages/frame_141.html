@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>141 单项奖励任务中心</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 1088px; min-height: 1088px; background: linear-gradient(to bottom, var(--primary-hover), var(--primary) 240px, var(--bg-page) 330px); }
+  .head { position: relative; height: 294px; }
+  .head .banner { position: absolute; left: 57px; top: 48px; width: 267px; height: 227px; mix-blend-mode: screen; }
+  .head .statusbar { position: relative; z-index: 1; }
+  .head .back-btn { position: absolute; z-index: 1; left: 12px; top: 52px; background: var(--surface-glass-20); }
+  .stats { display: flex; gap: 8px; padding: 0 17px; }
+  .stat { flex: 1; height: 140px; padding: 16px 0 0 16px; border-radius: var(--radius-md); background: var(--gradient-primary-card); color: var(--on-primary); box-shadow: var(--shadow-card); }
+  .stat.alt { background: linear-gradient(to bottom right, var(--primary-start), var(--accent)); }
+  .stat .k { font: 400 12.5px/16px var(--font-body); color: var(--on-primary-90); white-space: nowrap; }
+  .stat .v { margin-top: 6px; font: 600 23px/30px var(--font-display); font-variant-numeric: tabular-nums; }
+  .stat .line { margin: 7px 16px 6px 0; border-top: 1px dashed var(--on-primary-25); }
+  .stat .k2 { font: 400 12.5px/16px var(--font-body); color: var(--on-primary-70); white-space: nowrap; }
+  .stat .v2 { margin-top: 3px; font: 500 16px/22px var(--font-display); font-variant-numeric: tabular-nums; }
+  .panel { margin-top: 16px; background: var(--bg-page-secondary); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 14px 17px 0; }
+  .sec { display: flex; align-items: center; justify-content: center; gap: 14px; height: 24px; font: 600 15px/24px var(--font-display); color: var(--text-primary); }
+  .sec::before, .sec::after { content: ""; width: 7px; height: 7px; border-radius: var(--radius-full); background: var(--primary); }
+  .tasks { margin-top: 12px; display: flex; flex-direction: column; gap: 18px; }
+  .task { padding: 11px 16px 0; height: 120px; }
+  .task.tall { height: 139px; }
+  .task h3 { margin: 0; font: 600 15px/20px var(--font-display); color: var(--text-primary); }
+  .task .d { margin-top: 8px; font: 400 13.5px/20px var(--font-body); color: var(--text-muted); }
+  .task .ft { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--divider-soft); display: flex; align-items: center; justify-content: space-between; }
+  .task .ft span { font: 500 12px/1 var(--font-body); color: var(--primary); }
+  .task .ft a { width: 68px; height: 33px; text-align: center; font: 600 14px/33px var(--font-body); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="head">
+    <img class="banner" src="../assets/f141_banner.png" alt="单项奖励 完成任务可获取高额奖励">
+    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <a class="back-btn" href="frame_071.html" data-back="frame_071.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">累计获得投资金额(USDT)</div>
+      <div class="v">16035.59</div>
+      <div class="line"></div>
+      <div class="k2">今日已获投资金额(USDT)</div>
+      <div class="v2">+1035.0</div>
+    </div>
+    <div class="stat alt">
+      <div class="k">累计获得提现金额(USDT)</div>
+      <div class="v">16035.59</div>
+      <div class="line"></div>
+      <div class="k2">今日已获提现金额(USDT)</div>
+      <div class="v2">+1035.0</div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="sec">正在进行中的任务</div>
+    <div class="tasks">
+      <div class="card task">
+        <h3>每直推一个投资会员，可获奖励</h3>
+        <div class="d">这里是奖励详情</div>
+        <div class="ft"><span>今日已完成 2 个</span><a class="btn-primary" href="frame_192.html">去邀请</a></div>
+      </div>
+      <div class="card task">
+        <h3>每直推一个投资会员复购，可获奖励</h3>
+        <div class="d">这里是奖励详情</div>
+        <div class="ft"><span>今日已完成 2 个</span><a class="btn-primary" href="frame_192.html">去邀请</a></div>
+      </div>
+      <div class="card task">
+        <h3>当天团队有效会员复购20人，可获奖励</h3>
+        <div class="d">这里是奖励详情</div>
+        <div class="ft"><span>今日已完成 2 个</span><a class="btn-primary" href="frame_192.html">去邀请</a></div>
+      </div>
+      <div class="card task tall">
+        <h3>当天每直推一个注册+实名+首次投资的，可获奖励</h3>
+        <div class="d">这里是奖励详情</div>
+        <div class="ft"><span>今日已完成 2 个</span><a class="btn-primary" href="frame_192.html">去邀请</a></div>
+      </div>
+      <div class="card task">
+        <h3>当天团队新增10个注册+实名+首次投资的用</h3>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

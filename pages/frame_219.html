@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>219 团长等级详情（中坚团长态）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 845px; min-height: 0; }
+  .phone::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 330px; background: linear-gradient(to bottom, var(--surface-tinted), var(--bg-page)); }
+  .statusbar { position: relative; margin-top: 4px; }
+  .abs { position: absolute; }
+  .back-btn { left: 15px; top: 52px; width: 33px; height: 33px; }
+  .lv-title { left: 0; right: 0; top: 92px; text-align: center; font: 700 19px/24px var(--font-display); color: var(--text-primary); }
+  .lv-tag { left: 50%; top: 121px; transform: translateX(-50%); height: 18px; padding: 0 8px; border-radius: var(--radius-sm); font: 500 11px/16px var(--font-body);
+            background: var(--bg-page-secondary); border: 1px solid var(--border); white-space: nowrap; }
+  .lv-tag.done { color: var(--text-secondary); }
+  .lv-tag.lock { color: var(--text-muted); }
+  .badge { left: 124px; top: 150px; width: 143px; height: 145px; border-radius: var(--radius-full); }
+  .arrow { top: 205px; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; color: var(--accent); }
+  .arrow .ms { font-size: 26px; }
+  .arrow.l { left: 25px; } .arrow.r { left: 340px; }
+  .cur { left: 12px; top: 313px; width: 366px; height: 152px; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+  .cur .ln { position: absolute; left: 13px; right: 13px; top: 15px; height: 24px; display: flex; justify-content: space-between; align-items: center; font: 400 14px/20px var(--font-body); color: var(--on-primary-90); }
+  .cur .ln b { display: inline-flex; align-items: center; gap: 6px; font: 600 17px/24px var(--font-display); color: var(--on-primary); }
+  .cur .ln b img { width: 25px; height: 25px; }
+  .cur .tip { position: absolute; left: 12px; right: 13px; top: 48px; height: 45px; border-radius: var(--radius); background: var(--surface-glass-15);
+              padding: 6px 9px; font: 400 12px/16px var(--font-body); color: var(--on-primary-80); }
+  .cur .btns { position: absolute; left: 12px; right: 13px; top: 106px; display: flex; gap: 8px; }
+  .cur .btns > * { flex: 1; height: 33px; border-radius: var(--radius-full); background: var(--surface-glass-20); border: 1px solid var(--on-primary-70);
+                   color: var(--on-primary); text-align: center; font: 500 15px/31px var(--font-body); }
+  .sec { left: 0; right: 0; top: 486px; height: 24px; display: flex; justify-content: center; align-items: center; gap: 8px; font: 600 18px/24px var(--font-display); color: var(--text-primary); }
+  .sec img { width: 17px; height: 22px; }
+  .ev { left: 17px; width: 356px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+  .ev .t { position: absolute; left: 16px; right: 16px; top: 17px; display: flex; justify-content: space-between; align-items: center; }
+  .ev .t h3 { margin: 0; font: 600 16px/22px var(--font-display); color: var(--text-primary); }
+  .ev .t span { font: 400 14px/20px var(--font-body); color: var(--text-secondary); word-spacing: 4px; }
+  .ev .bar { position: absolute; left: 17px; right: 16px; top: 52px; height: 5px; border-radius: var(--radius-full); background: var(--bg-page-secondary); overflow: hidden; }
+  .ev .bar i { display: block; height: 100%; border-radius: var(--radius-full); background: var(--gradient-primary); }
+  .ev .st { position: absolute; left: 17px; top: 71px; font: 400 12px/18px var(--font-body); color: var(--text-muted); }
+  .ev .st b { margin-left: 8px; font: 600 13px/18px var(--font-body); color: var(--text-primary); }
+  .ev .pct { position: absolute; right: 17px; top: 76px; font: 700 24px/28px var(--font-display); color: var(--text-price); }
+  .ev .ok { position: absolute; right: 16px; top: 73px; width: 63px; height: 33px; border-radius: var(--radius-full); text-align: center; font: 500 15px/33px var(--font-body); }
+  .ev .note { position: absolute; left: 22px; top: 121px; font: 400 12px/18px var(--font-body); color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <a class="abs back-btn" href="frame_116.html" data-back="frame_116.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+  <div class="abs lv-title">中坚团长</div>
+  <span class="abs lv-tag done">已达成</span>
+  <img class="abs badge" src="../assets/f219_badge.png" alt="中坚团长徽章">
+  <a class="abs arrow l" href="frame_218.html" aria-label="上一级"><span class="ms">chevron_left</span></a>
+  <a class="abs arrow r" href="frame_220.html" aria-label="下一级"><span class="ms">chevron_right</span></a>
+  <section class="abs cur card-hero">
+    <div class="ln"><span>您的当前等级</span><b><img src="data:image/png;base64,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" alt="">中坚团长</b></div>
+    <div class="tip">提示：如果各项数据都显示已达标，等级却没更新，请点击下方「我的团队」即可更新等级状态</div>
+    <div class="btns"><a href="frame_116.html">我的团队</a><button type="button">规则说明</button><a href="frame_222.html">查看奖励</a></div>
+  </section>
+  <h2 class="abs sec"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAaCAYAAAC3g3x9AAADPUlEQVR42p2VS09bVxSFv318ucbXxmD8CNhgF9QADS1NOqiqjlK1UiU667g/ht+Tf9BBBx1EiiJFVaVSIErbpNjmZfzG9rV97unANvgZkW7p6GpvHa2z9l7rniP20r4BAOl96Kf9EOnVjTEjteF8ONTdpt66T8wCA7BGNw4xQ+5If0BYkyXpte0TLCcAeHQbLujprKR/qumPyppsQzDaI5CIsPvT98wFA5w8+4Xi0TsQQZTcv+XBLD1jmLNtkp99TGxnnebpFTf5Aq1yHUSNiGLGRFRT2xDBa3dw8yUcy2F9b4dgPIKn9YT6M1UeHCRK4Q85dJou+ZdH6IsasUSCecdhvFMR6a0h9YZaNojysbq9yZP9p7QbLbLHb8i/OMRZCiOeATVDdumJY8wwoAie1uiWS2J1hcyjLd6m07x+9TuliyuqVyVE3Zl8uq0M6pa2CBhD8eyS419fYioN9p58zs6jXVrFKvXrEkqpSYOPjcFnBbYOBoqJCLrbpV6uYHmKtdUU0eUIhdw5Z+9Oabfbt6AyxfUigs83//BguLiwEGY9nUG7bXL/vEU6Bttnk8/lqFYqEyzHASd8uLwc5dun35FeW6NQKJLNZzk5OqQ2BWz8kjDGjAJ6xqNer3FTLJP89As24hk2Euss+xdoVmqc/HWC1ronyowbx2cFtg6G/0u33aJcKuFY82RiSR4sRknFVoktRiiVS1wWr/D6gNNidIbSo12rVznNZTk/P8OnIRWOsxFPsuiEyF6eUShfzwS0phW7WpO7zFOqljh8c0T6QYqHqQyR4BLpeJLcZZ5qoz5VoKmAnjH4fRYb0RRfbu6RWIzi9/vptrsElU3I71BvNe7PECBg2Txe2+bHx9+wEo7R1R5up81XqV1+2P6aF3//wc9/PidbvnjPDIfsoI1HrdlAdzUrTpS1YIyoHSLhRMiEV/gk8RGbkSS1doOL2jVdTyMIYi/tm3ELDHIlikhggeRinEQwQiK0THg+iBKFABX3ht9yx7y++peO10WJ6rU87qdB7hmP60aFwk0ZJYr5ORvbN3d37Qu0Oi7aeLc16z5Po4hgMDQ7Ls2OO3PPe0X50BiQUdOu814u/J939D/j22lZtUCzkwAAAABJRU5ErkJggg==" alt="">升级评估<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAaCAYAAAC3g3x9AAADR0lEQVR42o2V6W8TVxTFf288HttJiB28JM7aqragiEA2VaWlCxUSUlWVfqj69/QP6vcWodIiJIpIICp1WwUMJVUw2I5NsJPYzHjm8sFLZsbO8qTR6G3n3Xvue+coI/a10GsKaHeVUgCIHEwrpTz9QU0/gFIIB4v9G/1g3QP9a7XeIEefPGi6C+QG1zhhExEQQQ8bhE+fQukaiAsU5U3Z39wpigjiOIykE5z5/gqRZIzHP/1O5Z/niDi42dG8BWEwhwKBoM74+Q849+2nzCyfJRwddtewH1Cpw9N1bJtw9BTpcxniiQTsNGiUd3AsyxWH+CKUdprKj9yJIDQcIZ5KIq9NyutPaVbrBEIGuhH0BKMfxh/SqXxnsTgOdq1BeT1PdeN/Fq59QWImTX71EU/uPuRto4FS6gBQkF6lupR2+1pAw9xt8O+v90jOTnJ26SLZlfPUqm/YuLNKy7JOfm1EBJRi/02d/e3XzEzNcnF5kZFAmOerOV4+/g+71epRpfk3uz/vHCRT48xf+JAhdHK37rF24zb16o6Hd/3Y6Dr/2NgY01PTlJ4VWL99n/KrEsmxOObuPpXtMrZto5QiEAhnfzwubaUUtuPQMi1GjGGycxmWLiwwOzNHtVKhVHrVA+yL0C0SItJLZyKR4vLSJ6wsLpNOT6LrOmvlB1RKRSzT7D0MvV8DxJOu4zi8P/Ue3139hktLHzMWjWFZLf7MPeLGzZ/ZKmy5BEKO5tC2babHJ7l++RpfzV8iHIiQ39jgj9wa9/9+yGZhE9OyQCmUahdO9wur+4GEjBCTp8fRHLh59xb5wiabxS1eVorU9urYTpu37n1VSqEdKgoiRIwwUWMI/S2kgqMsTmS5kllhfipLOGj4BNkToXg4jA9F+fLMR3yWWWYuniY2NEokFCKgNJqWSSw0wpMXz9ht7oHyirPeBRMEDcX8RJYfFq7yeWaJ9GgKQ2+faTsOhVqJ354+4JfcHaqNOkppx3kK1Jp1/irkKdYqCAoN2DUbvKiVqTZqFOvbFOtVLLvVr0yA8roeBDWdiBEioAJIR2xa0mLPbOKIc6xV6P5rbTktrGbLo+LtK9HveIMsVj/a2roVP8IefGMncr3DLHYQh+8A48KJKpsiGksAAAAASUVORK5CYII=" alt=""></h2>
+  <section class="abs ev" style="top:527px;height:125px">
+    <div class="t"><h3>个人累计投资</h3><span>达到 44445 USDT</span></div>
+    <div class="bar"><i style="width:60%"></i></div>
+    <div class="st">当前统计(人)：<b>4000</b><br>升级差距(人)：<b>800</b></div>
+    <div class="pct">62%</div>
+  </section>
+  <section class="abs ev" style="top:661px;height:156px">
+    <div class="t"><h3>一级投资人数</h3><span>达到 44445 人</span></div>
+    <div class="bar"><i style="width:100%"></i></div>
+    <div class="st">当前统计(人)：<b>4000</b><br>升级差距(人)：<b>0</b></div>
+    <span class="ok btn-primary">已达成</span>
+    <div class="note">•&nbsp; 统计人数包含VIP1人数</div>
+  </section>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

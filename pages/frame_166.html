@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>166 地址管理（地址列表态）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 845px; display: flex; flex-direction: column; }
+  .list { flex: 1; padding: 13px 17px 0; display: flex; flex-direction: column; gap: 8px; }
+  .addr { height: 120px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); padding: 12px 12px 0; box-shadow: var(--shadow-sm); }
+  .who { display: flex; gap: 16px; font: 400 14px/18px var(--font-body); color: var(--text-secondary); }
+  .loc { margin-top: 6px; padding-bottom: 9px; border-bottom: 1px solid var(--divider-soft); font: 600 15px/20px var(--font-body); color: var(--text-primary); }
+  .ops { height: 40px; display: flex; align-items: center; justify-content: space-between; }
+  .def { display: flex; align-items: center; gap: 7px; font: 500 12px/16px var(--font-body); color: var(--info); padding: 0 0 0 2px; }
+  .def .box { width: 20px; height: 20px; border: 1.5px solid var(--border-control); border-radius: var(--radius-sm); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; }
+  .def.is-on .box { background: var(--primary); border-color: var(--primary); }
+  .def.is-on .box::after { content: ""; width: 9px; height: 5px; border: 2px solid var(--on-primary); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+  .r { display: flex; gap: 28px; }
+  .r > * { font: 400 12px/16px var(--font-body); color: var(--text-muted); }
+  .bar { background: var(--surface); border-top: 1px solid var(--border-bar); padding: 9px 17px 0; }
+  .bar .new { display: block; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
+  .bar .home-indicator { height: 44px; padding-bottom: 9px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <div class="left"><a class="back-btn" href="frame_074.html" data-back="frame_074.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+    <div class="title">地址管理</div>
+  </div>
+  <div class="list">
+    <div class="addr">
+      <div class="who"><span>张*丽</span><span>199****9092</span></div>
+      <div class="loc">北京省北京市东城区 金茂北******Y20楼</div>
+      <div class="ops">
+        <button type="button" class="def" data-toggle><span class="box"></span>已设为默认</button>
+        <span class="r"><button type="button">删除</button><a href="frame_169.html">修改</a></span>
+      </div>
+    </div>
+    <div class="addr">
+      <div class="who"><span>张*丽</span><span>199****9092</span></div>
+      <div class="loc">北京省北京市东城区 金茂北******Y20楼</div>
+      <div class="ops">
+        <button type="button" class="def" data-toggle><span class="box"></span>已设为默认</button>
+        <span class="r"><button type="button">删除</button><a href="frame_169.html">修改</a></span>
+      </div>
+    </div>
+    <div class="addr">
+      <div class="who"><span>张*丽</span><span>199****9092</span></div>
+      <div class="loc">北京省北京市东城区 金茂北******Y20楼</div>
+      <div class="ops">
+        <button type="button" class="def" data-toggle><span class="box"></span>已设为默认</button>
+        <span class="r"><button type="button">删除</button><a href="frame_169.html">修改</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="bar">
+    <a class="btn-primary new" href="frame_167.html">新建收货地址</a>
+    <div class="home-indicator"></div>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

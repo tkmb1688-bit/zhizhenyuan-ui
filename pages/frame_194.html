@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>194 邀请好友 — 复制成功 Toast 反馈态</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 844px; }
+  .statusbar { position: relative; z-index: 2; }
+  .banner { position: absolute; left: 0; top: 42px; width: 390px; height: 396px; }
+  .phone > .back-btn { position: absolute; left: 17px; top: 52px; z-index: 3; }
+  .box { position: absolute; left: 17px; right: 17px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 0 12px 0 13px; }
+  .box .lb { font: 500 14px/20px var(--font-body); color: var(--text-secondary); }
+  .box .code { font: 500 16px/22px var(--font-body); color: var(--text-primary); }
+  .box .link { font: 400 14px/17.7px var(--font-body); color: var(--text-primary); white-space: nowrap; }
+  .box .cp { position: absolute; right: 12px; width: 61px; height: 33px; border-radius: var(--radius-full); background: var(--surface-tinted); color: var(--text-secondary);
+             display: inline-flex; align-items: center; justify-content: center; gap: 3px; font: 500 12px/1 var(--font-body); }
+  .box .cp .ms { font-size: 15px; }
+  .b1 { position: absolute; left: 17px; right: 17px; height: 48px; font: 600 15px/48px var(--font-body); text-align: center; }
+  .b2 { position: absolute; left: 17px; right: 17px; height: 49px; font: 600 15px/47px var(--font-body); text-align: center; color: var(--text-primary); border-color: var(--border-control); }
+  .toast { position: absolute; z-index: 10; width: 83px; height: 78px; opacity: 0.92; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; line-height: 18px; }
+  .toast .ms { font-size: 22px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <img class="banner" src="../assets/f192_banner.png" alt="邀请好友 加入智臻源">
+  <a class="back-btn" href="frame_193.html" data-back="frame_193.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+
+  <section class="box" style="top: 421.7px; height: 85px; padding-top: 12px;">
+    <div class="lb">我的邀请码</div>
+    <div class="code" style="margin-top: 14px;">fg5rfEDFfg</div>
+    <button type="button" class="cp" style="top: 40px" data-copy="fg5rfEDFfg" data-href="frame_194.html"><span class="ms">content_copy</span>复制</button>
+  </section>
+
+  <section class="box" style="top: 521.7px; height: 140.8px; padding-top: 12px;">
+    <div class="lb">Android 安卓手机用户 下载链接</div>
+    <div class="link" style="margin-top: 7px;">https://www.bsmkweb.cc/activity /<br>referral-entry/CPA?ref<br>=CPA_00TINMPH3Keb.cc/activity /<br>referral-entry/CPAref = CPA_<br>00TINMPH3K</div>
+    <button type="button" class="cp" style="top: 67px" data-copy="https://www.bsmkweb.cc/activity /referral-entry/CPA?ref=CPA_00TINMPH3Keb.cc/activity /referral-entry/CPAref = CPA_00TINMPH3K" data-href="frame_194.html"><span class="ms">content_copy</span>复制</button>
+  </section>
+
+  <button type="button" class="btn-primary b1" style="top: 675.9px" data-copy="https://www.bsmkweb.cc/activity /referral-entry/CPA?ref=CPA_00TINMPH3Keb.cc/activity /referral-entry/CPAref = CPA_00TINMPH3K fg5rfEDFfg" data-href="frame_194.html">一键复制「链接+邀请码」</button>
+  <a class="btn-outline b2" style="top: 734.4px" href="frame_197.html">生成邀请图</a>
+
+  <div class="toast" style="left: 154px; top: 385px;"><span class="ms">check</span>已复制</div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

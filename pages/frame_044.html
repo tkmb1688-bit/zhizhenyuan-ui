@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>044 富文本文章详情页</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 853px; min-height: 0; }
+  .article { padding: 0 25px 0 26px; color: var(--text-primary); }
+  .pic { height: 225px; background: var(--surface-tinted); border: 1px solid var(--border-card); display: flex; align-items: center; justify-content: center; }
+  .pic .ms { font-size: 130px; color: color-mix(in srgb, var(--primary) 25%, transparent); }
+  .pic-top { margin-top: -140px; }
+  .article h2 { margin: 20px 0 0; font: 600 16px/22px var(--font-display); color: var(--text-primary); }
+  .article p { margin: 8px 0 12px; font: 400 15px/21px var(--font-body); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="article">
+    <div class="pic pic-top"><span class="ms fill">image</span></div>
+    <h2>1.一级标题</h2>
+    <p>本公司是一家专注于人工智能技术研发与行业应用落地的创新型科技企业，致力于以先进的 AI 技术推动企业数字化升级与智能化转型。公司聚焦机器学习、深度学习、自然语言处理、计算机视觉、大模型应用及智能数据分析等核心领域，持续构建自主可控的技术能力与产品体系，为不同行业客户提供高效、可靠、可持续的智能化解决方案。</p>
+    <div class="pic"><span class="ms fill">image</span></div>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

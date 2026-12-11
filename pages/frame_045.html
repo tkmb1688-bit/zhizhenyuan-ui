@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>045 知识学堂（分类问答列表页）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 845px; min-height: 0; }
+  .head { position: relative; }
+  .head .statusbar { position: relative; z-index: 2; height: 40px; background: var(--surface); }
+  .head .banner { display: block; width: 390px; height: 117px; object-fit: cover; }
+  .navbar { position: absolute; left: 0; right: 0; top: 44px; height: 42px; z-index: 3; }
+  .navbar .title { color: var(--on-primary); }
+  .tabs-wrap { padding: 17px 0 0 16px; display: flex; gap: 10px; overflow: hidden; }
+  .pill { flex: none; min-width: 54px; height: 31px; padding: 0 14px; border-radius: var(--radius-full);
+          border: 1px solid var(--border-control); background: var(--surface); color: var(--text-secondary);
+          font: 500 14px/29px var(--font-body); text-align: center; }
+  .pill.is-active { background: var(--gradient-primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+  .qa-list { padding: 17px 16px 0; display: flex; flex-direction: column; gap: 14.5px; }
+  .qa { display: flex; flex-direction: column; justify-content: space-between; padding: 14px 16px 12px; height: 107px; }
+  .qa .q { font: 500 15px/21px var(--font-body); color: var(--text-primary); }
+  .qa .ft { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--divider-soft); }
+  .qa .more { font: 500 13px/16px var(--font-body); color: var(--primary); }
+  .qa .ms { font-size: 18px; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="head">
+    <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <img class="banner" src="../assets/f045_banner.png" alt="知识学堂头图">
+    <div class="navbar">
+      <div class="left"><a class="back-btn" href="frame_037.html" data-back="frame_037.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+      <div class="title">知识学堂</div>
+    </div>
+  </div>
+
+  <div class="tabs-wrap" data-tabs>
+    <button type="button" class="pill is-active" data-tab>Tab</button>
+    <button type="button" class="pill" data-tab>Tab</button>
+    <button type="button" class="pill" data-tab>Tab</button>
+    <button type="button" class="pill" data-tab>Tab</button>
+    <button type="button" class="pill" data-tab>Tab</button>
+    <button type="button" class="pill" data-tab>Tab</button>
+    <button type="button" class="pill" data-tab>Tab</button>
+  </div>
+
+  <div class="qa-list">
+    <a class="qa card" href="frame_046.html">
+      <div class="q">安卓系统手机如何下载交易所? 手机如何下载交易所?</div>
+      <div class="ft"><span class="more">查看详情</span><span class="ms">arrow_forward</span></div>
+    </a>
+    <a class="qa card" href="frame_046.html">
+      <div class="q">安卓系统手机如何下载交易所? 手机如何下载交易所?</div>
+      <div class="ft"><span class="more">查看详情</span><span class="ms">arrow_forward</span></div>
+    </a>
+    <a class="qa card" href="frame_046.html">
+      <div class="q">安卓系统手机如何下载交易所? 手机如何下载交易所?</div>
+      <div class="ft"><span class="more">查看详情</span><span class="ms">arrow_forward</span></div>
+    </a>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

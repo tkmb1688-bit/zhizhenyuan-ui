@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>108 余额宝主页（活期复利理财）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .navbar { margin-top: -6px; }
+  .asset { margin: 18px 17px 0; height: 187px; padding: 15px 16px 0; border-radius: var(--radius-lg); }
+  .asset .lbl { display: flex; align-items: center; gap: 3px; font: 400 12px/16px var(--font-body); color: var(--text-secondary); }
+  .asset .lbl button { color: var(--text-secondary); display: inline-flex; }
+  .asset .lbl .ms { font-size: 13px; }
+  .asset .big { margin-top: 2px; font: 700 24px/32px var(--font-mono); color: var(--text-primary); }
+  .asset .cols { display: flex; margin-top: 12px; }
+  .asset .cols div { flex: 1; font: 400 12px/16px var(--font-body); color: var(--text-secondary); }
+  .asset .cols b { display: block; font: 700 16px/22px var(--font-mono); color: var(--text-primary); }
+  .asset .ops { display: flex; gap: 9px; margin-top: 14px; }
+  .asset .ops a { flex: 1; height: 41px; display: flex; align-items: center; justify-content: center; gap: 4px; font: 600 15px/41px var(--font-body); }
+  .asset .ops .ms { font-size: 18px; }
+  .intro { margin: 13px 17px 0; padding: 11px 12px; border: 1px solid var(--border-card); border-radius: var(--radius-md); background: var(--bg-page-secondary);
+           font: 400 14px/21px var(--font-body); color: var(--text-muted); }
+  .calc { margin: 14px 8px 0 17px; height: 67px; border-radius: var(--radius-md); background: var(--gradient-primary); display: flex; align-items: center; padding-right: 12px; }
+  .calc img { width: 97px; height: 65px; }
+  .calc .t { margin-left: 4px; font: 700 18px/24px var(--font-display); letter-spacing: 1px; color: var(--on-primary); }
+  .calc .go { margin-left: auto; height: 24px; padding: 0 9px; border-radius: var(--radius-full); background: var(--surface); color: var(--text-primary); font: 600 12px/24px var(--font-body); }
+  .flow { margin-top: 36px; background: var(--surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 20px 17px 10px; }
+  .flow h2 { margin: 0 0 4px; font: 600 16px/24px var(--font-display); color: var(--text-primary); }
+  .item { display: flex; justify-content: space-between; height: 67px; padding-top: 12px; border-bottom: 1px solid var(--divider-soft); }
+  .item .l div { font: 500 14px/19px var(--font-body); color: var(--text-primary); }
+  .item .l small, .item .r small { display: block; font: 400 12px/18px var(--font-body); color: var(--text-muted); }
+  .item .r { text-align: right; }
+  .item .r div { font: 700 16px/22px var(--font-mono); color: var(--text-price-list); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <div class="left"><a class="back-btn" href="frame_071.html" data-back="frame_071.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+    <div class="title">余额宝</div>
+  </div>
+
+  <div class="card asset">
+    <div class="lbl">余额宝余额USDT)<button type="button" data-toggle aria-label="显示/隐藏"><span class="ms">visibility</span></button></div>
+    <div class="big">884,573.08</div>
+    <div class="cols">
+      <div>提现余额(USDT)<b>281.00</b></div>
+      <div>累计收益(USDT)<b>281.00</b></div>
+      <div>余额宝日复利利率<b>1.21%</b></div>
+    </div>
+    <div class="ops">
+      <a class="btn-outline" href="frame_113.html"><span class="ms">chevron_left</span>转出</a>
+      <a class="btn-primary" href="frame_111.html"><span class="ms">chevron_left</span>转入</a>
+    </div>
+  </div>
+
+  <div class="intro">余额宝作为投资理财的一个收益延伸，转入转出没有任何时间限制，每日限制转入和转出各20次，日利率为0.3%，每日23:00准时结算利息到余额宝的总金额上面，余额宝的收益是按照复利模式来计算的，利息除了会根据本金计算外，新得到的利息同样可以生息，(利息只计入小数点后两位，从小数点后三位开始四舍五入)</div>
+
+  <a class="calc" href="frame_109.html">
+    <img src="../assets/f108_calc.png" alt="复利计算器图标">
+    <span class="t">复利计算器</span>
+    <span class="go">计算未来收益</span>
+  </a>
+
+  <section class="flow">
+    <h2>资金明细</h2>
+    <div class="item"><div class="l"><div>活期理财购买</div><small>2024-07-25 12:34</small></div><div class="r"><div>+10 USDT</div><small>余额 244 USDT</small></div></div>
+    <div class="item"><div class="l"><div>活期理财购买</div><small>2024-07-25 12:34</small></div><div class="r"><div>+10 USDT</div><small>余额 244 USDT</small></div></div>
+    <div class="item"><div class="l"><div>活期理财购买</div><small>2024-07-25 12:34</small></div><div class="r"><div>+10 USDT</div><small>余额 244 USDT</small></div></div>
+    <div class="item"><div class="l"><div>活期理财购买</div><small>2024-07-25 12:34</small></div><div class="r"><div>+10 USDT</div><small>余额 244 USDT</small></div></div>
+    <div class="item"><div class="l"><div>活期理财购买</div><small>2024-07-25 12:34</small></div><div class="r"><div>+10 USDT</div><small>余额 244 USDT</small></div></div>
+    <div class="item"><div class="l"><div>活期理财购买</div><small>2024-07-25 12:34</small></div><div class="r"><div>+10 USDT</div><small>余额 244 USDT</small></div></div>
+    <div class="item"><div class="l"><div>活期理财购买</div><small>2024-07-25 12:34</small></div><div class="r"><div>+10 USDT</div><small>余额 244 USDT</small></div></div>
+  </section>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>192 邀请好友 — 机型选择入口页</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 844px; }
+  .statusbar { position: relative; z-index: 2; }
+  .banner { position: absolute; left: 0; top: 42px; width: 390px; height: 396px; }
+  .phone > .back-btn { position: absolute; left: 17px; top: 52px; z-index: 3; }
+  .os { position: absolute; left: 17px; right: 17px; height: 141.7px; padding: 16px 16px 0; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+  .os .hd { display: flex; align-items: center; gap: 8px; height: 42px; }
+  .os .hd img { width: 42px; height: 42px; border-radius: var(--radius-full); flex: none; }
+  .os .hd .tx { flex: 1; min-width: 0; }
+  .os .hd .tt { font: 600 16px/21px var(--font-body); color: var(--text-primary); white-space: nowrap; }
+  .os .hd .st { font-size: 12px; line-height: 16px; color: var(--text-secondary); white-space: nowrap; }
+  .os .faq { height: 33px; padding: 0 12px; font: 500 14px/31px var(--font-body); color: var(--text-secondary); border: 1px solid var(--border-control); border-radius: var(--radius-full); background: var(--surface); flex: none; }
+  .os .go { display: block; margin-top: 18px; height: 48px; font: 600 16px/48px var(--font-body); text-align: center; }
+  .os.a { top: 421.7px; }
+  .os.i { top: 581.7px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <img class="banner" src="../assets/f192_banner.png" alt="邀请好友 加入智臻源">
+  <a class="back-btn" href="frame_074.html" data-back="frame_074.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+
+  <section class="os a">
+    <div class="hd">
+      <img src="data:image/png;base64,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" alt="Android">
+      <div class="tx"><div class="tt">Android 安卓手机用户</div><div class="st">小米、VIVO、OPPO等品牌手机</div></div>
+      <button type="button" class="faq">常见问题</button>
+    </div>
+    <a class="btn-primary go" href="frame_193.html">邀请好友</a>
+  </section>
+
+  <section class="os i">
+    <div class="hd">
+      <img src="data:image/png;base64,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" alt="iOS">
+      <div class="tx"><div class="tt">IOS 苹果手机用户</div><div class="st">苹果iPhone、iPad等设备</div></div>
+      <button type="button" class="faq">常见问题</button>
+    </div>
+    <a class="btn-primary go" href="frame_193.html">邀请好友</a>
+  </section>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

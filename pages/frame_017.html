@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>017 搜索页（默认搜索历史态）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 844px; }
+  .searchbar { position: absolute; left: 0; right: 0; top: 44px; height: 50px; }
+  .searchbar .back-btn { position: absolute; left: 11px; top: 9px; }
+  .searchbar .box { position: absolute; left: 63px; width: 309px; height: 50px; border-radius: var(--radius-full);
+                    background: var(--surface); border: 1px solid var(--border-card); display: flex; align-items: center; padding: 0 12px 0 17px; gap: 10px; }
+  .searchbar input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 400 15px/1 var(--font-body); color: var(--text-primary); }
+  .searchbar input::placeholder { color: var(--text-muted); }
+  .searchbar .go { color: var(--text-primary); display: inline-flex; }
+  .searchbar .go .ms { font-size: 24px; }
+  .hist-head { position: absolute; left: 21px; right: 20px; top: 118px; display: flex; justify-content: space-between; align-items: center; }
+  .hist-head h2 { margin: 0; font: 700 17px/24px var(--font-display); color: var(--text-primary); }
+  .hist-head button { color: var(--text-secondary); display: inline-flex; }
+  .hist-head button .ms { font-size: 22px; }
+  .chips { position: absolute; left: 20px; right: 22px; top: 153px; display: flex; flex-wrap: wrap; gap: 10px 8px; }
+  .chips a, .chips .more { height: 32px; padding: 0 14px; border-radius: var(--radius-full); border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+             background: var(--surface); display: inline-flex; align-items: center; font: 400 14px/1 var(--font-body); color: var(--text-primary); }
+  .chips .more { margin-left: auto; width: 32px; padding: 0; justify-content: center; color: var(--primary); }
+  .chips .more .ms { font-size: 18px; }
+  .chips .br { flex-basis: 100%; height: 0; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+
+  <div class="searchbar">
+    <a class="back-btn plain" href="frame_020.html" data-back="frame_020.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+    <label class="box">
+      <input type="search" placeholder="搜索默认文案">
+      <a class="go" href="frame_019.html" aria-label="搜索"><span class="ms">search</span></a>
+    </label>
+  </div>
+
+  <div class="hist-head">
+    <h2>搜索历史</h2>
+    <button type="button" aria-label="清空"><span class="ms">delete</span></button>
+  </div>
+
+  <div class="chips">
+    <a href="frame_019.html">搜索文案</a>
+    <a href="frame_019.html">地图</a>
+    <a href="frame_019.html">语音</a>
+    <a href="frame_019.html">噼里啪啦</a>
+    <span class="br"></span>
+    <a href="frame_019.html">搜索文案搜索文案搜索文案</a>
+    <a href="frame_019.html">其他</a>
+    <button type="button" class="more" data-toggle aria-label="展开"><span class="ms">expand_more</span></button>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

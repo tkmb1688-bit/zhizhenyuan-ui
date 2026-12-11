@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>008 通过邮箱重置密码页（含自定义键盘浮层）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 844px; }
+  .phone > .back-btn { position: absolute; left: 12px; top: 52px; width: 33px; height: 33px; }
+  .art { position: absolute; left: 108px; top: 146px; width: 173px; height: 118px; }
+  .heading { position: absolute; left: 0; right: 0; top: 301px; margin: 0; text-align: center; font: 700 22px/28px var(--font-display); color: var(--text-primary); }
+  .sub { position: absolute; left: 0; right: 0; top: 335px; margin: 0; text-align: center; font: 400 13px/18px var(--font-body); color: var(--text-secondary); }
+  .field { position: absolute; left: 24px; top: 368px; width: 341px; height: 57px; border-radius: var(--radius-full);
+           background: var(--surface); border: 1px solid var(--border-control); display: flex; align-items: center; padding: 0 16px 0 18px; gap: 10px; }
+  .field .lead { color: var(--primary); font-size: 22px; }
+  .field input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 400 15px/1 var(--font-body); color: var(--text-primary); }
+  .field input::placeholder { color: var(--text-muted); }
+  .field .suffix { display: flex; align-items: center; gap: 2px; font: 700 16px/1 var(--font-body); color: var(--text-primary); }
+  .field .suffix .ms { font-size: 16px; }
+  .submit { position: absolute; left: 24px; top: 443px; width: 341px; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
+  .keypad { position: absolute; left: 0; right: 0; top: 513px; bottom: 0; background: var(--bg-page-secondary);
+            border: 1px solid var(--border); border-radius: var(--radius-xl) var(--radius-xl) 40px 40px; }
+  .keypad .key { position: absolute; width: 120px; height: 52px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm);
+                 display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-primary); }
+  .keypad .key b { font: 400 20px/22px var(--font-body); }
+  .keypad .key small { font: 600 10px/12px var(--font-body); letter-spacing: 2px; margin-top: 2px; }
+  .keypad .c1 { left: 7px; } .keypad .c2 { left: 135px; } .keypad .c3 { left: 262px; }
+  .keypad .r1 { top: 25px; } .keypad .r2 { top: 83px; } .keypad .r3 { top: 141px; } .keypad .r4 { top: 200px; }
+  .keypad .del { background: transparent; box-shadow: none; }
+  .keypad .del .ms { font-size: 24px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <a class="back-btn" href="frame_006.html" data-back="frame_006.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+  <img class="img art" src="../assets/f008_mail.png" alt="信封插画">
+
+  <h1 class="heading">通过邮箱重置密码</h1>
+  <p class="sub">通过手邮箱验证身份后重置密码</p>
+
+  <label class="field">
+    <span class="ms lead">mail</span>
+    <input type="text" placeholder="请输入你的邮箱账号">
+    <button type="button" class="suffix">@gmail<span class="ms">unfold_more</span></button>
+  </label>
+
+  <a class="btn-primary submit" href="frame_009.html">获取验证码</a>
+
+  <div class="keypad">
+    <button type="button" class="key c1 r1"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c2 r1"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c3 r1"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c1 r2"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c2 r2"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c3 r2"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c1 r3"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c2 r3"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c3 r3"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c2 r4"><b>3</b></button>
+    <button type="button" class="key c3 r4 del" aria-label="删除"><span class="ms">backspace</span></button>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>050 在线客服（WebView 容器页）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 845px; min-height: 0; display: flex; flex-direction: column; background: var(--surface); }
+  .head { background: var(--bg-page); padding-bottom: 6px; border-bottom: 1px solid var(--border-bar); }
+  .back-btn.light { background: var(--surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+  .webview { flex: 1; background: var(--surface); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="head">
+    <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <div class="navbar">
+      <div class="left"><a class="back-btn light" href="frame_049.html" data-back="frame_049.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+      <div class="title">在线客服</div>
+    </div>
+  </div>
+  <div class="webview" aria-label="在线客服窗口"></div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

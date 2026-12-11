@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>022 商城首页（已滚动固定态 / 局部画板副本）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 853px; min-height: 0; }
+  .scroll-view { margin-top: -171px; }
+  .hero { background: var(--gradient-primary-v); color: var(--on-primary); padding-bottom: 14px; }
+  .banner { display: block; width: 390px; height: 99px; object-fit: cover; margin-top: -12px; }
+  .pts { display: flex; align-items: center; padding: 2px 16px 0 14px; gap: 6px; }
+  .pts img { width: 70px; height: 45px; border-radius: var(--radius); flex: none; object-fit: cover; }
+  .pts .info { flex: 1; min-width: 0; }
+  .pts .lb { font: 400 12px/16px var(--font-body); color: var(--on-primary-80); }
+  .pts .num { font: 700 28px/32px var(--font-display); color: var(--on-primary); font-variant-numeric: tabular-nums; letter-spacing: -0.3px; }
+  .pts .ex { flex: none; height: 28px; padding: 0 10px 0 12px; border-radius: var(--radius-full);
+             background: var(--accent); color: var(--on-accent); font: 600 12px/28px var(--font-body);
+             display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+  .pts .ex .ms { font-size: 16px; }
+
+  .quick3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7.5px; padding: 14px 16px 0; }
+  .quick3 a { height: 67px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+              font: 500 13px/18px var(--font-body); color: var(--text-primary); }
+  .quick3 img { width: 30px; height: 30px; border-radius: var(--radius); object-fit: cover; }
+
+  .vip-banner { margin: 12px 16px 0; height: 80px; border-radius: var(--radius-md); border: 1px solid var(--border-card);
+                background: linear-gradient(135deg, var(--surface-tinted) 0%, var(--accent-soft) 100%);
+                box-shadow: var(--shadow-sm); position: relative; padding: 14px 16px 0; display: block; }
+  .vip-banner .top-row { display: flex; align-items: center; gap: 10px; }
+  .vip-banner h2 { margin: 0; font: 700 18px/24px var(--font-display); color: var(--text-primary); }
+  .vip-banner .detail { height: 22px; padding: 0 10px; border-radius: var(--radius-full); border: 1px solid var(--primary);
+                        color: var(--primary); font: 500 12px/20px var(--font-body); }
+  .vip-banner .sub { margin-top: 6px; font: 400 12px/16px var(--font-body); color: var(--primary); }
+  .vip-banner .badge { position: absolute; right: 14px; top: 2px; width: 71px; height: 75px; object-fit: cover;
+                       clip-path: polygon(50% 0%, 96% 24%, 96% 76%, 50% 100%, 4% 76%, 4% 24%); }
+
+  .shop-panel { margin-top: 12px; background: var(--surface); border-top: 1px solid var(--border-card);
+                border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 14px 0 92px; }
+  .search-box { margin: 0 13px; height: 38px; border-radius: var(--radius-full); border: 1px solid var(--border-control);
+                background: var(--bg-page); display: flex; align-items: center; padding: 0 14px; gap: 8px; color: var(--text-muted); font-size: 14px; }
+  .search-box .ms { font-size: 19px; color: var(--text-secondary); }
+
+  .sec-hd { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 0; }
+  .sec-hd h3 { margin: 0; font: 600 17px/24px var(--font-display); color: var(--text-primary); }
+  .sec-hd a { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; color: var(--text-secondary); }
+  .sec-hd a .ms { font-size: 17px; }
+
+  .cats { display: flex; gap: 8px; padding: 12px 0 0 16px; overflow: hidden; white-space: nowrap; }
+  .cats button { flex: none; height: 28px; padding: 0 14px; border-radius: var(--radius-full); border: 1px solid var(--border-outline);
+                 background: var(--surface); color: var(--text-primary); font: 400 13px/26px var(--font-body); }
+  .cats button.is-active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+
+  .goods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 9px; padding: 14px 16px 0; }
+  .goods-card { display: block; }
+  .goods-card img { width: 100%; aspect-ratio: 1 / 1; border-radius: var(--radius-md); object-fit: cover; display: block; border: 1px solid var(--border-card); }
+  .goods-card .title { margin-top: 8px; font: 500 13px/18px var(--font-body); color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .goods-card .price { margin-top: 2px; font: 700 16px/22px var(--font-display); color: var(--text-price-list); font-variant-numeric: tabular-nums; }
+
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 88px; display: flex; padding-top: 10px; }
+  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; line-height: 16px; }
+  .tabbar .ms { font-size: 24px; font-variation-settings: "FILL" 1; }
+  .tabbar img { width: 24px; height: 24px; border-radius: var(--radius-sm); }
+  .tabbar .is-active { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="scroll-view">
+    <header class="hero">
+      <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+      <img class="banner" src="../assets/f020_banner.png" alt="智臻源 3D 商铺门头">
+      <div class="pts">
+        <img src="../assets/f020_coins.png" alt="积分金币">
+        <div class="info">
+          <div class="lb">我的积分</div>
+          <div class="num">4323446</div>
+        </div>
+        <a class="ex" href="frame_183.html">积分兑换现金<span class="ms">chevron_right</span></a>
+      </div>
+    </header>
+
+    <section class="quick3">
+      <a class="card" href="frame_177.html"><img src="data:image/png;base64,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" alt=""><span>我的收藏</span></a>
+      <a class="card" href="frame_190.html"><img src="data:image/png;base64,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" alt=""><span>我的订单</span></a>
+      <a class="card" href="frame_187.html"><img src="data:image/png;base64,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" alt=""><span>购物车</span></a>
+    </section>
+
+    <a class="vip-banner" href="frame_025.html">
+      <div class="top-row">
+        <h2>智臻源商城会员</h2>
+        <span class="detail">查看详情</span>
+      </div>
+      <div class="sub">银卡会员 | 钻石卡会员 | 金卡会员</div>
+      <img class="badge" src="../assets/f020_badge_silver.png" alt="智臻源会员勋章">
+    </a>
+
+    <main class="shop-panel">
+      <a class="search-box" href="frame_017.html">
+        <span class="ms">search</span>
+        <span>搜索商品</span>
+      </a>
+
+      <div class="sec-hd">
+        <h3>精选商品</h3>
+        <a href="frame_178.html">查看全部<span class="ms">chevron_right</span></a>
+      </div>
+
+      <div class="cats" data-tabs>
+        <button type="button" data-tab class="is-active">全部</button>
+        <button type="button" data-tab>美妆</button>
+        <button type="button" data-tab>女装</button>
+        <button type="button" data-tab>箱包</button>
+        <button type="button" data-tab>食品</button>
+        <button type="button" data-tab>运动服</button>
+      </div>
+
+      <div class="goods-grid">
+        <a class="goods-card" href="frame_180.html">
+          <img src="../assets/f020_goods.png" alt="商品图">
+          <div class="title">探险者便携式水壶探险...</div>
+          <div class="price">268.00 USDT</div>
+        </a>
+        <a class="goods-card" href="frame_180.html">
+          <img src="../assets/f020_goods.png" alt="商品图">
+          <div class="title">探险者便携式水壶探险...</div>
+          <div class="price">268.00 USDT</div>
+        </a>
+        <a class="goods-card" href="frame_180.html">
+          <img src="../assets/f020_goods.png" alt="商品图">
+          <div class="title">探险者便携式水壶探险...</div>
+          <div class="price">268.00 USDT</div>
+        </a>
+        <a class="goods-card" href="frame_180.html">
+          <img src="../assets/f020_goods.png" alt="商品图">
+          <div class="title">探险者便携式水壶探险...</div>
+          <div class="price">268.00 USDT</div>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <nav class="tabbar">
+    <a class="is-active" href="frame_022.html"><span class="ms">home</span>首页</a>
+    <a class="is-inactive" href="frame_037.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAE6UlEQVR42u2XWXMaVxCFv76zwQyrhZCENku2ZcdZXvP38hNTFVc5SlQWMtYCAiFArLPcPMwwAmtJ5HLil8wDw3a7T58+p+8d2a7+rPmGl+IbX/8DeBIArfW3Z0CJYqVUwct6XwXYkwGICGV3hTeb31MtrSMi/70GdBSREZfXa295UXtN1sl+MRvmF6QniHy0jjCw2CpsUXZLNDontLpNQh3+uwxEWjOcDgl1iChBRPDMAm9qP/LD3k8Uc6VF1X59BqIo4mY8YBKOccUDBKUEBCreGqW9Ms3eOR+bdcbTcdqWh7QiD41ijUaIF7lZj9XCGmWvTBgG9MY9EKiVtvBsb67O5A5aNKPZDR9bx1x0LgijEIQ03qMANLcfLcNkt/KcWmkbUyw0IEpANBERGGBixt9L3A4kxiIihEScdU+pnx0xmoxAc4cJ86Hkru3ycv2AFa8CqNvg8UucWDSzaIapLJRSCQkSA1CCgcHmyhYZ2+Ho4yH9YQ/9GYh7RejaWV5UX/HMW0VknjypUIEohRiCoLAMi7E/JIhmoOLfSTQhSlDKoFKs8nLnNTm3iNZ6yarqc/9mzAz71QMq+SoqSS5KEEVyl6QNgkbTuKzz2/GvNDoNgiiImVCSgIgFahomzwoV1irr2Jb9sA0VitXCOkW3nAaaWy1mgLQVEREf23XqzRMGwwGNZp12v4UWnephEbTtONRWN8m5eSIdpQWrxeod06ZaqOLa2SRIou4k0JziWTDh/ad3fDj/k5k/AWA6m1I/O6Y/6iOGgjlTKnaGUoLtZPDcHIYy7jIgIuTdErbtJIkkDbIYaBpM+OP0kIvOWWwvbkU1no24vukQhH7KXKwbSfQgGIaJEnXXBSKCbVoYSsUVJ96WBX8HUUCjdUL7ukUURYnlJNVQFEWMpxMCHWApO10nEgszbc39LpBY3SrJvujrpPrRbERn0GEaTOcrlgRsKINivohjOWkLl5JKYvYFF5iLc1uQVPUptZJMNx0xGPXxg9kS7amYlGJ9dYOV8iqGZaYMztfPWziaDPEDH6XUMgCNZjDtE+Aj4i7QlwTRCRP3JDcMg1p1kxc7B3iulyzUMYvcFtDtXzGeTJZiLM2B4WhIfzRAEy0JUJRgWibl4rN0758nN02TndpzDvbfksvl0qpTFylBGYogCmhenjMcDe5qYP6FH85otOoMJn2UIelEmwfMZjw2qptkMy6aCNu2Odh/w8H+d7hZd0kzi+CDKKLZOueq2yYMwyUARtHb+mVxGPnBlPFsTCFXwHGy6UidV5LPFVBKmPkz9nZesVvbw7LsheSyNAk1mna3xZ8ffqc/6N1xQQrgtq8wno7pD69xMhm8bC7ZD+L/GEpRyBXJZrJ4rks242EYar4FpsNLEsWfXTR4f/iOfr+XbFTyN9txcnjQaCzTYmt9h/3tl2QzbioeTeKKcZ+pP6WYL8XaENK1vX6XD/Ujzpvn+L4P3H8oefRAMt+/Pddjd2uf7Y0dLMu5PXig6V63OTk9JuNkKBZKBGFI8/KCTqdNEPgpqw8dnuWxh9OUjeSe8/Lsbj9nc2MHx84kJ+SQ0+YnDo/ec3MzSP39T687Ivz8GWDx/XQ2pX11SeeqhWVZ5PMFTNvCcRxuBn0GN4NHz39PBnAfEIDxZMxF65x29xLbtvByOYIwoNe7xvdnTwLwFyyX+HWgNaptAAAAAElFTkSuQmCC" alt="">智臻源</a>
+    <a class="is-inactive" href="frame_056.html"><span class="ms">area_chart</span>投资</a>
+    <a class="is-inactive" href="frame_049.html"><span class="ms">headset_mic</span>客服</a>
+    <a class="is-inactive" href="frame_074.html"><span class="ms">person</span>我的</a>
+  </nav>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

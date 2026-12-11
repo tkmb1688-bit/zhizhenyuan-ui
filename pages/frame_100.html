@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 转账已提交结果页</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 844px; }
+  .navbar { justify-content: flex-start; }
+  .icon { display: block; width: 97px; height: 103px; margin: 30px auto 0; border-radius: var(--radius-lg); }
+  h1 { margin: 22px 0 0; text-align: center; font: 600 18px/26px var(--font-display); color: var(--text-primary); }
+  .sub-box { margin: 12px 33px 0; height: 42px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface);
+             display: flex; align-items: center; justify-content: center; font: 400 14px/20px var(--font-body); color: var(--text-secondary); }
+  .detail { margin: 20px 33px 0; }
+  .detail .r { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--divider-soft); font: 400 13px/18px var(--font-body); }
+  .detail .r span:first-child { color: var(--text-secondary); flex: none; }
+  .detail .r span:last-child { color: var(--text-primary); text-align: right; word-break: break-all; font-weight: 500; }
+  .back-big { display: block; margin: 36px 33px 0; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <div class="left"><a class="back-btn" href="frame_099.html" data-back="frame_099.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+  </div>
+
+  <img class="icon" src="../assets/f100_success.png" alt="提交成功">
+  <h1>转账已提交</h1>
+  <div class="sub-box">1-3个工作日到账</div>
+
+  <div class="detail">
+    <div class="r"><span>转账金额</span><span>129 USDT</span></div>
+    <div class="r"><span>收款人</span><span>张三</span></div>
+    <div class="r"><span>收款人账号</span><span>43534543</span></div>
+    <div class="r"><span>手续费</span><span>129 USDT</span></div>
+    <div class="r"><span>发起时间</span><span>2024-7-30 12:34</span></div>
+    <div class="r"><span>订单编号</span><span>TH388919999999000000</span></div>
+  </div>
+
+  <a class="btn-primary back-big" href="frame_071.html">返回</a>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

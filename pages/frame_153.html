@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>153 重置支付密码</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 845px; }
+  .hero { position: absolute; top: 79px; left: 0; width: 390px; height: 250px; }
+  .statusbar, .navbar { position: relative; z-index: 2; }
+  .hint { position: absolute; top: 341px; left: 0; right: 0; text-align: center; font: 600 15px/22px var(--font-body); color: var(--text-primary); }
+  .key-box { position: absolute; top: 376px; left: 17px; width: 356px; height: 55px; border-radius: var(--radius-full);
+             background: var(--surface); border: 1px solid var(--border-control); display: flex; align-items: center; padding: 0 20px; }
+  .key-box:focus-within { border-color: var(--primary); }
+  .key-box input { width: 100%; border: 0; outline: none; background: transparent; text-align: center; font: 400 15px/20px var(--font-body); color: var(--text-primary); }
+  .key-box input::placeholder { color: var(--text-muted); }
+  .submit { position: absolute; top: 445px; left: 17px; width: 356px; height: 48px; font: 600 15px/48px var(--font-body); text-align: center; }
+  .kb { position: absolute; top: 513px; left: 0; width: 390px; height: 332px; background: var(--bg-page-secondary);
+        border-radius: 32px 32px 40px 40px; padding: 25px 7px 0; display: grid; grid-template-columns: repeat(3, 121px); grid-auto-rows: 52px; gap: 6px 6.5px; }
+  .kb button { background: var(--surface); border-radius: var(--radius); color: var(--text-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+  .kb button b { font: 400 21px/24px var(--font-body); }
+  .kb button small { font: 500 10px/12px var(--font-body); letter-spacing: 2px; color: var(--text-secondary); }
+  .kb .blank { visibility: hidden; }
+  .kb .del { background: transparent; box-shadow: none; }
+  .kb .del .ms { font-size: 24px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <img class="hero" src="../assets/f153_hero.png" alt="支付密码插画">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <div class="left"><a class="back-btn" href="frame_154.html" data-back="frame_154.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+    <div class="title">重置支付密码</div>
+  </div>
+  <div class="hint">请输入您的密钥</div>
+  <label class="key-box">
+    <input type="text" placeholder="请输入12位密钥" id="keyInput">
+  </label>
+  <a class="btn-primary submit" href="frame_155.html">提交</a>
+  <div class="kb">
+    <button type="button" data-key="1"><b>1</b><small>DEF</small></button>
+    <button type="button" data-key="2"><b>2</b><small>DEF</small></button>
+    <button type="button" data-key="3"><b>3</b><small>DEF</small></button>
+    <button type="button" data-key="4"><b>4</b><small>DEF</small></button>
+    <button type="button" data-key="5"><b>5</b><small>DEF</small></button>
+    <button type="button" data-key="6"><b>6</b><small>DEF</small></button>
+    <button type="button" data-key="7"><b>7</b><small>DEF</small></button>
+    <button type="button" data-key="8"><b>8</b><small>DEF</small></button>
+    <button type="button" data-key="9"><b>9</b><small>DEF</small></button>
+    <span class="blank"></span>
+    <button type="button" data-key="0"><b>0</b></button>
+    <button type="button" class="del" data-del aria-label="删除"><span class="ms">backspace</span></button>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+<script>
+(function () {
+  var ip = document.getElementById("keyInput");
+  document.querySelector(".kb").addEventListener("click", function (e) {
+    var k = e.target.closest("[data-key]");
+    if (k) { ip.value += k.getAttribute("data-key"); return; }
+    if (e.target.closest("[data-del]")) { ip.value = ip.value.slice(0, -1); }
+  });
+})();
+</script>
+</body>
+</html>

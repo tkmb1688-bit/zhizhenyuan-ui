@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>049 客服（在线客服入口主 Tab 页）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 845px; min-height: 0; }
+  .hero-wrap { position: relative; width: 390px; height: 479px; overflow: hidden; }
+  .hero-wrap img { display: block; width: 390px; height: 479px; object-fit: cover; }
+  .hero-wrap::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 110px;
+                      background: linear-gradient(to bottom, color-mix(in srgb, var(--bg-page) 0%, transparent), var(--bg-page) 94%); }
+  .statusbar { position: absolute; left: 0; right: 0; top: 0; z-index: 2; }
+  .welcome { position: relative; z-index: 2; margin: 18px 0 0; text-align: center; font: 600 22px/32px var(--font-display); color: var(--text-primary); }
+  .cta-wrap { display: flex; justify-content: center; margin-top: 26px; }
+  .cta { width: 284px; height: 50px; display: inline-flex; align-items: center; justify-content: center; font: 600 17px/1 var(--font-body); box-shadow: var(--shadow-card); }
+  .work-sep { margin: 28px 36px 0; border-top: 1px solid var(--divider-soft); }
+  .work-time { margin: 16px 0 0; text-align: center; font: 400 13px/20px var(--font-body); color: var(--text-secondary); }
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 83px; display: flex; padding-top: 8px; }
+  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; font: 400 12px/16px var(--font-body); }
+  .tabbar .ms { font-size: 24px; }
+  .tabbar .is-active { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="hero-wrap">
+    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <img src="../assets/f049_photo.png" alt="智臻源在线客服团队">
+  </div>
+
+  <div class="welcome">Hi，尊敬的用户<br>欢迎联系在线客服</div>
+  <div class="cta-wrap">
+    <a class="btn-primary cta" href="frame_050.html">在线客服</a>
+  </div>
+  <div class="work-sep"></div>
+  <div class="work-time">在线客服工作时间:<br>周一至周五 08:00-20:00</div>
+
+  <nav class="tabbar">
+    <a class="is-inactive" href="frame_037.html"><span class="ms fill">home</span>首页</a>
+    <a class="is-inactive" href="frame_190.html"><span class="ms fill">description</span>订单</a>
+    <a class="is-active" href="frame_049.html"><span class="ms fill">headset_mic</span>客服</a>
+    <a class="is-inactive" href="frame_071.html"><span class="ms fill">person</span>我的</a>
+  </nav>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>087 充值模块 UI 组件散件板</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 853px; background: var(--bg-page-secondary); border: 1px dashed var(--primary); }
+  .set { position: absolute; left: 12px; top: 7px; width: 270px; height: 149px; border: 1.5px dashed var(--primary); border-radius: var(--radius-sm); }
+  .up { position: absolute; top: 20px; width: 100px; height: 100px; border-radius: var(--radius-md); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .up.empty { left: 20px; background: var(--surface-tinted); color: var(--primary); }
+  .up.empty .ms { font-size: 36px; }
+  .up.done { left: 141px; }
+  .up.done img { width: 100%; height: 100%; object-fit: cover; }
+  .up .x { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: var(--radius-full); background: var(--surface-glass-20); color: var(--on-primary); display: inline-flex; align-items: center; justify-content: center; }
+  .up .x .ms { font-size: 16px; }
+  .icons { position: absolute; top: 40px; right: 0; display: flex; align-items: center; gap: 15px; overflow: hidden; width: 86px; }
+  .icons .ms { font-size: 26px; color: var(--text-primary); }
+  .icons img { width: 26px; height: 26px; flex: none; }
+  .tips { position: absolute; left: 12px; top: 214px; width: 368px; padding: 12px 12px 10px; border: 1px solid var(--border-card); border-radius: var(--radius-md); background: var(--surface); font: 400 13.5px/19px var(--font-body); color: var(--text-secondary); }
+  .tips p { margin: 0 0 7px; }
+  .tips p:last-child { margin: 0; }
+  .warn { position: absolute; left: 16px; top: 545px; width: 365px; padding: 10px 12px; border: 1px solid var(--border-card); border-radius: var(--radius-md); background: var(--surface); display: flex; gap: 6px; align-items: center; font: 500 12px/16px var(--font-body); color: var(--text-primary); }
+  .warn .ms { font-size: 26px; color: var(--error); flex: none; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="set">
+    <button type="button" class="up empty" aria-label="上传"><span class="ms">add</span></button>
+    <div class="up done"><img src="../assets/f093_photo.png" alt="凭证缩略图"><button type="button" class="x" aria-label="删除"><span class="ms">close</span></button></div>
+  </div>
+  <div class="icons"><span class="ms">headset_mic</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAHEklEQVR42qWXS2xU1x3Gf+fc17ztwZixoXYNNk9BELEKKCSyskAUItF1pEihCpVYoCZRqCIRJaoUCZRuGlnKqptUgbgUtYiwQEmayAmJqlClFSYkQAoYuyBij18z45m5z9PFte94bAeb9kozuiOdOd93vv93/g+Ry+xXLONRLGtZ9Ig53w979CVQQdSg/VwFe9cIlb33IOMyn5McShH7ew7zn01oI3FQKqSgxI9yEYsqoGb3ViDA6R6j9Nz3BLkqyvJQCQ+0RXZzBaKiI6oa+q0UiT91Yl7PQgCCxUnoi5565sVvLVM6dBN3+zhBowvaEmEwFMpwURkXJ2vjbSgR628hcXYtMm8tSqJeAVWLt909xvQvb+CtK4EeLCeci0tc0dAGk2R+vw39Vhoh60nI+bIrVCj5r77D21AAYx64gkfxo4r7eBsLFH4zgNdZRAWq7v+hAnNO7myepPjra/idxRqwmmPtmfdmo5k2qw1TmCiluFq+SlmVf5xJAPq/02R+9xj67QxCC/eLPKAUqJhP6fAN/M5SHVhoFp2edA/7s/t5IvUErWYrpjDDuAKVoMId+w6XS5fpy/dxrXqNgKBOa2/dNJWDwyRPdaGNmSAFIpfer5QKj1k8cp3KgSFIBBG4RLIlsYXX17zOk+knSWtp4jKOJrQIPDyAwlMeVVUl7+Y5P3Ge3ge93HHu1Hti2iRzYhvWP5oRSqClrPW/BQiabKafu4VqsSNwA4Nnss/Q29HLnvQeGrVGLGkhhawDBxBCoAkNS1o0aA1siW9hd3o3N6o3uOfcm8kpgOHjr7Axv8kip8xZEyoqPx/GX1WpAz+QPcCJthNsTWwlJmMIsfRVUEohEKRkinXWOnYnd5OW6TmJDfzNJfyWCkqCrlQYn+ruEch4zIatzWrj+OrjbIxvRBf6soBDrwUM2oOcGTvD6bHT2IHNvoZ99Bf7GXVHw7WGj7t5EuNmQ2jCIFtFJf3I9TFiPN/8PBviG9CFHm0+V+65oACOcvi8+Dlnx87y6dSnlPwS+xr38WLLizTqjRwbOsYH4x/gKx+kT/Vno8Q+awkJeKsrYPrRZiYmexv2ktEyYYZVLv3FfobtYQ5mD7JSXxmtLQUlzo2d4/3x9xmYHmDan2Zneievtr7KjuQOGvVG7MCmJ93DpcIl8l4eBASdZYKEP0OgawoV92ZSv6Aj3sFKfSVSyOgKdlldvDb8GhcmLvBW+1sYwqBvrI++fB/3nftUggrrY+t5+6dv81TmKZr0Jkxphn4SBt3Jbhq0hogAhgIJuqD2I7rzQq9zuRCCZr2ZnnQP7+bf5elvn0YIQdEvUvbLtFvtvJF7g4MrDrLaXI0lrAWGnZszFhYjVV8HRrwRXOWiCB0thCAhExxedZgLkxe4WbkJAhIiwcutL/NC8wu0WW3EZTxSrT4JBoy4Izg4CwkoQJQM8GvsCm6BIWeITfFNkTGlkLQarexK7mLUHeVA4wGOrDrC1sRWMlpmUeCoSiuXK5UrFP3i4gpod1Nga4ALQFVVuTh5ke5kN016E0KEKqRkijfb3uRo7ijtVjtNRtOCcC12Pe3Apn+qn0lvsr6gzUbe+E8SUdWi0zo49I30cal4CQ8vasekkLSZbTyeepyckcMQxpLg08E07/zwDl+Xvw73EWGHZH6VRU6aSDETAm0sBn6tjRsNRnlp8CW+LHyJUirMcEIghQxP/ZCsqAjX28rmw8kPOZU/FZ4+qq4S86tmtAkTOcso9rc1iAkzXCTCTYadYQ7dOsTFqYt4eMur/yqs96WgRO+DXo4NHeN29XZdUyuUQB9OISpaGAIBxL/IIaeMGssZEved+7w3+h4jzkikxMM+rnL5eOpjnv3+WU7eO8ld5y4+tSxLIImdX4N2LxnmgajuVzWSf9xA8ei3qOZaRdTQ6LK6SMokn0x9Qt94H01aE9sS22i32rGEhUJxpXyFgfIAl0uXuevcpeAXcJTD/O5cTOjEPmtBjlszBOZ08tblZuyrWew9D8CoKeHg8MrQK3w09RF5L48mNAxh1N0ARzk4gYOt7PpGpC4haCRPd2LcyiBmQl1rSmdaNX+FTeH4v3Afm4gIpGQKT3nYyn7kAaXW0knif20n+ee1aGMWiLA5lXNHGQFo4yaZk9sxBrLRn0tBiaqq/n/g59pJ/KUjlF7UOmM5f54SCLR8jMyJ7ViXcmFuUv9bSz4Lnji1juSZtWijsQWzwcLJaE5NCNIu7o4xCkeuo1ZVo2ZlyRlh1sB3kqT/sAnjmxUIW0OopQaT+eOZAHSfIOPi7Bxl+heD+B2l+botHJAGsiTOdWB814icMhG+fMTZcLEB1QhQcZcg7eH9pIzbWSBoqoTjmhLog2mMwRTyhziybCDKOsITDx1Ml0egTlY1o4pC6QHIOdnNk2FF9cVD68P857++qCFcFDPrTQAAAABJRU5ErkJggg==" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFMElEQVR42q2XW28bVRDHf7O79voWO2mcNGkqtelFrYBWXFpAKpc3lIIEDyAQHwDxDXjiK/ACPPABkAoSDwhVAiQKKlXFA0LQplSh6YWS5lbixE4cJ/bunuFh17HjW9LSI63X2j07M+c/M/+Zkb3Zs8ou1q42NS3Z5T5nR63SUB7sgc3HYOM0aLJ9r70IiT/BvQH2SpMh2t0i6YiANp1YoHoMyq+A6Qe1AEfaBWp0BYoE4MxB+gLE74bPpQss7QZo4xbsgbXXwDsoqPsAuAIYkJqSuArpn8AqgUi7DKeb8upxKE9AMBidVh4wCCxQFzaehto45L4MUWlFwmqFXTVUvnZWCPIS7nhQ5Vv4CjhCkIfSO+CPhfKbI9pqnDx8UzsIaxOCyf8PxR0MCfJQehv8EVDTMGILAVXQOKy9KpghHv0SIRiEyhkwuUbQWs0RvzYhBMOt0a0Rbg+xWr8TqJ4Ebz+otAShyQneQQG3nXUEOJQd5YNTbzGWGsT0oiWF6eIcH/3+FXPlJRB7GwrqQPlFxbkPzr9NBlSeE4JcZ8oTIOemeHnfExzOjfZkxcAE5JNZUtfcrsLMGAQDYBfA0To0R4Fk52/qj2yxsMXawde64x61wDsAsXsRAqYPNNZb7mKlyGeT35JPZjFqGE3v4Y1Dz9PvpllcL/L1nV9Y3lzDEovZcoFidb0H/wqbR5XElcgAfxCI9S4Jc+vLfHL1GwSwgSeHjvDSvsfJxlPMVQp8euU8t4ozYDmoKp7xoRsSAmYUjBuloT8apmAb/BqRuAiqBs949CcyuE4CTwPMFusqNeMxkh6iL57CM34oSqRzLRW2CM4RaGe7pvQRYG+qn1rgk0/kuFdeoupvoDrSdrCZ0gKpRJp96UFysTSVYJPZcgFP/a4l0dlWyVpWJpYkl0ixVFmlZjyK1XWMGuyWmi/Rr8FQ9jZYr22wIAVSsSRDqX6WKiVqxusYEpYCstk59UbTA5wYGMe1Y6jSO//rHykoShCh+FR+nGw81bWlcVDFXhSoApntFfFuaZ79fUN8ePpdbpbmuTg7yc3iHKgfeUq3rvqygRNDhzh74BTZeJrP/7pAobq6HX7VLdRlODOhmoDC+xZmpMnQKABtLFzb4WB2hGf3HuNkfpxitYxrx3hm+AjpWJKV6hp/3L9FJp5ipVpmamWGXxenWawsUzU+ppWSVXEnIfNdPQirYJfADDc7NvwTqKESeEyt3GO6NM8XNy5ioZwcOsybR85woG+Yq4XbnJv+mTvFWdSyMWrwjUG7uUwhfgPsMjhI2PQlf1P8EUGzHWp6lGrG+Hiq2IBvAmyxcCwbSyw8E7AZ1ECdHbtbUXAKIF7EAwIkpsCqPMIeoIcFyctgL4W6rK12y4fM94qs7K5Fbw7A1kDsVZ5lFdxrYJUjImp+H78J8TtK9YSE4Sxd+02mS3O89+PHZGJJitUy8+vL2zq8bhUtcwFii40G1annr2goue88mD7FOyw9+/lVb4NL89ej1Ncw0kV6KFdSl8CdAvEbcq1mEhHA2oTcOYjd0s4jkUgjMNUQqGmkWScDmpSnLoO1vp1GrVYmazbCvaIQPMRctq2mKOkfIH0p9HtrW95zMtIYeONQeh10oGlGk90Mkoq9ANnzSmxGwkGlg0ul63CqjcZR41A7DuUXIBjpZoBsQRW7HZ44/g9QU0Slq9FOr8JSHyylBu4kuNcV44I/LHhjUXtd724XlNg8WCtg1YAgOnEP5TtPx01wiwmzxPIh/nc0dEqH4VRb9O3grv8AgZ9N5tMdHfMAAAAASUVORK5CYII=" alt=""></div>
+  <div class="tips">
+    <p>温馨提示：</p>
+    <p>1：充值时间为09:00-22:00</p>
+    <p>2：平台仅支持TRC链（波场链）USDT充值，每次充值金额最低为20 USDT</p>
+    <p>3：每次进行USDT充值（人工充值）必须先联系客服获取最新的收款钱包地址付款，否则充值订单不予审核。请知悉！</p>
+    <p>4：提现余额可通过平台直接划转到投资余额继续投资，并且可获得划转金额1%的奖励（奖励金额只计算整数部分，小数点后奖励金额不计算），划转到投资余额等同于充值，如需划转请移步到提现页面选择提现到投资余额即可。</p>
+  </div>
+  <div class="warn"><span class="ms fill">error</span>注意：本凭证仅为充值未到账核查使用，请选择你的充值渠道提交充值凭证，客服会及时进行核查验证。</div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

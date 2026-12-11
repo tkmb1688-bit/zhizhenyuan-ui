@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>060 产品详情（投资相关局部帧）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 580px; min-height: 0; overflow: hidden; }
+  .clip { position: absolute; left: 17px; right: 18px; top: 0; height: 452px; overflow: hidden; }
+  .rel { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 17px; border-top-left-radius: 0; border-top-right-radius: 0; }
+  .grp { position: relative; padding: 4px 0 13px 87px; background: var(--bg-page-secondary); }
+  .grp + .grp { border-top: 1px solid var(--surface); }
+  .grp img { position: absolute; left: -4px; top: 50%; transform: translateY(-50%); width: 80px; }
+  .grp h4 { margin: 0; padding-left: 12px; position: relative; font: 700 14px/22px var(--font-body); color: var(--text-primary); }
+  .grp h4::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: var(--radius-full); background: var(--primary); }
+  .grp p { margin: 2px 0 0 4px; padding-left: 15px; text-indent: -15px; font: 400 14px/21px var(--font-body); color: var(--text-secondary); }
+  .grp p + p { margin-top: 1px; }
+  .rel .tip { height: 48px; display: flex; align-items: center; justify-content: center; font: 500 13px/1 var(--font-body); color: var(--error); }
+  .bottom { position: absolute; left: 0; right: 0; top: 479px; height: 101px; background: var(--surface); border-top: 1px solid var(--border-bar); padding: 9px 17px 0; }
+  .bottom .btn-primary { display: block; height: 49px; font: 600 16px/49px var(--font-body); text-align: center; }
+  .bottom .home-indicator { height: 37px; padding-bottom: 7px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="clip">
+    <div class="card rel">
+      <div class="grp"><img src="../assets/f058_ic_welfare.png" alt=""><h4>特殊福利</h4><p>1. 单次投资达5000元/9折</p><p>2. 单次投资达6000元/8折</p><p>3. 单次投资达7000元/7折</p></div>
+      <div class="grp"><img src="../assets/f058_ic_coupon.png" alt=""><h4>支持使用</h4><p>1. 加息券 0.06%</p><p>2. 代金券 10 元</p></div>
+      <div class="grp"><img src="../assets/f058_ic_gift.png" alt=""><h4>投资赠送</h4><p>1. 积分(投资金额的10%)分</p><p>2. 现金红包(投资金额的10%)元</p><p>3. 赠送(测试按周期付收益，等额本息返还)项目1个</p></div>
+      <div class="grp"><img src="../assets/f058_ic_promo.png" alt=""><h4>推广奖励</h4><p>1. 推荐一级会员投资奖励30积分</p><p>2. 推荐二级会员投资奖励20积分</p><p>3. 推荐三级会员投资奖励10积分</p></div>
+      <div class="tip">补充说明：10积分可提前解除投资合同</div>
+    </div>
+  </div>
+  <div class="bottom">
+    <a class="btn-primary" href="frame_059.html">立即认购</a>
+    <div class="home-indicator"></div>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

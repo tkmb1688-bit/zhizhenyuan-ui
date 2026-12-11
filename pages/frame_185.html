@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>185 积分明细（无图标纯文本版）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 844px; }
+  .seg { margin: 0 17px; height: 38px; padding: 1px; }
+  .seg > * { height: 36px; line-height: 36px; font-size: 16px; }
+  .seg > .is-active { border: 1px solid var(--border-outline); }
+  .panel { margin-top: 8px; background: var(--surface); height: 714px; border-radius: var(--radius-md) var(--radius-md) 0 0; padding: 16px 17px 0; }
+  .month { font: 500 16px/24px var(--font-body); color: var(--text-primary); }
+  .month.next { margin-top: 14px; }
+  .row { display: flex; align-items: center; height: 66.7px; gap: 13px; }
+  .row img { width: 42px; height: 42px; border-radius: var(--radius); flex: none; }
+  .row .main { flex: 1; height: 100%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--divider-soft); }
+  .row .name { font: 500 14px/20px var(--font-body); color: var(--text-primary); }
+  .row .time { margin-top: 2px; font: 500 12px/16px var(--font-mono); color: var(--text-muted); }
+  .row .amt { text-align: right; }
+  .row .v { font: 700 17px/22px var(--font-display); font-variant-numeric: tabular-nums; }
+  .row .v.plus { color: var(--success); }
+  .row .v.minus { color: var(--text-secondary); }
+  .row .bal { margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <span class="left"><a class="back-btn" href="frame_183.html" data-back="frame_183.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
+    <span class="title">积分明细</span>
+  </div>
+  <div class="seg" data-tabs>
+    <button type="button" data-tab class="is-active">全部</button>
+    <button type="button" data-tab>已获取</button>
+    <button type="button" data-tab>已消耗</button>
+  </div>
+
+  <div class="panel">
+    <div class="month">2025年12月</div>
+    <div class="row"><div class="main"><div><div class="name">积分兑换现金0.01USDT</div><div class="time">2024-07-01 12:12:12</div></div><div class="amt"><div class="v plus">+200</div><div class="bal">余额：3563</div></div></div></div>
+    <div class="row"><div class="main"><div><div class="name">签到获取</div><div class="time">2024-07-01 12:12:12</div></div><div class="amt"><div class="v plus">+200</div><div class="bal">余额：3563</div></div></div></div>
+    <div class="row"><div class="main"><div><div class="name">商城退款</div><div class="time">2024-07-01 12:12:12</div></div><div class="amt"><div class="v plus">+200</div><div class="bal">余额：3563</div></div></div></div>
+    <div class="row"><div class="main"><div><div class="name">后台扣除</div><div class="time">2024-07-01 12:12:12</div></div><div class="amt"><div class="v minus">-100</div><div class="bal">余额：3563</div></div></div></div>
+    <div class="row"><div class="main"><div><div class="name">积分兑换现金</div><div class="time">2024-07-01 12:12:12</div></div><div class="amt"><div class="v minus">-100</div><div class="bal">余额：3563</div></div></div></div>
+    <div class="row"><div class="main"><div><div class="name">积分兑换商品</div><div class="time">2024-07-01 12:12:12</div></div><div class="amt"><div class="v minus">-200</div><div class="bal">余额：3563</div></div></div></div>
+    <div class="row"><div class="main"><div><div class="name">积分抽奖</div><div class="time">2024-07-01 12:12:12</div></div><div class="amt"><div class="v minus">-200</div><div class="bal">余额：3563</div></div></div></div>
+
+    <div class="month next">2025年11月</div>
+    <div class="row"><div class="main"><div><div class="name">投资奖励积分</div><div class="time">2024-07-01 12:12:12</div></div><div class="amt"><div class="v plus">+200</div><div class="bal">余额：3563</div></div></div></div>
+    <div class="row"><div class="main"><div><div class="name">积分兑换现金</div><div class="time">2024-07-01 12:12:12</div></div><div class="amt"><div class="v minus">-100</div><div class="bal">余额：3563</div></div></div></div>
+    <div class="row"><div class="main"><div><div class="name">积分兑换商品</div><div class="time">2024-07-01 12:12:12</div></div><div class="amt"><div class="v minus">-200</div><div class="bal">余额：3563</div></div></div></div>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>125 股权质押（发起质押表单页）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { min-height: 844px; background: var(--bg-page); }
+  .head { height: 146px; background: var(--gradient-primary-card); }
+  .navbar .title { color: var(--on-primary); }
+  .navbar .back-btn { background: var(--surface-glass-20); }
+  .navbar .right { right: 13px; }
+  .info-btn { display: inline-block; height: 34px; padding: 0 14px; border: 1px solid var(--on-primary-25); border-radius: var(--radius-full); background: var(--accent); color: var(--on-accent); font: 600 14px/32px var(--font-body); }
+
+  .panel { position: relative; margin-top: -42px; padding: 0 17px 36px; }
+  .pledge-card { padding: 16px 14px 14px; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+  .pledge-card .hd { display: flex; align-items: center; justify-content: space-between; }
+  .pledge-card .hd b { font: 600 16px/22px var(--font-display); color: var(--text-primary); }
+  .pledge-card .hd span { font: 400 12px/18px var(--font-body); color: var(--text-secondary); }
+  .pledge-card .inp-box { margin-top: 12px; height: 52px; padding: 0 14px; border-radius: var(--radius-md); background: var(--bg-page-secondary); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .pledge-card .inp-box input { flex: 1; min-width: 0; border: 0; background: transparent; font: 500 18px/24px var(--font-body); color: var(--text-primary); padding: 0; }
+  .pledge-card .inp-box input::placeholder { color: var(--text-muted); font-weight: 400; }
+  .pledge-card .inp-box input:focus { outline: none; }
+  .pledge-card .inp-box em { font-style: normal; font: 500 15px/20px var(--font-body); color: var(--text-primary); margin-left: 8px; }
+  .pledge-card .range { margin-top: 10px; font: 400 12px/16px var(--font-body); color: var(--text-muted); }
+
+  .actions { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .actions a { display: block; height: 46px; line-height: 46px; text-align: center; font: 600 16px/46px var(--font-body); }
+  .actions .btn-outline { line-height: 44px; }
+
+  .rules { margin-top: 22px; padding: 16px 14px; border-radius: var(--radius-md); font: 400 13px/22px var(--font-body); color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="head">
+    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <div class="navbar">
+      <div class="left"><a class="back-btn" href="frame_124.html" data-back="frame_124.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+      <div class="title">股权质押</div>
+      <div class="right"><a class="info-btn" href="frame_126.html">说明</a></div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="card pledge-card">
+      <div class="hd">
+        <b>质押数量</b>
+        <span>稀释比例 0.005</span>
+      </div>
+      <label class="inp-box">
+        <input type="text" placeholder="请输入质押数量">
+        <em>个</em>
+      </label>
+      <div class="range">质押范围 1000-50000 USDT</div>
+    </div>
+
+    <div class="actions">
+      <a class="btn-primary" href="frame_170.html">单次质押</a>
+      <a class="btn-outline" href="frame_126.html">全部质押</a>
+    </div>
+
+    <div class="card rules">
+      注意:质押股权才会产生收益!质押周期为365天，单次最低质押数量100股 质押规则:质押的股权数量乘以股价再乘以质押比例。例如:质押100股，质押比例为 0.005，股价为1 USDT，则每天收益为 100USDTx0.005x1USDT=0.5 USDT 收益规则:从质押的时间点算起，第一笔分红会立即到账，之后每24小时为一个分红周期!
+    </div>
+  </section>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>143 空白画板</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  /* 原图为纯色空白画板（Figma 废弃或占位帧）：整屏单一底色，无状态栏、无导航栏、无 Home 指示条、无任何文字、图形与可交互控件。
+     还原规则：零结构变动，故本页只保留 .phone 容器与 --bg-page 底色，高度按原图 1024 像素 ÷ 1.2 换算。 */
+  .phone { min-height: 853px; background: var(--bg-page); }
+</style>
+</head>
+<body>
+<div class="phone" aria-label="空白画板"></div>
+<script src="../interaction.js"></script>
+</body>
+</html>

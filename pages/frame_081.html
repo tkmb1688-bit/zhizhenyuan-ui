@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>081 奖励与收益到投资余额明细页</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .head { position: relative; height: 216px; background: var(--gradient-primary-v); }
+  .head .deco { position: absolute; right: 0; top: 28px; width: 100px; height: auto; }
+  .head .statusbar, .head .navbar { position: relative; z-index: 1; }
+  .head .navbar { padding: 0 40px 0 56px; }
+  .head .back-btn { background: var(--surface-glass-20); }
+  .total { position: relative; z-index: 1; margin: 14px 16px 0; height: 86px; border-radius: var(--radius-md); background: var(--surface-glass-15); border: 1px solid var(--on-primary-25); padding: 14px 17px 0; }
+  .total .lbl { font: 400 14px/20px var(--font-body); color: var(--on-primary-80); }
+  .total .val { margin-top: 2px; font: 700 22px/30px var(--font-display); color: var(--on-primary); font-variant-numeric: tabular-nums; }
+  .total .line { margin-top: 6px; border-top: 1px solid var(--on-primary-20); }
+  .list { position: relative; margin-top: -12px; background: var(--surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 0 17px 10px 16px; min-height: 640px; }
+  .filter { height: 70px; display: flex; align-items: center; justify-content: space-between; }
+  .filter b { font: 600 16px/22px var(--font-display); color: var(--text-primary); }
+  .filter .r { display: flex; align-items: center; gap: 16px; }
+  .filter .all { font: 500 13px/18px var(--font-body); color: var(--primary); }
+  .filter .date { height: 26px; padding: 0 8px 0 10px; border: 1px solid var(--border-control); border-radius: var(--radius-full); display: inline-flex; align-items: center; gap: 4px; font: 400 12px/1 var(--font-body); color: var(--text-secondary); background: var(--surface); }
+  .filter .date .ms { font-size: 16px; }
+  .row { height: 118px; padding-top: 6px; border-bottom: 1px solid var(--divider-soft); }
+  .row:last-child { border-bottom: 0; }
+  .row .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .row .t { font: 600 15px/20px var(--font-body); color: var(--text-primary); }
+  .row .amt { font: 700 20px/26px var(--font-display); color: var(--text-price-list); }
+  .row .time { font: 400 13px/18px var(--font-body); color: var(--text-secondary); }
+  .row .kv { margin-top: 10px; display: flex; justify-content: space-between; }
+  .row .kv .k { font: 400 12px/16px var(--font-body); color: var(--text-muted); }
+  .row .kv .v { font: 500 15px/20px var(--font-body); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="head">
+    <img class="deco" src="../assets/f080_hero.png" alt="账户插画">
+    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <div class="navbar on-dark">
+      <span class="left"><a class="back-btn" href="frame_079.html" data-back="frame_079.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
+      <span class="title">奖励与收益到投资余额</span>
+    </div>
+    <div class="total"><div class="lbl">总金额(USDT)</div><div class="val">884,573.08</div><div class="line"></div></div>
+  </div>
+  <div class="list">
+    <div class="filter"><b>明细</b><span class="r"><span class="all">全部</span><button type="button" class="date">按日期筛选<span class="ms">expand_more</span></button></span></div>
+    <div class="row"><div class="top"><div><div class="t">签到赠送金额（0.5USDT）</div><div class="time">2024-07-25 12:34</div></div><div class="amt">+10</div></div><div class="kv"><div><div class="k">原有投资金额(USDT)</div><div class="v">16035.59</div></div><div><div class="k">现有投资金额(USDT)</div><div class="v">1604.42</div></div></div></div>
+    <div class="row"><div class="top"><div><div class="t">签到赠送金额（0.5USDT）</div><div class="time">2024-07-25 12:34</div></div><div class="amt">+10</div></div><div class="kv"><div><div class="k">原有投资金额(USDT)</div><div class="v">16035.59</div></div><div><div class="k">现有投资金额(USDT)</div><div class="v">1604.42</div></div></div></div>
+    <div class="row"><div class="top"><div><div class="t">签到赠送金额（0.5USDT）</div><div class="time">2024-07-25 12:34</div></div><div class="amt">+10</div></div><div class="kv"><div><div class="k">原有投资金额(USDT)</div><div class="v">16035.59</div></div><div><div class="k">现有投资金额(USDT)</div><div class="v">1604.42</div></div></div></div>
+    <div class="row"><div class="top"><div><div class="t">签到赠送金额（0.5USDT）</div><div class="time">2024-07-25 12:34</div></div><div class="amt">+10</div></div><div class="kv"><div><div class="k">原有投资金额(USDT)</div><div class="v">16035.59</div></div><div><div class="k">现有投资金额(USDT)</div><div class="v">1604.42</div></div></div></div>
+    <div class="row"><div class="top"><div><div class="t">签到赠送金额（0.5USDT）</div><div class="time">2024-07-25 12:34</div></div><div class="amt">+10</div></div><div class="kv"><div><div class="k">原有投资金额(USDT)</div><div class="v">16035.59</div></div><div><div class="k">现有投资金额(USDT)</div><div class="v">1604.42</div></div></div></div>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

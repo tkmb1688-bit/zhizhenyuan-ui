@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>051 关于（企业信息聚合主 Tab 页）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 845px; min-height: 0; }
+  .hero { position: relative; width: 390px; background: var(--primary-hover); }
+  .hero .statusbar { position: relative; z-index: 2; height: 42px; }
+  .hero .banner { display: block; width: 390px; height: 172px; object-fit: cover; }
+  .cards { position: relative; z-index: 2; margin-top: -4px; padding: 0 16.5px; display: flex; flex-direction: column; gap: 16px; }
+  .about-card { position: relative; display: flex; align-items: center; width: 357px; height: 92px; border-radius: var(--radius-md);
+                overflow: hidden; border: 1px solid var(--on-primary-25); box-shadow: var(--shadow-card); text-align: left; padding: 0; }
+  .about-card img { width: 168px; height: 92px; object-fit: cover; flex: none; display: block; }
+  .about-card::after { content: ""; position: absolute; left: 132px; top: 0; bottom: 0; width: 40px;
+                       background: linear-gradient(to right, color-mix(in srgb, var(--primary) 0%, transparent), var(--primary)); pointer-events: none; }
+  .about-card .lbl { flex: 1; text-align: center; font: 600 17px/24px var(--font-display); color: var(--on-primary); padding-right: 10px; position: relative; z-index: 1; }
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 83px; display: flex; padding-top: 8px; }
+  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; font: 400 12px/16px var(--font-body); }
+  .tabbar .ms { font-size: 24px; }
+  .tabbar img { width: 24px; height: 24px; border-radius: var(--radius-sm); }
+  .tabbar .is-active { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="hero">
+    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <img class="banner" src="../assets/f051_banner.png" alt="智臻源大楼">
+  </div>
+
+  <div class="cards">
+    <a class="about-card card-hero" href="frame_052.html">
+      <img src="../assets/f051_ic1.png" alt="">
+      <span class="lbl">公司简介</span>
+    </a>
+    <a class="about-card card-hero" href="frame_053.html">
+      <img src="../assets/f051_ic2.png" alt="">
+      <span class="lbl">行业前景</span>
+    </a>
+    <a class="about-card card-hero" href="frame_055.html">
+      <img src="../assets/f051_ic3.png" alt="">
+      <span class="lbl">公司资质</span>
+    </a>
+    <a class="about-card card-hero" href="frame_054.html">
+      <img src="../assets/f051_ic4.png" alt="">
+      <span class="lbl">安全保障</span>
+    </a>
+    <button type="button" class="about-card card-hero">
+      <img src="../assets/f051_ic5.png" alt="">
+      <span class="lbl">公司官网</span>
+    </button>
+  </div>
+
+  <nav class="tabbar">
+    <a class="is-inactive" href="frame_037.html"><span class="ms fill">home</span>首页</a>
+    <a class="is-inactive" href="frame_190.html"><span class="ms fill">description</span>订单</a>
+    <a class="is-active" href="frame_051.html"><img src="data:image/png;base64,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" alt="">关于</a>
+    <a class="is-inactive" href="frame_049.html"><span class="ms fill">headset_mic</span>客服</a>
+    <a class="is-inactive" href="frame_071.html"><span class="ms fill">person</span>我的</a>
+  </nav>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>171 我的密钥</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 845px; }
+  .key { margin: 16px 25px 0; height: 439px; padding: 8px 8px 0; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+  .key .pic { display: block; width: 100%; height: 182px; border-radius: var(--radius-md); }
+  .key h2 { margin: 25px 0 0; text-align: center; font: 700 19px/26px var(--font-display); color: var(--text-primary); }
+  .key .sub { margin-top: 2px; text-align: center; font: 600 11.5px/16px var(--font-body); color: var(--primary); }
+  .key .code { margin: 14px 16px 0; height: 65px; border-radius: var(--radius-full); background: var(--surface-tinted); color: var(--on-surface-tinted);
+               display: flex; align-items: center; justify-content: center; gap: 13px; font: 700 26px/1 var(--font-display); letter-spacing: 0.5px; font-variant-numeric: tabular-nums; }
+  .key .copy { display: block; margin: 18px 16px 0; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; width: calc(100% - 32px); }
+  .tips { margin: 17px 25px 0; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 11px 13px 12px; box-shadow: var(--shadow-sm); }
+  .tips p { margin: 0 0 6px; font: 400 13.5px/19px var(--font-body); color: var(--text-secondary); }
+  .tips p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <div class="left"><a class="back-btn" href="frame_074.html" data-back="frame_074.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+    <div class="title">我的密钥</div>
+  </div>
+  <section class="key">
+    <img class="pic" src="../assets/f171_lock.png" alt="密钥挂锁插画">
+    <h2>您当前的密钥</h2>
+    <div class="sub">请复制并妥善保存</div>
+    <div class="code"><span>1234</span><span>5678</span><span>9012</span></div>
+    <button type="button" class="btn-primary copy" data-copy="1234 5678 9012">复制密钥</button>
+  </section>
+  <section class="tips">
+    <p>请先妥善保管密钥到本地再进行下一步!(包括但不限于纸质文件，收藏夹，备忘录，截图到相册等，建议同时保存多份)。</p>
+    <p>密钥是重置登录密码和支付密码的唯一途径，如果密钥遗失，（可到APP的个人中心--资料修改页面使用支付密码查看再次保存）需要您提供账号的相关信息，比如充值记录证明，您的推荐人信息等，并且需要本人身份证文本发送客服审核处理才能恢复账号请勿把密钥告知任何人!</p>
+  </section>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

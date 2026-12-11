@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>019 搜索结果页（理财/投资项目卡片结果态）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 844px; }
+  .searchbar { position: absolute; left: 0; right: 0; top: 44px; height: 50px; }
+  .searchbar .back-btn { position: absolute; left: 11px; top: 9px; }
+  .searchbar .box { position: absolute; left: 63px; width: 309px; height: 50px; border-radius: var(--radius-full);
+                    background: var(--surface); border: 1px solid var(--border-card); display: flex; align-items: center; padding: 0 12px 0 17px; gap: 10px; }
+  .searchbar input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 400 15px/1 var(--font-body); color: var(--text-primary); }
+  .searchbar .clear { color: var(--text-muted); display: inline-flex; margin-right: 22px; }
+  .searchbar .clear .ms { font-size: 20px; }
+  .searchbar .go { color: var(--text-primary); display: inline-flex; }
+  .searchbar .go .ms { font-size: 24px; }
+
+  .proj { position: absolute; left: 17px; top: 111px; width: 356px; height: 292px; display: block; border: 1px solid var(--on-primary-25); }
+  .proj .top { position: absolute; left: 2px; top: 2px; width: 350px; height: 113px; border-radius: var(--radius-lg) var(--radius-lg) var(--radius-md) var(--radius-md);
+               background: var(--surface-glass-15); border: 1px solid var(--on-primary-20); }
+  .proj .thumb { position: absolute; left: 10px; top: 10px; width: 124px; height: 71px; border-radius: var(--radius); overflow: hidden; }
+  .proj .thumb img { width: 100%; height: 100%; }
+  .proj .badge { position: absolute; left: 4px; top: 4px; padding: 0 5px; height: 19px; border-radius: var(--radius-sm);
+                 background: var(--primary-hover); color: var(--on-primary); font: 500 12px/19px var(--font-body); }
+  .proj h3 { position: absolute; left: 143px; top: 12px; width: 205px; margin: 0; font: 600 16px/22px var(--font-display); color: var(--on-primary);
+             white-space: nowrap; overflow: hidden; }
+  .proj .meta { position: absolute; left: 143px; top: 41px; margin: 0; font: 400 12px/18px var(--font-body); color: var(--on-primary-90); }
+  .proj .bar { position: absolute; left: 10px; top: 93px; width: 294px; height: 7px; border-radius: var(--radius-full); background: var(--primary-hover); }
+  .proj .bar i { display: block; width: 50px; height: 100%; border-radius: var(--radius-full); background: var(--accent); }
+  .proj .pct { position: absolute; right: 9px; top: 87px; font: 500 13px/18px var(--font-body); color: var(--accent); }
+  .proj .stats { position: absolute; left: 14px; right: 14px; top: 130px; display: flex; justify-content: space-between; }
+  .proj .stats div { display: flex; flex-direction: column; gap: 4px; }
+  .proj .stats div:nth-child(2) { align-items: center; }
+  .proj .stats div:nth-child(3) { align-items: flex-end; }
+  .proj .stats b { font: 700 17px/20px var(--font-display); color: var(--on-primary); }
+  .proj .stats span { font: 400 12px/16px var(--font-body); color: var(--on-primary-90); }
+  .proj .count { position: absolute; left: 14px; top: 190px; width: 328px; height: 41px; border-radius: var(--radius);
+                 background: var(--surface); display: flex; align-items: center; justify-content: space-between; padding: 0 3px 0 9px; }
+  .proj .count > span { font: 500 12px/1 var(--font-body); color: var(--text-primary); }
+  .proj .count .t { display: flex; align-items: center; gap: 3px; font: 500 12px/1 var(--font-body); color: var(--text-primary); }
+  .proj .count .t b { min-width: 27px; height: 25px; padding: 0 3px; border-radius: var(--radius); background: var(--surface-tinted); color: var(--primary);
+                      font: 700 15px/25px var(--font-display); text-align: center; }
+  .proj .detail { position: absolute; left: 14px; top: 240px; width: 328px; height: 41px; border-radius: var(--radius-full); border: 1px solid var(--on-primary-70);
+                  display: flex; align-items: center; justify-content: center; font: 600 15px/1 var(--font-body); color: var(--on-primary); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+
+  <div class="searchbar">
+    <a class="back-btn plain" href="frame_017.html" data-back="frame_017.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+    <label class="box">
+      <input type="search" value="你好">
+      <a class="clear" href="frame_017.html" aria-label="清除"><span class="ms">close</span></a>
+      <a class="go" href="frame_019.html" aria-label="搜索"><span class="ms">search</span></a>
+    </label>
+  </div>
+
+  <div class="card-hero proj" data-href="frame_064.html">
+    <div class="top">
+      <div class="thumb"><img class="img-cover" src="../assets/f019_thumb.png" alt="项目封面"><span class="badge">待开放</span></div>
+      <h3>高性能硅基MEMS传感器...</h3>
+      <p class="meta">分红模式：按天付收益，到期返本<br>开放时间：2025.12.12 23:00:00</p>
+      <div class="bar"><i></i></div>
+      <span class="pct">50%</span>
+    </div>
+    <div class="stats">
+      <div><b>2.88%</b><span>项目收益</span></div>
+      <div><b>120天</b><span>投资周期</span></div>
+      <div><b>1000-50000</b><span>限投金额(USDT)</span></div>
+    </div>
+    <div class="count">
+      <span>开放倒计时</span>
+      <span class="t"><b>01</b>天<b>01</b>:<b>02</b>:<b>03</b></span>
+    </div>
+    <a class="detail" href="frame_064.html">查看详情</a>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>183 积分兑换现金</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .navbar .right .pill { height: 37px; padding: 0 13px; font: 600 14px/37px var(--font-body); color: var(--on-primary); }
+  .navbar .right { right: 13px; }
+  .wrap { padding: 50px 17px 0; }
+  .pts { height: 82px; border-radius: var(--radius-md); background: var(--gradient-accent-soft); border: 1px solid var(--border-card); padding: 14px 16px 0; position: relative; }
+  .pts .lb { font: 500 12px/16px var(--font-body); color: var(--text-primary); }
+  .pts .num { font: 700 32px/40px var(--font-display); color: var(--text-primary); letter-spacing: 0.5px; }
+  .pts img { position: absolute; right: 21px; top: 11px; width: 77px; height: 65px; mix-blend-mode: multiply; }
+  .ex { margin-top: 18px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 12px 13px 12px; }
+  .ex h2 { margin: 0 0 6px; font: 600 15px/22px var(--font-body); color: var(--text-primary); }
+  .ex .input { width: 100%; height: 46px; padding: 0 10px; font: 500 22px/46px var(--font-body); border-radius: var(--radius); background: var(--bg-page-secondary); border-color: var(--border-control); }
+  .ex .tip { margin-top: 6px; font-size: 13px; line-height: 20px; color: var(--text-muted); }
+  .go { display: block; margin-top: 18px; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
+  .rules { margin-top: 18px; background: var(--bg-page-secondary); border-radius: var(--radius-md); padding: 16px 17px 18px; }
+  .rules h2 { margin: 0 0 10px; font: 600 15px/22px var(--font-body); color: var(--text-primary); }
+  .rules ul { margin: 0; padding-left: 21px; }
+  .rules li { font-size: 14px; line-height: 23px; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <span class="left"><a class="back-btn" href="frame_176.html" data-back="frame_176.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
+    <span class="title">积分兑换现金</span>
+    <span class="right"><a class="btn-primary pill" href="frame_184.html">积分明细</a></span>
+  </div>
+
+  <div class="wrap">
+    <section class="pts">
+      <div class="lb">我的可用积分</div>
+      <div class="num">642</div>
+      <img src="../assets/f183_coins.png" alt="金币">
+    </section>
+
+    <section class="ex">
+      <h2>兑换数量</h2>
+      <input class="input" type="number" placeholder="请输入积分数量">
+      <div class="tip">预计可兑换 0 USDT</div>
+    </section>
+
+    <a class="btn-primary go" href="frame_184.html">立即兑换</a>
+
+    <section class="rules">
+      <h2>兑换规则</h2>
+      <ul>
+        <li>100积分=1USDT</li>
+        <li>最低兑换数量5积分</li>
+      </ul>
+    </section>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

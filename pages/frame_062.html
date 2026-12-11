@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>062 投资列表 - 拼团页（旧版）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 845px; min-height: 0; }
+  .statusbar { height: 46px; justify-content: flex-end; }
+  .search { position: relative; margin: 13px 17px 0 16px; height: 48px; }
+  .search input { width: 100%; height: 48px; padding: 0 50px 0 16px; font: 400 15px/1 var(--font-body); border-radius: var(--radius-full); }
+  .search .go { position: absolute; right: 14px; top: 11px; color: var(--text-primary); }
+  .search .go .ms { font-size: 24px; }
+  .cats { display: flex; margin: 17px 17px 0 16px; height: 37px; }
+  .cats a { flex: 1; text-align: center; font: 700 16px/37px var(--font-body); color: var(--text-primary); border-radius: var(--radius-full); }
+  .cats a.is-active { background: var(--primary); color: var(--on-primary); }
+  .subs { display: flex; gap: 0; margin-top: 15px; padding-left: 16px; white-space: nowrap; overflow: hidden; }
+  .subs button { flex: none; padding: 0 30px 0 0; font: 400 16px/26px var(--font-body); color: var(--text-primary); }
+  .subs button.is-active { color: var(--primary); font-weight: 500; }
+  .list { padding: 10px 17px 0 17px; }
+  .gcard { position: relative; height: 256px; margin-bottom: 13px; border-radius: var(--radius-md); background: var(--gradient-primary-card); box-shadow: var(--shadow-card); }
+  .gcard .top { position: absolute; left: 0; right: 0; top: 0; height: 140px; background: var(--surface); border-radius: var(--radius-md); border: 1px solid var(--border-card); }
+  .gcard .cover { position: absolute; left: 10px; top: 10px; width: 121px; height: 95px; border-radius: var(--radius); overflow: hidden; }
+  .gcard .name { position: absolute; left: 143px; right: 10px; top: 12px; font: 700 17px/25px var(--font-display); color: var(--text-primary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .gcard .line { position: absolute; left: 143px; font: 400 13px/18px var(--font-body); color: var(--text-secondary); white-space: nowrap; }
+  .gcard .l1 { top: 66px; } .gcard .l2 { top: 88px; }
+  .gcard .bar { position: absolute; left: 10px; top: 121px; width: 282px; height: 4px; border-radius: var(--radius-full); background: var(--bg-page-secondary); }
+  .gcard .bar i { display: block; width: 103px; height: 4px; border-radius: var(--radius-full); background: var(--primary); }
+  .gcard .pct { position: absolute; right: 11px; top: 115px; font: 400 13px/16px var(--font-body); color: var(--primary); }
+  .gcard .m { position: absolute; top: 155px; color: var(--on-primary); }
+  .gcard .m b { display: block; font: 400 21px/26px var(--font-display); }
+  .gcard .m b small { font-size: 12px; }
+  .gcard .m span { display: block; margin-top: 2px; font: 400 13px/18px var(--font-body); color: var(--on-primary-90); }
+  .gcard .m1 { left: 12px; } .gcard .m2 { left: 168px; } .gcard .m3 { left: 271px; }
+  .gcard .b { position: absolute; top: 210px; width: 160px; height: 34px; border-radius: var(--radius-full); font: 400 13px/32px var(--font-body); text-align: center; }
+  .gcard .join { left: 12px; border: 1px solid var(--on-primary-70); color: var(--on-primary); }
+  .gcard .start { left: 185px; background: color-mix(in srgb, var(--primary-hover) 60%, transparent); color: var(--primary); border: 1px solid transparent; }
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; display: flex; padding-top: 7px; }
+  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font: 400 11px/16px var(--font-body); color: var(--text-primary); }
+  .tabbar a .ms { font-size: 27px; font-variation-settings: "wght" 300; }
+  .tabbar a img { width: 27px; height: 27px; }
+  .tabbar a.is-active { color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="search">
+    <input class="input" type="text" placeholder="搜索项目名称">
+    <a class="go" href="frame_017.html" aria-label="搜索"><span class="ms">search</span></a>
+  </div>
+  <nav class="cats">
+    <a href="frame_056.html">项目</a>
+    <a href="frame_056.html">预售</a>
+    <a class="is-active" href="frame_062.html">拼团</a>
+  </nav>
+  <div class="subs" data-tabs>
+    <button type="button" data-tab class="is-active">新手区</button>
+    <button type="button" data-tab>稳定栏</button>
+    <button type="button" data-tab>稳健栏</button>
+    <button type="button" data-tab>活动栏</button>
+    <button type="button" data-tab>其他</button>
+    <button type="button" data-tab>其他</button>
+  </div>
+  <div class="list">
+    <div class="gcard">
+      <div class="top"></div>
+      <div class="cover"><img class="img-cover" src="../assets/f062_cover.png" alt="项目封面"></div>
+      <div class="name">1标题名称标题名称标题名称标题名称标题名称标题名称标题名称标题名称</div>
+      <div class="line l1">分红模式: 按周返息 到期返本</div>
+      <div class="line l2">开放时间: 2020.12.04 23:00:00</div>
+      <div class="bar"><i></i></div><div class="pct">41.70%</div>
+      <div class="m m1"><b>100000.00</b><span>起投金额(元)</span></div>
+      <div class="m m2"><b>12<small>%</small></b><span>项目收益</span></div>
+      <div class="m m3"><b>12<small>周</small></b><span>项目周期</span></div>
+      <a class="b join" href="frame_067.html">参与拼团</a>
+      <a class="b start" href="frame_066.html">发起拼团</a>
+    </div>
+    <div class="gcard">
+      <div class="top"></div>
+      <div class="cover"><img class="img-cover" src="../assets/f062_cover.png" alt="项目封面"></div>
+      <div class="name">1标题名称标题名称标题名称标题名称标题名称标题名称标题名称标题名称</div>
+      <div class="line l1">分红模式: 按周返息 到期返本</div>
+      <div class="line l2">开放时间: 2020.12.04 23:00:00</div>
+      <div class="bar"><i></i></div><div class="pct">41.70%</div>
+      <div class="m m1"><b>100000.00</b><span>起投金额(元)</span></div>
+      <div class="m m2"><b>12<small>%</small></b><span>项目收益</span></div>
+      <div class="m m3"><b>12<small>周</small></b><span>项目周期</span></div>
+      <a class="b join" href="frame_067.html">参与拼团</a>
+      <a class="b start" href="frame_066.html">发起拼团</a>
+    </div>
+  </div>
+  <nav class="tabbar">
+    <a href="frame_037.html"><span class="ms">home</span>首页</a>
+    <a class="is-active" href="frame_056.html"><span class="ms">monitoring</span>投资</a>
+    <a href="frame_051.html"><img src="data:image/png;base64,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" alt="">智臻源</a>
+    <a href="frame_049.html"><span class="ms">headset_mic</span>客服</a>
+    <a href="frame_071.html"><span class="ms">person</span>我的</a>
+  </nav>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

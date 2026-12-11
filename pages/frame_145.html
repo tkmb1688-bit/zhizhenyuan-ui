@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>145 贷款记录</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { min-height: 845px; background: linear-gradient(to bottom, var(--primary-start), var(--primary) 110px, var(--bg-page) 170px); }
+  .head { position: relative; height: 112px; }
+  .head .illus { position: absolute; left: 225px; top: 29px; width: 160px; height: 112px; }
+  .head .statusbar, .head .navbar { position: relative; z-index: 1; }
+  .navbar .title { color: var(--on-primary); }
+  .navbar .back-btn { background: var(--surface-glass-20); }
+  .list { position: relative; z-index: 1; padding: 0 17px 30px; display: flex; flex-direction: column; gap: 13px; }
+  .rec { height: 215px; overflow: hidden; }
+  .rec .hd { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 12.5px; border-bottom: 1px solid var(--divider-soft); }
+  .rec .hd span { font: 400 12px/1 var(--font-body); color: var(--text-muted); }
+  .rec .hd b { font: 500 14px/1 var(--font-body); color: var(--text-primary); }
+  .rec .amt { margin: 9px 12.5px 0; height: 50px; border-radius: var(--radius); background: var(--surface-tinted); display: flex; align-items: center; justify-content: space-between; padding: 0 13px; }
+  .rec .amt span { font: 600 11.5px/1 var(--font-body); color: var(--on-surface-tinted); }
+  .rec .amt b { font: 500 22px/1 var(--font-display); color: var(--text-price-list); font-variant-numeric: tabular-nums; }
+  .rec .tm { margin: 10px 12.5px 0; }
+  .rec .tm div { display: flex; justify-content: space-between; font: 400 12px/18.5px var(--font-body); color: var(--text-muted); }
+  .rec .tm div b { font-weight: 400; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .rec .ops { margin: 11px 12.5px 0; display: flex; gap: 4px; }
+  .rec .ops > * { flex: 1; height: 33px; text-align: center; font: 600 13.5px/31px var(--font-body); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="head">
+    <img class="illus" src="../assets/f134_illus.png" alt="插画">
+    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <div class="navbar">
+      <span class="left"><a class="back-btn" href="frame_144.html" data-back="frame_144.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
+      <span class="title">贷款记录</span>
+    </div>
+  </div>
+
+  <div class="list">
+    <div class="card rec">
+      <div class="hd"><span>合同编号：20250223170603</span><b>使用中</b></div>
+      <div class="amt"><span>贷款金额</span><b>7200USDT</b></div>
+      <div class="tm">
+        <div><span>贷款时间</span><b>2024-10-10 15:44:02</b></div>
+        <div><span>还款时间</span><b>2024-10-10 15:44:02</b></div>
+      </div>
+      <div class="ops">
+        <a class="btn-outline" href="frame_149.html">提前还款</a>
+        <a class="btn-outline" href="frame_147.html">补签合同</a>
+        <a class="btn-outline" href="frame_147.html">查看合同</a>
+      </div>
+    </div>
+    <div class="card rec">
+      <div class="hd"><span>合同编号：20250223170603</span><b>已还款</b></div>
+      <div class="amt"><span>贷款金额</span><b>7200USDT</b></div>
+      <div class="tm">
+        <div><span>贷款时间</span><b>2024-10-10 15:44:02</b></div>
+        <div><span>还款时间</span><b>2024-10-10 15:44:02</b></div>
+      </div>
+      <div class="ops">
+        <button type="button" class="btn-outline">下载合同</button>
+        <a class="btn-outline" href="frame_147.html">查看合同</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>164 添加钱包地址（BSC 币安链）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 849px; }
+  .body { padding: 18px 16px 0; }
+  .lbl { display: block; padding-left: 13px; font: 500 12px/16px var(--font-body); color: var(--text-primary); }
+  .net { margin-top: 5px; height: 64px; display: flex; align-items: center; gap: 9px; padding: 0 12px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+  .net img { width: 26px; height: 26px; }
+  .net .n { display: flex; align-items: center; gap: 6px; font: 600 16px/20px var(--font-display); color: var(--text-primary); }
+  .net .n .tag { font: 600 9px/13px var(--font-body); padding: 0 4px; }
+  .net .s { font: 400 12px/16px var(--font-body); color: var(--text-secondary); }
+  .row { margin-top: 30px; display: flex; justify-content: space-between; align-items: center; padding-right: 13px; }
+  .row a { font: 500 12px/16px var(--font-body); color: var(--primary); text-decoration: underline; }
+  .row .lbl { padding-left: 13px; }
+  .input { margin-top: 6px; width: 100%; height: 57px; border-radius: var(--radius-full); padding: 0 17px; font: 400 15px/1 var(--font-body); }
+  .tips { margin-top: 27px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 11px 12px 12px; box-shadow: var(--shadow-sm); }
+  .tips p { margin: 0 0 6px; font: 400 13.5px/19px var(--font-body); color: var(--text-secondary); }
+  .tips p:last-child { margin-bottom: 0; }
+  .submit { display: block; margin-top: 26px; height: 50px; font: 600 15px/50px var(--font-body); text-align: center; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <div class="left"><a class="back-btn" href="frame_160.html" data-back="frame_160.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+    <div class="title">添加钱包地址</div>
+  </div>
+  <div class="body">
+    <span class="lbl">转账网络</span>
+    <div class="net">
+      <img src="data:image/png;base64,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" alt="币安图标">
+      <div><div class="n">BSC 币安链 <span class="tag">BSC</span></div><div class="s">BNB Smart Chain (BEP20)</div></div>
+    </div>
+    <div class="row"><label class="lbl" for="addr">钱包地址</label><a href="frame_133.html">如何获取我的USDT钱包地址?</a></div>
+    <input class="input" id="addr" type="text" placeholder="请输入钱包地址">
+    <section class="tips">
+      <p>绑定银行卡和支付宝账号以及USDT钱包地址请仔细核对!</p>
+      <p>钱包地址强烈建议您复制粘贴，不要手动输入，极易造成错误，银行卡和支付宝账号请确保姓名和实名信息一致，否则将无法成功提现。</p>
+      <p>提现信息绑定成功后不可自行修改!如需修改请准备好银行卡照片，身份证正反本人自拍口述申请修改提现信息的视频等相关资料联系在线客服处理!</p>
+    </section>
+    <a class="btn-primary submit" href="frame_161.html">提交</a>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

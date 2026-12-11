@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>178 全部分类（商品分类列表页）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { min-height: 853px; }
+  .cats { display: flex; gap: 8px; padding: 6px 0 0 16px; overflow: hidden; white-space: nowrap; }
+  .cats button { flex: none; height: 28px; padding: 0 14px; border-radius: var(--radius-full); border: 1px solid var(--border-outline);
+                 background: var(--surface); color: var(--text-primary); font: 400 13px/26px var(--font-body); }
+  .cats button.is-active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+
+  .goods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 8px; padding: 14px 16px 28px; }
+  .goods-card { display: block; }
+  .goods-card img { width: 100%; aspect-ratio: 1 / 1; border-radius: var(--radius-md); object-fit: cover; display: block; border: 1px solid var(--border-card); }
+  .goods-card .title { margin-top: 8px; font: 500 13px/18px var(--font-body); color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .goods-card .price { margin-top: 2px; font: 700 16px/22px var(--font-display); color: var(--text-price-list); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <span class="left"><a class="back-btn" href="frame_176.html" data-back="frame_176.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
+    <span class="title">全部分类</span>
+  </div>
+
+  <div class="cats" data-tabs>
+    <button type="button" data-tab class="is-active">全部</button>
+    <button type="button" data-tab>手机</button>
+    <button type="button" data-tab>电脑</button>
+    <button type="button" data-tab>Tab</button>
+    <button type="button" data-tab>Tab</button>
+    <button type="button" data-tab>Tab</button>
+    <button type="button" data-tab>Tab</button>
+  </div>
+
+  <div class="goods-grid">
+    <a class="goods-card" href="frame_180.html">
+      <img src="../assets/f178_goods1.png" alt="商品图">
+      <div class="title">探险者便携式水壶探险者...</div>
+      <div class="price">268.00 USDT</div>
+    </a>
+    <a class="goods-card" href="frame_180.html">
+      <img src="../assets/f178_goods2.png" alt="商品图">
+      <div class="title">探险者便携式水壶探险者...</div>
+      <div class="price">268.00 USDT</div>
+    </a>
+    <a class="goods-card" href="frame_180.html">
+      <img src="../assets/f178_goods3.png" alt="商品图">
+      <div class="title">探险者便携式水壶探险者...</div>
+      <div class="price">268.00 USDT</div>
+    </a>
+    <a class="goods-card" href="frame_180.html">
+      <img src="../assets/f178_goods4.png" alt="商品图">
+      <div class="title">探险者便携式水壶探险者...</div>
+      <div class="price">268.00 USDT</div>
+    </a>
+    <a class="goods-card" href="frame_180.html">
+      <img src="../assets/f178_goods5.png" alt="商品图">
+      <div class="title">探险者便携式水壶探险者...</div>
+      <div class="price">268.00 USDT</div>
+    </a>
+    <a class="goods-card" href="frame_180.html">
+      <img src="../assets/f178_goods6.png" alt="商品图">
+      <div class="title">探险者便携式水壶探险者...</div>
+      <div class="price">268.00 USDT</div>
+    </a>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

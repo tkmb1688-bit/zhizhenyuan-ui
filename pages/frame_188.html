@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>188 购物车（全选双结算按钮态）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { display: flex; flex-direction: column; height: 844px; min-height: 0; }
+  .scroll { flex: 1; overflow: hidden; }
+  .navbar .right { right: 13px; }
+  .navbar .right .pill { height: 37px; padding: 0 11px; font: 600 14px/37px var(--font-body); color: var(--on-primary); }
+  .list { padding: 0 17px; }
+  .item { display: flex; align-items: center; height: 108.3px; padding: 13px 0 12px; border-bottom: 1px solid var(--divider-soft); }
+  .item .check { width: 20px; height: 20px; margin-right: 13px; }
+  .item img { width: 83px; height: 83px; border-radius: var(--radius); object-fit: cover; flex: none; align-self: flex-start; }
+  .item .body { flex: 1; min-width: 0; height: 83px; margin-left: 8px; display: flex; flex-direction: column; justify-content: space-between; }
+  .item .name { font: 400 14px/19px var(--font-body); color: var(--text-primary); }
+  .item .row { display: flex; align-items: baseline; justify-content: space-between; }
+  .item .p { font: 600 14px/18px var(--font-body); color: var(--text-price-list); }
+  .item .p small { font: 400 12px/1 var(--font-body); color: var(--text-secondary); margin-left: 4px; }
+  .item .n { font-size: 12px; color: var(--text-muted); }
+  .bar { background: var(--surface); border-top: 1px solid var(--border-bar); box-shadow: var(--shadow-card); }
+  .bar .top { display: flex; align-items: center; justify-content: space-between; padding: 0 17px; height: 34px; }
+  .bar .all { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-primary); }
+  .bar .all .check { width: 20px; height: 20px; }
+  .bar .sum { font-size: 12px; color: var(--text-secondary); }
+  .bar .sum b { font: 700 14px/1 var(--font-body); color: var(--primary); }
+  .bar .btns { display: flex; gap: 9px; padding: 8px 17px 0; }
+  .bar .btns a { height: 48px; font: 600 15px/48px var(--font-body); text-align: center; }
+  .bar .btns .btn-primary { flex: 1; }
+  .bar .btns .btn-outline { width: 120px; flex: none; }
+  .bar .home-indicator { height: 45px; }
+  .bar.manage .top { height: 91px; align-items: flex-start; padding-top: 8px; }
+  .bar.manage .all { height: 38px; }
+  .bar.manage .del { height: 38px; padding: 0 13px; border-radius: var(--radius-full); background: var(--error); color: var(--on-error); font: 600 16px/38px var(--font-body); }
+  .bar.manage .home-indicator { position: absolute; left: 0; right: 0; bottom: 0; }
+  .bar.manage { position: relative; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="scroll">
+    <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <div class="navbar">
+      <span class="left"><a class="back-btn" href="frame_180.html" data-back="frame_180.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
+      <span class="title">购物车(3457)</span>
+      <span class="right"><a class="btn-primary pill" href="frame_189.html">管理</a></span>
+    </div>
+    <div class="list">
+      <div class="item"><button type="button" class="check is-on" data-toggle aria-label="勾选"></button><img src="../assets/f187_goods.png" alt="商品图"><div class="body"><div class="name">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</div><div class="row"><span class="p">78 积分<small>或 256 USDT</small></span><span class="n">x1</span></div></div></div>
+      <div class="item"><button type="button" class="check is-on" data-toggle aria-label="勾选"></button><img src="../assets/f187_goods.png" alt="商品图"><div class="body"><div class="name">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</div><div class="row"><span class="p">78 积分<small>或 256 USDT</small></span><span class="n">x1</span></div></div></div>
+      <div class="item"><button type="button" class="check is-on" data-toggle aria-label="勾选"></button><img src="../assets/f187_goods.png" alt="商品图"><div class="body"><div class="name">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</div><div class="row"><span class="p">78 积分<small>或 256 USDT</small></span><span class="n">x1</span></div></div></div>
+      <div class="item"><button type="button" class="check is-on" data-toggle aria-label="勾选"></button><img src="../assets/f187_goods.png" alt="商品图"><div class="body"><div class="name">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</div><div class="row"><span class="p">78 积分<small>或 256 USDT</small></span><span class="n">x1</span></div></div></div>
+      <div class="item"><button type="button" class="check is-on" data-toggle aria-label="勾选"></button><img src="../assets/f187_goods.png" alt="商品图"><div class="body"><div class="name">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</div><div class="row"><span class="p">78 积分<small>或 256 USDT</small></span><span class="n">x1</span></div></div></div>
+      <div class="item"><button type="button" class="check is-on" data-toggle aria-label="勾选"></button><img src="../assets/f187_goods.png" alt="商品图"><div class="body"><div class="name">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</div><div class="row"></div></div></div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="top">
+      <label class="all"><button type="button" class="check" data-toggle aria-label="全选"></button>全选</label>
+      <span class="sum">共3件,合计: <b>78 USDT</b></span>
+    </div>
+    <div class="btns"><a class="btn-outline" href="frame_181.html">积分兑换</a><a class="btn-primary" href="frame_182.html">现金购买</a></div>
+    <div class="home-indicator"></div>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

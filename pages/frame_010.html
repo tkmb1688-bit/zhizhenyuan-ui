@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>010 密码重置成功页（展示临时登录密码）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 844px; }
+  .phone > .back-btn { position: absolute; left: 12px; top: 52px; width: 33px; height: 33px; }
+  .art { position: absolute; left: 157px; top: 119px; width: 77px; height: 85px; }
+  .heading { position: absolute; left: 0; right: 0; top: 222px; margin: 0; text-align: center; font: 700 22px/28px var(--font-display); color: var(--text-primary); }
+  .result { position: absolute; left: 24px; top: 276px; width: 341px; height: 273px; padding: 0 25px; }
+  .result h2 { margin: 0; padding-top: 25px; text-align: center; font: 600 15px/20px var(--font-display); color: var(--text-primary); }
+  .pwd { margin-top: 16px; height: 67px; border-radius: var(--radius-md); background: var(--surface-tinted);
+         display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 17px; }
+  .pwd span { font: 500 22px/1 var(--font-body); color: var(--text-primary); letter-spacing: 0.5px; }
+  .pwd button { color: var(--text-primary); display: inline-flex; }
+  .pwd button .ms { font-size: 22px; }
+  .result .go { display: block; margin-top: 17px; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
+  .result .warn { margin: 18px 0 0; font: 400 13px/18px var(--font-body); color: var(--warning); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <a class="back-btn" href="frame_007.html" data-back="frame_007.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+  <img class="img art" src="../assets/f010_lock.png" alt="密码锁图标">
+
+  <h1 class="heading">密码重置成功</h1>
+
+  <section class="card result">
+    <h2>临时登录密码</h2>
+    <div class="pwd"><span>n4byasms</span><button type="button" data-copy="n4byasms" aria-label="复制"><span class="ms">content_copy</span></button></div>
+    <a class="btn-primary go" href="frame_002.html">去登录</a>
+    <p class="warn">登录成功后请立即使用临时密码修改登录密码(临时密码可长按输入框粘贴)</p>
+  </section>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

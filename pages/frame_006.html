@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>006 忘记登录密码方式选择弹窗</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 844px; }
+  .overlay { display: block; }
+  .modal { position: absolute; left: 24px; top: 300px; width: 341px; height: 245px; padding: 0 25px; text-align: center; }
+  .modal .close { position: absolute; left: 300px; top: 9px; width: 33px; height: 33px; border-radius: var(--radius-full);
+                  background: var(--bg-page-secondary); color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center; }
+  .modal .close .ms { font-size: 22px; }
+  .modal h2 { margin: 0; padding-top: 26px; font: 700 22px/28px var(--font-display); color: var(--text-primary); }
+  .modal p { margin: 10px 0 0; font: 400 15px/20px var(--font-body); color: var(--text-secondary); }
+  .modal .btn { display: block; width: 291px; height: 49px; line-height: 49px; font: 600 15px/49px var(--font-body); }
+  .modal .b1 { margin-top: 15px; }
+  .modal .b2 { margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="overlay" data-modal>
+    <div class="modal">
+      <button type="button" class="close" data-close="frame_002.html" aria-label="关闭"><span class="ms">close</span></button>
+      <h2>忘记登录密码</h2>
+      <p>请选择修改登录密码方式</p>
+      <a class="btn btn-primary b1" href="frame_007.html">使用密钥重置</a>
+      <a class="btn btn-outline b2" href="frame_008.html">使用邮箱号重置</a>
+    </div>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

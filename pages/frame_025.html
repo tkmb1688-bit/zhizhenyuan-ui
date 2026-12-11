@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>025 商城会员卡（银卡 - 暂未开通状态）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 853px; min-height: 0; }
+  .stage { height: 356px; position: relative;
+           background: linear-gradient(to bottom, var(--surface-tinted) 0%, var(--bg-page) 100%);
+           background-image: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--primary) 4%, transparent) 0 1px, transparent 1px 12px),
+                             linear-gradient(to bottom, var(--surface-tinted) 0%, var(--bg-page) 100%); }
+  .navbar .right { right: 16px; }
+  .rec-btn { height: 30px; padding: 0 12px; font: 500 13px/30px var(--font-body); white-space: nowrap; }
+
+  .seg { margin: 8px 23px 0; height: 36px; padding: 3px; border: 1px solid var(--border); background: var(--surface); }
+  .seg > * { height: 28px; line-height: 28px; font-size: 13px; }
+  .seg > .is-active { background: var(--gradient-primary); color: var(--on-primary); font-weight: 600; }
+
+  .vip-card { margin: 22px 16px 0; height: 95px; border-radius: var(--radius-md); border: 1px solid var(--border-card);
+              background: linear-gradient(135deg, var(--surface) 0%, var(--surface-tinted) 58%, var(--accent-soft) 100%);
+              box-shadow: var(--shadow-card); position: relative; display: flex; align-items: center; padding: 0 24px; }
+  .vip-card .name { font: 700 22px/30px var(--font-display); color: var(--text-primary); letter-spacing: 0.5px; }
+  .vip-card .badge { position: absolute; right: 12px; top: -6px; width: 105px; height: 104px; object-fit: cover;
+                     clip-path: polygon(50% 0%, 97% 24%, 97% 76%, 50% 100%, 3% 76%, 3% 24%); }
+
+  .pedestal { position: relative; margin-top: 16px; display: flex; justify-content: center; align-items: center; height: 40px; }
+  .pedestal::before { content: ""; position: absolute; width: 220px; height: 18px; top: 14px;
+                      border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+                      background: color-mix(in srgb, var(--surface-tinted) 70%, transparent);
+                      transform: perspective(140px) rotateX(55deg); border-radius: var(--radius-sm); }
+  .status-pill { position: relative; z-index: 1; height: 28px; padding: 0 18px; border-radius: var(--radius-full);
+                 background: var(--surface); border: 1px solid var(--border-outline); box-shadow: var(--shadow-sm);
+                 font: 400 13px/26px var(--font-body); color: var(--text-secondary); }
+
+  .panel { position: absolute; left: 0; right: 0; top: 344px; bottom: 0; background: var(--surface);
+           border-top: 1px solid var(--border-card); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+           padding: 50px 24px 0 28px; overflow: hidden; }
+  .wing-title { position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+                display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .wing-title .wing { width: 34px; height: 22px; background: var(--surface-tinted); border: 1px solid var(--border-card); }
+  .wing-title .wing.l { transform: skewX(24deg); border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+  .wing-title .wing.r { transform: skewX(-24deg); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+  .wing-title .core { height: 32px; padding: 0 36px; border-radius: 0 0 var(--radius-md) var(--radius-md);
+                      background: var(--gradient-primary); color: var(--on-primary); font: 600 15px/32px var(--font-display);
+                      box-shadow: var(--shadow-sm); white-space: nowrap; }
+
+  .rules-list { margin: 0; padding-left: 16px; color: var(--text-secondary); font: 400 13px/20px var(--font-body); }
+  .rules-list li { margin-bottom: 10px; }
+
+  .open-btn { position: absolute; left: 20px; right: 20px; bottom: 38px; height: 48px;
+              display: flex; flex-direction: column; align-items: center; justify-content: center;
+              box-shadow: var(--shadow-card); }
+  .open-btn .main { font: 600 15px/18px var(--font-body); color: var(--on-primary); }
+  .open-btn .sub { font: 500 13px/16px var(--font-mono); color: var(--on-primary-90); }
+  .home-indicator { position: absolute; left: 0; right: 0; bottom: 0; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="stage">
+    <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <div class="navbar">
+      <span class="left"><a class="back-btn" href="frame_020.html" data-back="frame_020.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
+      <span class="title">商城会员卡</span>
+      <span class="right"><a class="btn-primary rec-btn" href="frame_132.html">购卡记录</a></span>
+    </div>
+
+    <div class="seg" data-tabs>
+      <a class="is-active" data-tab href="frame_025.html">银卡</a>
+      <a data-tab href="frame_026.html">金卡</a>
+      <a data-tab href="frame_026.html">钻石卡</a>
+    </div>
+
+    <section class="vip-card">
+      <div class="name">银卡</div>
+      <img class="badge" src="../assets/f025_badge_silver.png" alt="银卡徽章">
+    </section>
+
+    <div class="pedestal">
+      <span class="status-pill">暂未开通</span>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="wing-title">
+      <span class="wing l"></span>
+      <span class="core">会员说明</span>
+      <span class="wing r"></span>
+    </div>
+    <ul class="rules-list">
+      <li>会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明</li>
+      <li>会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明</li>
+      <li>会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明</li>
+      <li>会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明会员说明</li>
+    </ul>
+  </section>
+
+  <a class="btn-primary open-btn" href="frame_170.html">
+    <span class="main">立即开通</span>
+    <span class="sub">888 USDT</span>
+  </a>
+  <div class="home-indicator"></div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

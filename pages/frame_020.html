@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>020 商城首页（积分、会员与精选商品流）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 1024px; min-height: 0; }
+  .hero { background: var(--gradient-primary-v); color: var(--on-primary); padding-bottom: 14px; }
+  .banner { display: block; width: 390px; height: 99px; object-fit: cover; margin-top: -12px; }
+  .pts { display: flex; align-items: center; padding: 2px 16px 0 14px; gap: 6px; }
+  .pts img { width: 70px; height: 45px; border-radius: var(--radius); flex: none; object-fit: cover; }
+  .pts .info { flex: 1; min-width: 0; }
+  .pts .lb { font: 400 12px/16px var(--font-body); color: var(--on-primary-80); }
+  .pts .num { font: 700 28px/32px var(--font-display); color: var(--on-primary); font-variant-numeric: tabular-nums; letter-spacing: -0.3px; }
+  .pts .ex { flex: none; height: 28px; padding: 0 10px 0 12px; border-radius: var(--radius-full);
+             background: var(--accent); color: var(--on-accent); font: 600 12px/28px var(--font-body);
+             display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+  .pts .ex .ms { font-size: 16px; }
+
+  .quick2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 14px 16px 0; }
+  .quick2 a { height: 67px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+              font: 500 13px/18px var(--font-body); color: var(--text-primary); }
+  .quick2 img { width: 30px; height: 30px; border-radius: var(--radius); object-fit: cover; }
+
+  .vip-banner { margin: 12px 16px 0; height: 80px; border-radius: var(--radius-md); border: 1px solid var(--border-card);
+                background: linear-gradient(135deg, var(--surface-tinted) 0%, var(--accent-soft) 100%);
+                box-shadow: var(--shadow-sm); position: relative; padding: 14px 16px 0; display: block; }
+  .vip-banner .top-row { display: flex; align-items: center; gap: 10px; }
+  .vip-banner h2 { margin: 0; font: 700 18px/24px var(--font-display); color: var(--text-primary); }
+  .vip-banner .detail { height: 22px; padding: 0 10px; border-radius: var(--radius-full); border: 1px solid var(--primary);
+                        color: var(--primary); font: 500 12px/20px var(--font-body); }
+  .vip-banner .sub { margin-top: 6px; font: 400 12px/16px var(--font-body); color: var(--primary); }
+  .vip-banner .badge { position: absolute; right: 14px; top: 2px; width: 71px; height: 75px; object-fit: cover;
+                       clip-path: polygon(50% 0%, 96% 24%, 96% 76%, 50% 100%, 4% 76%, 4% 24%); }
+
+  .shop-panel { margin-top: 12px; background: var(--surface); border-top: 1px solid var(--border-card);
+                border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 14px 0 92px; }
+  .search-box { margin: 0 13px; height: 38px; border-radius: var(--radius-full); border: 1px solid var(--border-control);
+                background: var(--bg-page); display: flex; align-items: center; padding: 0 14px; gap: 8px; color: var(--text-muted); font-size: 14px; }
+  .search-box .ms { font-size: 19px; color: var(--text-secondary); }
+
+  .sec-hd { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 0; }
+  .sec-hd h3 { margin: 0; font: 600 17px/24px var(--font-display); color: var(--text-primary); }
+  .sec-hd a { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; color: var(--text-secondary); }
+  .sec-hd a .ms { font-size: 17px; }
+
+  .cats { display: flex; gap: 8px; padding: 12px 0 0 16px; overflow: hidden; white-space: nowrap; }
+  .cats button { flex: none; height: 28px; padding: 0 14px; border-radius: var(--radius-full); border: 1px solid var(--border-outline);
+                 background: var(--surface); color: var(--text-primary); font: 400 13px/26px var(--font-body); }
+  .cats button.is-active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+
+  .goods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 9px; padding: 14px 16px 0; }
+  .goods-card { display: block; }
+  .goods-card img { width: 100%; aspect-ratio: 1 / 1; border-radius: var(--radius-md); object-fit: cover; display: block; border: 1px solid var(--border-card); }
+  .goods-card .title { margin-top: 8px; font: 500 13px/18px var(--font-body); color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .goods-card .price { margin-top: 2px; font: 700 16px/22px var(--font-display); color: var(--text-price-list); font-variant-numeric: tabular-nums; }
+
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 88px; display: flex; padding-top: 8px; }
+  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; line-height: 16px; }
+  .tabbar .ms { font-size: 24px; font-variation-settings: "FILL" 1; }
+  .tabbar .is-active { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <header class="hero">
+    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <img class="banner" src="../assets/f020_banner.png" alt="智臻源 3D 商铺门头">
+    <div class="pts">
+      <img src="../assets/f020_coins.png" alt="积分金币">
+      <div class="info">
+        <div class="lb">我的积分</div>
+        <div class="num">4323446</div>
+      </div>
+      <a class="ex" href="frame_183.html">积分兑换现金<span class="ms">chevron_right</span></a>
+    </div>
+  </header>
+
+  <section class="quick2">
+    <a class="card" href="frame_177.html"><img src="data:image/png;base64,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" alt=""><span>我的收藏</span></a>
+    <a class="card" href="frame_187.html"><img src="data:image/png;base64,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" alt=""><span>购物车</span></a>
+  </section>
+
+  <a class="vip-banner" href="frame_025.html">
+    <div class="top-row">
+      <h2>智臻源商城会员</h2>
+      <span class="detail">查看详情</span>
+    </div>
+    <div class="sub">非会员 | 开通会员享权益</div>
+    <img class="badge" src="../assets/f020_badge_silver.png" alt="智臻源会员勋章">
+  </a>
+
+  <main class="shop-panel">
+    <a class="search-box" href="frame_017.html">
+      <span class="ms">search</span>
+      <span>搜索商品</span>
+    </a>
+
+    <div class="sec-hd">
+      <h3>精选商品</h3>
+      <a href="frame_178.html">查看全部<span class="ms">chevron_right</span></a>
+    </div>
+
+    <div class="cats" data-tabs>
+      <button type="button" data-tab class="is-active">全部</button>
+      <button type="button" data-tab>美妆</button>
+      <button type="button" data-tab>女装</button>
+      <button type="button" data-tab>箱包</button>
+      <button type="button" data-tab>食品</button>
+      <button type="button" data-tab>运动服</button>
+    </div>
+
+    <div class="goods-grid">
+      <a class="goods-card" href="frame_180.html">
+        <img src="../assets/f020_goods.png" alt="商品图">
+        <div class="title">探险者便携式水壶探险...</div>
+        <div class="price">268.00 USDT</div>
+      </a>
+      <a class="goods-card" href="frame_180.html">
+        <img src="../assets/f020_goods.png" alt="商品图">
+        <div class="title">探险者便携式水壶探险...</div>
+        <div class="price">268.00 USDT</div>
+      </a>
+      <a class="goods-card" href="frame_180.html">
+        <img src="../assets/f020_goods.png" alt="商品图">
+        <div class="title">探险者便携式水壶探险...</div>
+        <div class="price">268.00 USDT</div>
+      </a>
+      <a class="goods-card" href="frame_180.html">
+        <img src="../assets/f020_goods.png" alt="商品图">
+        <div class="title">探险者便携式水壶探险...</div>
+        <div class="price">268.00 USDT</div>
+      </a>
+    </div>
+  </main>
+
+  <nav class="tabbar">
+    <a class="is-active" href="frame_020.html"><span class="ms">home</span>首页</a>
+    <a class="is-inactive" href="frame_027.html"><span class="ms">description</span>订单</a>
+    <a class="is-inactive" href="frame_049.html"><span class="ms">headset_mic</span>客服</a>
+    <a class="is-inactive" href="frame_074.html"><span class="ms">person</span>我的</a>
+  </nav>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

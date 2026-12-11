@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>132 交易明细（全部）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { min-height: 844px; }
+  .head { position: relative; height: 150px; background: linear-gradient(to bottom, var(--primary-start), var(--primary) 70%, var(--bg-page)); }
+  .head .illus { position: absolute; left: 225px; top: 29px; width: 160px; height: 112px; }
+  .head .statusbar, .head .navbar { position: relative; z-index: 1; }
+  .navbar .title { color: var(--on-primary); }
+  .navbar .back-btn { background: var(--surface-glass-20); }
+  .navbar .right { color: var(--on-primary); }
+  .navbar .right .ms { font-size: 26px; }
+  .pills { display: flex; gap: 8px; padding: 0 0 0 17px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .pills a { flex: none; height: 30px; padding: 0 12px; border-radius: var(--radius-full); border: 1px solid var(--border-outline); background: var(--surface); font: 400 14px/28px var(--font-body); color: var(--text-primary); }
+  .pills a.is-active { background: var(--gradient-primary); border-color: transparent; color: var(--on-primary); }
+  .list { padding: 26px 17px 30px; display: flex; flex-direction: column; gap: 10px; }
+  .rec { padding: 12px 12px 15px; }
+  .rec .top { display: flex; justify-content: space-between; gap: 12px; }
+  .rec .tt { width: 240px; font: 500 14px/18px var(--font-body); color: var(--text-primary); }
+  .rec .tm { margin-top: 4px; font: 400 12px/16px var(--font-mono); color: var(--text-muted); }
+  .rec .amt { font: 600 21px/26px var(--font-display); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .rec .amt.neg { color: var(--error); }
+  .rec .cols { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--divider-soft); display: grid; grid-template-columns: repeat(4, 1fr); }
+  .rec .cols.two { grid-template-columns: repeat(2, 1fr); }
+  .rec .cols b { display: block; font: 500 14px/18px var(--font-mono); color: var(--text-primary); }
+  .rec .cols span { display: block; font: 400 10px/14px var(--font-body); color: var(--text-muted); }
+  .rec .coupon { margin-top: 8px; height: 22px; border-radius: var(--radius-full); background: var(--surface-tinted); text-align: center; font: 600 11px/22px var(--font-body); color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="head">
+    <img class="illus" src="../assets/f134_illus.png" alt="插画">
+    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <div class="navbar">
+      <span class="left"><a class="back-btn" href="frame_079.html" data-back="frame_079.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
+      <span class="title">计算器</span>
+      <span class="right"><button type="button" aria-label="日期筛选"><span class="ms">calendar_today</span></button></span>
+    </div>
+  </div>
+
+  <div class="pills" data-tabs>
+    <a data-tab class="is-active">全部</a>
+    <a data-tab>资金明细</a>
+    <a data-tab href="frame_184.html">积分明细</a>
+    <a data-tab>奖券明细</a>
+    <a data-tab>明细</a>
+  </div>
+
+  <div class="list">
+    <div class="card rec">
+      <div class="top"><div><div class="tt">项目收益内容来自后端项目收益内容来自后端(USDT)</div><div class="tm">2024-10-10 15:44:02</div></div><div class="amt">+200</div></div>
+      <div class="cols">
+        <div><b>100.00</b><span>原有提现金额</span></div>
+        <div><b>300.00</b><span>现有提现金额</span></div>
+        <div><b>100.00</b><span>基础收益</span></div>
+        <div><b>300.00</b><span>VIP 1收益</span></div>
+      </div>
+      <div class="coupon">使用0.04%加息券收益 0.60</div>
+    </div>
+    <div class="card rec">
+      <div class="top"><div><div class="tt">项目收益内容来自后端项目收益内容来自后端(USDT)</div><div class="tm">2024-10-10 15:44:02</div></div><div class="amt neg">-1000</div></div>
+      <div class="cols two"><div><b>100.00</b><span>原有提现金额</span></div><div><b>300.00</b><span>现有提现金额</span></div></div>
+    </div>
+    <div class="card rec">
+      <div class="top"><div><div class="tt">项目收益内容来自后端项目收益内容来自后端(USDT)</div><div class="tm">2024-10-10 15:44:02</div></div><div class="amt">+200</div></div>
+      <div class="cols two"><div><b>100.00</b><span>原有提现金额</span></div><div><b>300.00</b><span>现有提现金额</span></div></div>
+    </div>
+    <div class="card rec">
+      <div class="top"><div><div class="tt">项目收益内容来自后端项目收益内容来自后端(USDT)</div><div class="tm">2024-10-10 15:44:02</div></div><div class="amt">+200</div></div>
+      <div class="cols two"><div><b>100.00</b><span>原有提现金额</span></div><div><b>300.00</b><span>现有提现金额</span></div></div>
+    </div>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

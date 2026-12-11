@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>124 股权中心（主入口页）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { min-height: 844px; background: var(--bg-page); }
+  .head { position: relative; height: 218px; background: var(--gradient-primary-card); overflow: hidden; }
+  .head .banner { position: absolute; left: 0; top: 82px; width: 390px; height: 130px; object-fit: cover; opacity: 0.9; pointer-events: none; }
+  .head .statusbar, .head .navbar { position: relative; z-index: 1; }
+  .navbar .title { color: var(--on-primary); }
+  .navbar .back-btn { background: var(--surface-glass-20); }
+  .navbar .right { right: 13px; }
+  .detail-btn { display: inline-block; height: 34px; padding: 0 14px; border: 1px solid var(--on-primary-25); border-radius: var(--radius-full); background: var(--accent); color: var(--on-accent); font: 600 14px/32px var(--font-body); }
+
+  .panel { position: relative; z-index: 2; margin-top: -16px; background: var(--bg-page); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 16px 17px 36px; }
+  .overview { padding: 18px 16px 16px; text-align: center; box-shadow: var(--shadow-card); }
+  .overview .ul { text-decoration: underline; text-underline-offset: 3px; font: 400 13px/18px var(--font-body); color: var(--on-primary-80); }
+  .overview .price { margin-top: 4px; font: 700 28px/36px var(--font-display); color: var(--on-primary); font-variant-numeric: tabular-nums; }
+  .overview .split { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--on-primary-20); display: grid; grid-template-columns: 1fr 1fr; position: relative; }
+  .overview .split::before { content: ""; position: absolute; left: 50%; top: 14px; bottom: 2px; width: 1px; background: var(--on-primary-25); }
+  .overview .split b { display: block; margin-top: 4px; font: 700 18px/24px var(--font-mono); color: var(--on-primary); font-variant-numeric: tabular-nums; }
+
+  .grid { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .gcard { height: 152px; padding: 16px 12px 14px; border-radius: var(--radius-lg); display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+  .gcard span { font: 600 16px/22px var(--font-display); color: var(--text-primary); }
+  .gcard .ico-box { width: 88px; height: 88px; border-radius: var(--radius-md); overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--primary-hover); box-shadow: var(--shadow-sm); }
+  .gcard .ico-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="head">
+    <img class="banner" src="../assets/f124_banner.png" alt="股权中心插画">
+    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <div class="navbar">
+      <div class="left"><a class="back-btn" href="frame_056.html" data-back="frame_056.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+      <div class="title">股权中心</div>
+      <div class="right"><a class="detail-btn" href="frame_132.html">明细</a></div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="card-hero overview">
+      <div class="ul">今日股权价格(USDT)</div>
+      <div class="price">884,573.08</div>
+      <div class="split">
+        <div>
+          <div class="ul">股权余额(个)</div>
+          <b>2,435,481.00</b>
+        </div>
+        <div>
+          <div class="ul">已质押数量(个)</div>
+          <b>5</b>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <a class="card gcard" href="frame_070.html">
+        <span>购买</span>
+        <div class="ico-box"><img src="../assets/f124_buy.png" alt="购买"></div>
+      </a>
+      <a class="card gcard" href="frame_125.html">
+        <span>股权质押</span>
+        <div class="ico-box"><img src="../assets/f124_pledge.png" alt="股权质押"></div>
+      </a>
+      <a class="card gcard" href="frame_126.html">
+        <span>股权合约</span>
+        <div class="ico-box"><img src="../assets/f124_contract.png" alt="股权合约"></div>
+      </a>
+      <a class="card gcard" href="frame_127.html">
+        <span>股权交易</span>
+        <div class="ico-box"><img src="../assets/f124_trade.png" alt="股权交易"></div>
+      </a>
+    </div>
+  </section>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

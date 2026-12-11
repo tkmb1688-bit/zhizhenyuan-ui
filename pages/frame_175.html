@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>175 版本升级（安装包下载选择页）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 845px; display: flex; flex-direction: column; }
+  .main { flex: 1; padding: 0 25px; }
+  .cloud { display: block; width: 128px; height: 93px; margin: 33px auto 0; }
+  .ver { margin-top: 21px; text-align: center; font: 600 17px/22px var(--font-display); color: var(--text-primary); }
+  .cur { margin-top: 4px; text-align: center; font: 400 14px/20px var(--font-body); color: var(--text-muted); }
+  .b1 { display: block; margin-top: 15px; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
+  .b2 { display: block; margin-top: 10px; height: 49px; font: 600 15px/47px var(--font-body); text-align: center; }
+  .dl { width: 100%; border: 0; display: flex; align-items: center; justify-content: center; gap: 12px; height: 54px; border-radius: var(--radius-full); background: var(--gradient-accent-soft); color: var(--text-primary); font: 600 16px/1 var(--font-body); box-shadow: var(--shadow-sm); }
+  .dl img { width: 27px; height: 27px; }
+  .dl + .dl { margin-top: 8px; }
+  .dl.first { margin-top: 15px; }
+  .ring { position: relative; width: 133px; height: 133px; margin: 31px auto 0; }
+  .ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+     background: conic-gradient(var(--c1) 0 90deg, var(--c2) 90deg 360deg);
+     -webkit-mask: radial-gradient(circle, transparent 57px, var(--text-primary) 58px), repeating-conic-gradient(from -2deg, var(--text-primary) 0 5deg, transparent 5deg 10deg);
+     -webkit-mask-composite: source-in;
+     mask: radial-gradient(circle, transparent 57px, var(--text-primary) 58px), repeating-conic-gradient(from -2deg, var(--text-primary) 0 5deg, transparent 5deg 10deg);
+     mask-composite: intersect; }
+  .ring.p25 { --c1: var(--border-control); --c2: var(--primary); }
+  .ring.p100 { --c1: var(--border-control); --c2: var(--border-control); }
+  .ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 500 31px/1 var(--font-display); color: var(--text-primary); }
+  .vchip { margin-top: 37px; display: flex; justify-content: center; align-items: center; gap: 7px; }
+  .vchip span { font: 500 12px/20px var(--font-body); padding: 0 6px; border-radius: var(--radius); }
+  .vchip .from { background: var(--bg-page-secondary); color: var(--text-secondary); }
+  .vchip .to { background: var(--primary); color: var(--on-primary); }
+  .vchip .ms { font-size: 22px; color: var(--text-primary); }
+  .doing { margin-top: 13px; text-align: center; font: 600 17px/24px var(--font-display); color: var(--text-primary); }
+  .ok { margin-top: 40px; display: flex; justify-content: center; align-items: center; gap: 6px; font: 600 17px/24px var(--font-display); color: var(--success); }
+  .ok .ms { font-size: 24px; }
+  .tips { margin-top: 25px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 11px 12px 12px; box-shadow: var(--shadow-sm); }
+  .tips p { margin: 0 0 6px; font: 400 13.5px/19px var(--font-body); color: var(--text-secondary); }
+  .tips p:last-child { margin-bottom: 0; }
+  .bar { background: var(--surface); border-top: 1px solid var(--border-bar); padding: 9px 17px 0; }
+  .bar .done { display: block; width: 100%; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
+  .bar .home-indicator { height: 44px; padding-bottom: 9px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <div class="left"><a class="back-btn" href="frame_172.html" data-back="frame_172.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+    <div class="title">版本升级</div>
+  </div>
+  <div class="main">
+    <img class="cloud" src="../assets/f172_cloud.png" alt="版本升级图标">
+    <div class="ver">最新版本：1.0.3</div>
+    <div class="cur">当前版本：1.0.2</div>
+    <button type="button" class="dl first"><img src="data:image/png;base64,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" alt="">安卓手机下载</button>
+    <button type="button" class="dl"><img src="data:image/png;base64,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" alt="">苹果手机下载</button>
+    <section class="tips">
+      <p>尊敬的会员您好!</p>
+      <p>如果网络波动导致二维码扫码识别或APP访问出现问题，可通过其它渠道联系您的推荐人或者上级帮忙反馈给在线客</p>
+      <p>服，我们的工作人员会及时处理，并且请留意上方的二维码更新编号，如果更新编号与之前图片的更新编号不同，请删除之前的图片再来本页面重新保存进行推广!(部分机型点击右上角保存二维码需要先获取存储权限并且重启APP才能保存成功)</p>
+    </section>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

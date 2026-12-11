@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>066 投资详情 - 发起拼团页（含奖励规则与收益说明）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .wrap { padding: 0 17px 110px 18px; }
+  .rules-pill { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 12px; border-radius: var(--radius-full); background: var(--gradient-primary); color: var(--on-primary); font: 600 12px/1 var(--font-body); box-shadow: var(--shadow-sm); }
+  .hero { display: block; width: 355px; height: 200px; margin-top: 16px; object-fit: cover; border-radius: var(--radius-md); }
+  .sum { position: relative; height: 98px; margin-top: 13px; padding: 13px 0 0 13px; }
+  .sum .name { width: 222px; font: 700 15px/20px var(--font-display); color: var(--text-primary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sum .bar { position: absolute; left: 13px; top: 70px; width: 188px; height: 6px; border-radius: var(--radius-full); background: var(--bg-page-secondary); }
+  .sum .bar i { display: block; width: 50px; height: 6px; border-radius: var(--radius-full); background: var(--primary); }
+  .sum .pct { position: absolute; left: 209px; top: 65px; font: 600 13px/16px var(--font-body); color: var(--primary); }
+  .sum .rate { position: absolute; left: 266px; top: 20px; font: 700 24px/28px var(--font-display); color: var(--text-price); }
+  .sum .rate small { font-size: 16px; }
+  .sum .rl { position: absolute; left: 266px; top: 50px; font: 400 12px/16px var(--font-body); color: var(--text-secondary); }
+  .welfare { margin-top: 10px; height: 32px; padding: 0 9px 0 16px; display: flex; align-items: center; justify-content: space-between; border-radius: var(--radius); background: var(--surface-tinted); font: 700 13px/1 var(--font-body); color: var(--primary); }
+  .welfare .l { display: flex; align-items: center; gap: 5px; }
+  .welfare .l .ms { font-size: 16px; }
+  .params { margin-top: 10px; padding: 5px 16px 4px; }
+  .params .row { display: flex; justify-content: space-between; align-items: center; height: 31px; font: 400 14px/1 var(--font-body); color: var(--text-primary); border-bottom: 1px dashed var(--border-control); }
+  .params .row:last-child { border-bottom: 0; }
+  .params .row span:first-child { color: var(--text-secondary); }
+  .deco { display: flex; align-items: center; justify-content: center; gap: 6px; height: 50px; font: 700 15px/1 var(--font-display); color: var(--text-primary); }
+  .deco::before, .deco::after { content: ""; width: 96px; height: 1px; background: var(--border-control); }
+  .deco .ms { font-size: 13px; color: var(--primary); }
+  .rel { margin-top: 14px; padding: 0 17px 0; }
+  .grp { position: relative; padding: 4px 0 13px 87px; background: var(--bg-page-secondary); }
+  .grp + .grp { border-top: 1px solid var(--surface); }
+  .grp img { position: absolute; left: -4px; top: 50%; transform: translateY(-50%); width: 80px; }
+  .grp h4 { margin: 0; padding-left: 12px; position: relative; font: 700 14px/22px var(--font-body); color: var(--text-primary); }
+  .grp h4::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: var(--radius-full); background: var(--primary); }
+  .grp p { margin: 2px 0 0 4px; padding-left: 15px; text-indent: -15px; font: 400 14px/21px var(--font-body); color: var(--text-secondary); }
+  .grp p + p { margin-top: 1px; }
+  .rel .tip { height: 48px; display: flex; align-items: center; justify-content: center; font: 500 13px/1 var(--font-body); color: var(--error); }
+  .rules { margin-top: 13px; padding: 15px 13px 14px; }
+  .rules .hd { font: 700 18px/24px var(--font-display); color: var(--text-primary); margin-bottom: 11px; padding-left: 3px; }
+  .rule-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: var(--radius-md); background: var(--bg-page-secondary); border: 1px solid var(--border-card); }
+  .rule-item + .rule-item { margin-top: 9px; }
+  .rule-item .ico { width: 34px; height: 34px; border-radius: var(--radius-full); background: var(--surface-tinted); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
+  .rule-item .ico .ms { font-size: 20px; }
+  .rule-item .info { flex: 1; font: 500 13px/19px var(--font-body); color: var(--text-primary); }
+  .rule-item .info .r3 { margin-top: 2px; font-size: 12px; color: var(--error); }
+  .income { margin-top: 13px; padding: 15px 16px 16px 13px; }
+  .income .hd { display: flex; justify-content: space-between; align-items: center; padding-left: 4px; }
+  .income .hd b { font: 700 18px/24px var(--font-display); color: var(--text-primary); }
+  .calc { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px; border-radius: var(--radius-full); background: var(--surface-tinted); color: var(--primary); font: 500 13px/1 var(--font-body); text-decoration: underline; }
+  .calc .ms { font-size: 15px; }
+  .income h5 { margin: 15px 0 0; padding-left: 19px; position: relative; font: 600 14px/20px var(--font-body); color: var(--primary); }
+  .income h5::before { content: ""; position: absolute; left: 0; top: 6px; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--primary); }
+  .income p { margin: 6px 0 0; font: 400 14px/20px var(--font-body); color: var(--text-primary); }
+  .bottom { background: var(--surface); border-top: 1px solid var(--border-bar); padding: 9px 17px 0; }
+  .bottom .btn-primary { display: block; height: 49px; font: 600 16px/49px var(--font-body); text-align: center; }
+  .bottom .home-indicator { height: 37px; padding-bottom: 7px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <div class="left"><a class="back-btn" href="frame_065.html" data-back="frame_065.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+    <div class="title">投资详情</div>
+    <div class="right"><a class="rules-pill" href="#rules">拼团规则</a></div>
+  </div>
+  <div class="wrap">
+    <img class="hero" src="../assets/f064_hero.png" alt="产品主图">
+    <div class="card sum">
+      <div class="name">高性能硅基MEMS传感器投资收益高高性能硅基MEMS传...</div>
+      <div class="bar"><i></i></div><div class="pct">50%</div>
+      <div class="rate">2.88<small>%</small></div>
+      <div class="rl">项目收益</div>
+    </div>
+    <div class="welfare"><span class="l"><span class="ms fill">confirmation_number</span>砍一刀专享福利</span><span>三星会员投资享8.8折</span></div>
+    <div class="card params">
+      <div class="row"><span>投资总额</span><span>20000 USDT</span></div>
+      <div class="row"><span>项目利率</span><span>1%</span></div>
+      <div class="row"><span>投资金额</span><span>100-2000 USDT</span></div>
+      <div class="row"><span>项目周期</span><span>2天，满24小时自动结息</span></div>
+      <div class="row"><span>投资模式</span><span>按天付收益，到期还本</span></div>
+      <div class="row"><span>投资次数</span><span>100 次</span></div>
+      <div class="row"><span>担保机构</span><span>香港汇丰银行有限公司</span></div>
+      <div class="row"><span>开放时间</span><span>2024-12-4&nbsp;&nbsp;&nbsp;23:59:00</span></div>
+    </div>
+    <div class="card rel">
+      <div class="deco"><span class="ms fill">diamond</span>投资相关<span class="ms fill">diamond</span></div>
+      <div class="grp"><img src="../assets/f066_ic_note.png" alt=""><h4>投资注意</h4><p>1. 本金不计入累计投资金额</p><p>2. 收益返回投资余额</p><p>3. 此项目不返本金</p></div>
+      <div class="grp"><img src="../assets/f066_ic_welfare.png" alt=""><h4>特殊福利</h4><p>1. 单次投资达5000元/9折</p><p>2. 单次投资达6000元/8折</p><p>3. 单次投资达7000元/7折</p></div>
+      <div class="grp"><img src="../assets/f066_ic_coupon.png" alt=""><h4>支持使用</h4><p>1. 加息券 0.06%</p><p>2. 代金券 10 元</p></div>
+      <div class="grp"><img src="../assets/f066_ic_gift.png" alt=""><h4>投资赠送</h4><p>1. 积分(投资金额的10%)分</p><p>2. 现金红包(投资金额的10%)元</p><p>3. 赠送(测试按周期付收益，等额本息返还)项目1个</p></div>
+      <div class="grp"><img src="../assets/f066_ic_promo.png" alt=""><h4>推广奖励</h4><p>1. 推荐一级会员投资奖励30积分</p><p>2. 推荐二级会员投资奖励20积分</p><p>3. 推荐三级会员投资奖励10积分</p></div>
+      <div class="tip">补充说明：10积分可提前解除投资合同</div>
+    </div>
+    <div class="card rules" id="rules">
+      <div class="hd">奖励规则</div>
+      <div class="rule-item">
+        <div class="ico"><span class="ms fill">groups</span></div>
+        <div class="info">
+          <div>拼团参与人数 <span class="text-brand">2-5</span> 人</div>
+          <div>累计投资金额达 <span class="text-brand">2000</span> USDT</div>
+          <div class="r3">奖励发起人：团员总投资金额的 10%</div>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="ico"><span class="ms fill">groups</span></div>
+        <div class="info">
+          <div>拼团参与人数 <span class="text-brand">6-10</span> 人</div>
+          <div>累计投资金额达 <span class="text-brand">3000</span> USDT</div>
+          <div class="r3">奖励发起人：团员总投资金额的 15%</div>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="ico"><span class="ms fill">groups</span></div>
+        <div class="info">
+          <div>拼团参与人数 <span class="text-brand">11-20</span> 人</div>
+          <div>累计投资金额达 <span class="text-brand">4000</span> USDT</div>
+          <div class="r3">奖励发起人：团员总投资金额的 20%</div>
+        </div>
+      </div>
+    </div>
+    <div class="card income">
+      <div class="hd"><b>收益说明</b><a class="calc" href="frame_134.html"><span class="ms">calculate</span>收益计算器</a></div>
+      <h5>结息时间</h5><p>满24小时 自动结息</p>
+      <h5>收益期限</h5><p>每天收益1%，2天到期返本</p>
+      <h5>计算参考</h5><p>200*1%*2天=总收益1500USDT+本金5000USDT=总计本息6500USDT</p>
+      <h5>详细说明</h5><p>当天投资，当天计息，到期返本(例如在10:00成功投资，则在次日10:00收到首次收益)在当天结束时；系统将最后一笔收益和项目本金一起返还到您的账号中；</p>
+    </div>
+  </div>
+  <div class="bottom sticky-bottom">
+    <a class="btn-primary" href="frame_059.html">发起拼团</a>
+    <div class="home-indicator"></div>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

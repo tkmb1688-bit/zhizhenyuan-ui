@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>023 独立组件碎片：可兑换现金积分文案</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 853px; min-height: 0; background: var(--bg-page); }
+  .fragment { position: absolute; left: 123px; top: 408px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .fragment .num { font: 400 28px/32px var(--font-display); color: var(--text-primary); font-variant-numeric: tabular-nums; letter-spacing: -0.2px; }
+  .fragment .label { font: 400 12px/16px var(--font-body); color: var(--text-secondary); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="fragment">
+    <div class="num">683</div>
+    <div class="label">积分可兑换现金</div>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

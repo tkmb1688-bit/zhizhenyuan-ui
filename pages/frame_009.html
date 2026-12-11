@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>009 邮箱验证码输入页</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 844px; }
+  .phone > .back-btn { position: absolute; left: 12px; top: 52px; width: 33px; height: 33px; }
+  .heading { position: absolute; left: 0; right: 0; top: 117px; margin: 0; text-align: center; font: 700 22px/28px var(--font-display); color: var(--text-primary); }
+  .sub { position: absolute; left: 0; right: 0; top: 155px; margin: 0; text-align: center; font: 400 14px/18px var(--font-body); color: var(--text-secondary); }
+  .otp { position: absolute; left: 34px; top: 198px; display: flex; gap: 4px; }
+  .otp span { width: 50px; height: 50px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center;
+              font: 700 24px/1 var(--font-display); background: var(--bg-page-secondary); border: 1px solid transparent; }
+  .otp .on { background: var(--gradient-primary); color: var(--on-primary); }
+  .otp .focus { background: var(--surface); border-color: var(--primary); }
+  .resend { position: absolute; left: 25px; right: 25px; top: 263px; display: flex; justify-content: space-between; font: 400 13px/18px var(--font-body); }
+  .resend .muted { color: var(--text-muted); }
+  .resend button { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+  .tip { position: absolute; left: 24px; top: 305px; width: 341px; height: 103px; padding: 12px 12px; margin: 0;
+         background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md);
+         font: 400 14px/20px var(--font-body); color: var(--text-secondary); letter-spacing: 0.5px; }
+  .keypad { position: absolute; left: 0; right: 0; top: 513px; bottom: 0; background: var(--bg-page-secondary);
+            border: 1px solid var(--border); border-radius: var(--radius-xl) var(--radius-xl) 40px 40px; }
+  .keypad .key { position: absolute; width: 120px; height: 52px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm);
+                 display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-primary); }
+  .keypad .key b { font: 400 20px/22px var(--font-body); }
+  .keypad .key small { font: 600 10px/12px var(--font-body); letter-spacing: 2px; margin-top: 2px; }
+  .keypad .c1 { left: 7px; } .keypad .c2 { left: 135px; } .keypad .c3 { left: 262px; }
+  .keypad .r1 { top: 25px; } .keypad .r2 { top: 83px; } .keypad .r3 { top: 141px; } .keypad .r4 { top: 200px; }
+  .keypad .del { background: transparent; box-shadow: none; }
+  .keypad .del .ms { font-size: 24px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <a class="back-btn" href="frame_008.html" data-back="frame_008.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+
+  <h1 class="heading">请输入验证码</h1>
+  <p class="sub">验证码已发送到你的邮箱 4jfhf349@gmail.com</p>
+
+  <div class="otp">
+    <span class="on">6</span><span class="on">6</span><span class="on">6</span><span class="on">6</span><span class="focus"></span><span></span>
+  </div>
+
+  <div class="resend"><span class="muted">59s后可重新发送</span><button type="button">重新获取验证码</button></div>
+
+  <p class="tip">温馨提示：如果您3分钟没有收到验证码邮件，请查阅您的邮件垃圾箱，有可能被您的邮箱误放入了垃圾箱，为了确保您的正常操作，您可以把邮件移动到邮件收件箱！</p>
+
+  <div class="keypad">
+    <button type="button" class="key c1 r1"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c2 r1"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c3 r1"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c1 r2"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c2 r2"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c3 r2"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c1 r3"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c2 r3"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c3 r3"><b>3</b><small>DEF</small></button>
+    <button type="button" class="key c2 r4"><b>3</b></button>
+    <button type="button" class="key c3 r4 del" aria-label="删除"><span class="ms">backspace</span></button>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

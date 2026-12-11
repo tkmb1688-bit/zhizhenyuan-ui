@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>109 复利计算器页</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .form { padding: 18px 17px 0; }
+  .form label { display: block; font: 500 13px/18px var(--font-body); color: var(--text-primary); }
+  .form label.l1 { padding-left: 13px; }
+  .field { position: relative; margin-top: 4px; }
+  .field .input { width: 100%; height: 50px; border-radius: var(--radius-full); padding: 0 40px 0 13px; font: 400 15px/20px var(--font-body); background: var(--surface); }
+  .field.f1 .input { height: 58px; padding-left: 17px; font-size: 17px; border-color: var(--primary); }
+  .field .unit { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font: 500 15px/20px var(--font-body); color: var(--text-primary); }
+  .form .gap { margin-top: 19px; }
+  .go { display: block; margin: 41px 17px 0; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <div class="left"><a class="back-btn" href="frame_108.html" data-back="frame_108.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+    <div class="title">复利计算器</div>
+  </div>
+
+  <div class="form">
+    <label class="l1" for="amt">投资金额</label>
+    <div class="field f1"><input class="input" id="amt" type="text" inputmode="decimal" placeholder="请输入投资金额"></div>
+    <label class="gap" for="rate">投资利率</label>
+    <div class="field"><input class="input" id="rate" type="text" inputmode="decimal" placeholder="请输入投资利率"><span class="unit">%</span></div>
+    <label class="gap" for="days">投资周期</label>
+    <div class="field"><input class="input" id="days" type="text" inputmode="numeric" placeholder="请输入投资周期"><span class="unit">天</span></div>
+  </div>
+
+  <a class="btn-primary go" href="frame_110.html">开始计算</a>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

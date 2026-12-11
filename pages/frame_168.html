@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>168 选择所在地区（底部级联选择弹窗）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 845px; display: flex; flex-direction: column; }
+  .main { flex: 1; padding: 13px 12px 0; }
+  .form { background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); padding: 0 12px; box-shadow: var(--shadow-sm); }
+  .row { display: flex; align-items: center; height: 50px; border-bottom: 1px solid var(--divider-soft); }
+  .row.first { height: 50px; }
+  .row > label, .row > .k { width: 87px; flex: none; font: 400 15px/20px var(--font-body); color: var(--text-primary); }
+  .row input { flex: 1; min-width: 0; border: 0; background: transparent; font: 500 15px/20px var(--font-body); color: var(--text-primary); padding: 0; }
+  .row input::placeholder { color: var(--text-muted); font-weight: 400; }
+  .row input:focus { outline: none; }
+  .cc { display: flex; align-items: center; gap: 4px; margin-right: 9px; font: 500 15px/20px var(--font-body); color: var(--text-primary); }
+  .cc .ms { font-size: 20px; }
+  .row .val { flex: 1; font: 600 15px/20px var(--font-body); color: var(--text-primary); }
+  .row .arr { color: var(--text-muted); font-size: 16px; }
+  .detail { display: flex; padding-top: 22px; height: 123px; }
+  .detail > label { width: 87px; flex: none; font: 400 15px/20px var(--font-body); color: var(--text-primary); }
+  .detail textarea { flex: 1; border: 0; background: transparent; resize: none; font: 400 15px/24px var(--font-body); color: var(--text-primary); padding: 0; height: 60px; }
+  .detail textarea::placeholder { color: var(--text-muted); }
+  .detail textarea:focus { outline: none; }
+  .detail .lines { flex: 1; font: 600 15px/25px var(--font-body); color: var(--text-primary); margin-top: -2px; white-space: nowrap; }
+  .set { margin-top: 13px; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); font: 400 15px/20px var(--font-body); color: var(--text-primary); }
+  .set .switch { width: 45px; height: 25px; }
+  .set .switch::after { width: 21px; height: 21px; }
+  .set .switch.is-on::after { left: 22px; }
+  .bar { background: var(--surface); border-top: 1px solid var(--border-bar); padding: 9px 17px 0; }
+  .bar .save { display: block; width: 100%; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
+  .bar .home-indicator { height: 44px; padding-bottom: 9px; }
+  .sheet { width: 390px; height: 456px; padding: 0 25px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .sheet .hd { height: 48px; display: flex; align-items: center; justify-content: space-between; }
+  .sheet .hd button { font: 400 15px/20px var(--font-body); color: var(--text-secondary); padding: 0; }
+  .sheet .hd .ok { color: var(--primary); }
+  .sheet .hd h2 { margin: 0; font: 600 16px/22px var(--font-display); color: var(--text-primary); }
+  .sheet .lv { display: flex; gap: 17px; height: 50px; align-items: center; margin-top: 0; }
+  .sheet .lv > * { font: 400 16px/22px var(--font-body); color: var(--text-primary); position: relative; padding: 0; }
+  .sheet .lv > .is-active { color: var(--primary); }
+  .sheet .lv > .is-active::after { content: ""; position: absolute; left: 7px; bottom: -3px; width: 18px; height: 2px; border-radius: var(--radius-full); background: var(--primary); }
+  .sheet ul { list-style: none; margin: 10px 0 0; padding: 0; }
+  .sheet li { height: 60.5px; display: flex; align-items: center; justify-content: space-between; font: 400 16px/22px var(--font-body); color: var(--text-primary); cursor: pointer; }
+  .sheet li.is-on { color: var(--primary); }
+  .sheet li .ms { display: none; font-size: 20px; color: var(--primary); }
+  .sheet li.is-on .ms { display: inline-block; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <div class="navbar">
+    <div class="left"><a class="back-btn" href="frame_166.html" data-back="frame_166.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+    <div class="title">新建收货地址</div>
+  </div>
+  <div class="main">
+    <div class="form">
+      <div class="row first"><label for="n">收货人</label><input id="n" type="text" value="张丽"></div>
+      <div class="row"><label for="p">手机号码</label><button type="button" class="cc">+86<span class="ms">expand_more</span></button><input id="p" type="tel" value="19999999999"></div>
+      <a class="row" href="frame_168.html"><span class="k">所在地区</span><span class="val">湖南省长沙市滨江区</span><span class="ms arr">chevron_right</span></a>
+      <div class="detail"><span class="k" style="width:87px;flex:none;font:400 15px/20px var(--font-body)">详细地址</span><div class="lines">金茂北京国际社区3幢2单USDT20楼<br>金茂北京国际社区3幢2单USDT20楼<br>金茂北京国际社区3幢2单USDT20楼</div></div>
+    </div>
+    <div class="set">设置为默认地址<button type="button" class="switch is-on" data-toggle aria-label="设置为默认地址"></button></div>
+  </div>
+  <div class="bar">
+    <a class="btn-primary save" href="frame_166.html">保存地址</a>
+    <div class="home-indicator"></div>
+  </div>
+  <div class="overlay to-bottom" data-modal>
+    <div class="sheet" role="dialog" aria-label="选择所在地区">
+      <div class="hd"><button type="button" data-close="frame_169.html">取消</button><h2>选择所在地区</h2><a class="ok" href="frame_169.html" style="font:400 15px/20px var(--font-body)">确定</a></div>
+      <div class="lv" data-tabs><button type="button" data-tab>北京市</button><button type="button" data-tab>北京市</button><button type="button" data-tab class="is-active">东城区</button></div>
+      <ul>
+        <li class="is-on" data-radio="area">东城区<span class="ms">check</span></li>
+        <li data-radio="area">西城区<span class="ms">check</span></li>
+        <li data-radio="area">朝阳区<span class="ms">check</span></li>
+        <li data-radio="area">丰台区<span class="ms">check</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

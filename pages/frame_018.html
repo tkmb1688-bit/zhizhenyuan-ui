@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>018 搜索结果页（暂无数据空状态）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 844px; }
+  .searchbar { position: absolute; left: 0; right: 0; top: 44px; height: 50px; }
+  .searchbar .back-btn { position: absolute; left: 11px; top: 9px; }
+  .searchbar .box { position: absolute; left: 63px; width: 309px; height: 50px; border-radius: var(--radius-full);
+                    background: var(--surface); border: 1px solid var(--border-card); display: flex; align-items: center; padding: 0 12px 0 17px; gap: 10px; }
+  .searchbar input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 400 15px/1 var(--font-body); color: var(--text-primary); }
+  .searchbar .clear { color: var(--text-muted); display: inline-flex; margin-right: 22px; }
+  .searchbar .clear .ms { font-size: 20px; }
+  .searchbar .go { color: var(--text-primary); display: inline-flex; }
+  .searchbar .go .ms { font-size: 24px; }
+  .empty-art { position: absolute; left: 147px; top: 318px; width: 92px; height: 105px; }
+  .empty-text { position: absolute; left: 0; right: 0; top: 453px; margin: 0; text-align: center; font: 500 14px/20px var(--font-body); color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+
+  <div class="searchbar">
+    <a class="back-btn plain" href="frame_017.html" data-back="frame_017.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+    <label class="box">
+      <input type="search" value="你好">
+      <a class="clear" href="frame_017.html" aria-label="清除"><span class="ms">close</span></a>
+      <a class="go" href="frame_019.html" aria-label="搜索"><span class="ms">search</span></a>
+    </label>
+  </div>
+
+  <img class="img empty-art" src="../assets/f018_empty.png" alt="空状态插画">
+  <p class="empty-text">暂无数据</p>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>

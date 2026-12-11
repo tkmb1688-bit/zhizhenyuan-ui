@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>007 通过密钥重置密码页</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  .phone { height: 844px; }
+  .phone > .back-btn { position: absolute; left: 12px; top: 52px; width: 33px; height: 33px; }
+  .art { position: absolute; left: 112px; top: 118px; width: 163px; height: 165px; }
+  .heading { position: absolute; left: 0; right: 0; top: 301px; margin: 0; text-align: center; font: 700 22px/28px var(--font-display); color: var(--text-primary); }
+  .sub { position: absolute; left: 0; right: 0; top: 335px; margin: 0; text-align: center; font: 400 13px/18px var(--font-body); color: var(--text-secondary); }
+  .field { position: absolute; left: 24px; width: 341px; height: 57px; border-radius: var(--radius-full);
+           background: var(--surface); border: 1px solid var(--border-control); display: flex; align-items: center; padding: 0 16px 0 18px; gap: 10px; }
+  .field .lead { color: var(--primary); font-size: 22px; }
+  .field input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 400 15px/1 var(--font-body); color: var(--text-primary); }
+  .field input::placeholder { color: var(--text-muted); }
+  .field .code { display: flex; align-items: center; gap: 2px; font: 600 16px/1 var(--font-body); color: var(--text-primary); }
+  .field .code .ms { font-size: 16px; }
+  .f1 { top: 368px; } .f2 { top: 438px; }
+  .submit { position: absolute; left: 24px; top: 514px; width: 341px; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+  <a class="back-btn" href="frame_006.html" data-back="frame_006.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+  <img class="img art" src="../assets/f007_lock.png" alt="挂锁与钥匙插画">
+
+  <h1 class="heading">通过密钥重置密码</h1>
+  <p class="sub">通过手机号和密钥验证身份后重置密码</p>
+
+  <label class="field f1">
+    <span class="ms lead">smartphone</span>
+    <button type="button" class="code">+86<span class="ms">expand_more</span></button>
+    <input type="tel" placeholder="请输入手机号">
+  </label>
+  <label class="field f2">
+    <span class="ms lead">barcode_reader</span>
+    <input type="text" placeholder="请输入12位密钥">
+  </label>
+
+  <a class="btn-primary submit" href="frame_010.html">重置登录密码</a>
+</div>
+<script src="../interaction.js"></script>
+</body>
+</html>
