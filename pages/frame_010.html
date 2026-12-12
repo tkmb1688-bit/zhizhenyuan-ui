@@ -1,42 +1,62 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>010 密码重置成功页（展示临时登录密码）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 844px; }
-  .phone > .back-btn { position: absolute; left: 12px; top: 52px; width: 33px; height: 33px; }
-  .art { position: absolute; left: 157px; top: 119px; width: 77px; height: 85px; }
-  .heading { position: absolute; left: 0; right: 0; top: 222px; margin: 0; text-align: center; font: 700 22px/28px var(--font-display); color: var(--text-primary); }
-  .result { position: absolute; left: 24px; top: 276px; width: 341px; height: 273px; padding: 0 25px; }
-  .result h2 { margin: 0; padding-top: 25px; text-align: center; font: 600 15px/20px var(--font-display); color: var(--text-primary); }
-  .pwd { margin-top: 16px; height: 67px; border-radius: var(--radius-md); background: var(--surface-tinted);
-         display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 17px; }
-  .pwd span { font: 500 22px/1 var(--font-body); color: var(--text-primary); letter-spacing: 0.5px; }
-  .pwd button { color: var(--text-primary); display: inline-flex; }
-  .pwd button .ms { font-size: 22px; }
-  .result .go { display: block; margin-top: 17px; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
-  .result .warn { margin: 18px 0 0; font: 400 13px/18px var(--font-body); color: var(--warning); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>010 密码重置成功页（展示临时登录密码）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .auth-hero { padding-bottom: 22px; }
+    .auth-hero .nav-bar { padding: 0 24px; }
+    .auth-hero > * { position: relative; z-index: 1; }
+    .hero-art { position: relative; height: 148px; display: flex; align-items: center; justify-content: center; }
+    .hero-stage-halo { position: relative; width: 112px; height: 112px; border-radius: var(--radius-full); background: var(--surface-glass-12); border: 1px solid var(--on-primary-15); display: flex; align-items: center; justify-content: center; }
+    .hero-stage-core { width: 76px; height: 76px; border-radius: var(--radius-xl); background: var(--surface-glass-20); border: 1.5px solid var(--on-primary-25); color: var(--text-inverse); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+    .hero-stage-core .ms { font-size: 38px; }
+    .hero-stage-ok { position: absolute; right: 4px; bottom: 4px; width: 34px; height: 34px; border-radius: var(--radius-full); background: var(--color-success); color: var(--on-success); border: 2px solid var(--color-primary); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-xs); }
+    .hero-stage-ok .ms { font-size: 19px; }
+    .hero-title { text-align: center; font: 700 22px/30px var(--font-display); color: var(--text-inverse); margin: 6px 24px 0; }
+    .ok-card { margin: -12px 24px 0; padding: 22px 20px 20px; position: relative; z-index: 2; border-radius: var(--radius-lg); }
+    .ok-card h2 { text-align: center; font: 600 15px/22px var(--font-display); color: var(--text-primary); margin: 0 0 12px; }
+    .pwd-box { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 16px; border-radius: var(--radius-md); background: var(--surface-tinted); border: 1px solid var(--border-base); }
+    .pwd-box .pwd { font: 600 20px/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--on-surface-tinted); letter-spacing: 0.5px; }
+    .pwd-box .ms { color: var(--color-primary); font-size: 22px; }
+    .ok-tip { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--border-base); font: 500 12px/19px var(--font-body); color: var(--text-gold-on-white); }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <a class="back-btn" href="frame_007.html" data-back="frame_007.html" aria-label="返回"><span class="ms">chevron_left</span></a>
-  <img class="img art" src="../assets/f010_lock.png" alt="密码锁图标">
+<body data-page-id="010" data-family="master_01">
+  <div class="phone-shell">
+    <header class="hero-navy auth-hero" style="padding-bottom:36px">
+    <div class="status-bar on-dark">
+      <span class="tabular">9:41</span>
+      <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+    </div>
+      <div class="nav-bar">
+        <div class="nav-left"><a class="back-btn glass" href="frame_011.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+      </div>
+      <div class="hero-art" style="height:124px">
+        <div class="hero-stage-halo">
+          <div class="hero-stage-core"><span class="ms fill">lock_open</span></div>
+          <span class="hero-stage-ok"><span class="ms fill">check</span></span>
+        </div>
+      </div>
+      <h1 class="hero-title">密码重置成功</h1>
+    </header>
 
-  <h1 class="heading">密码重置成功</h1>
+    <section class="card card-lg ok-card">
+      <h2>临时登录密码</h2>
+      <div class="pwd-box">
+        <span class="pwd tabular" id="tmp-pwd">n4byasms</span>
+        <button type="button" data-copy="n4byasms" aria-label="复制临时密码"><span class="ms">content_copy</span></button>
+      </div>
+      <a class="btn-primary btn-block" href="frame_002.html" style="margin-top:14px">去登录</a>
+      <p class="ok-tip">登录成功后请立即使用临时密码修改登录密码(临时密码可长按输入框粘贴)</p>
+    </section>
 
-  <section class="card result">
-    <h2>临时登录密码</h2>
-    <div class="pwd"><span>n4byasms</span><button type="button" data-copy="n4byasms" aria-label="复制"><span class="ms">content_copy</span></button></div>
-    <a class="btn-primary go" href="frame_002.html">去登录</a>
-    <p class="warn">登录成功后请立即使用临时密码修改登录密码(临时密码可长按输入框粘贴)</p>
-  </section>
-</div>
-<script src="../interaction.js"></script>
+    <div style="margin-top:auto" class="home-indicator"></div>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

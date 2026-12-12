@@ -1,47 +1,57 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>162 添加银行卡</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 849px; }
-  .body { padding: 28px 16px 0; }
-  .field { margin-bottom: 12px; }
-  .field label { display: block; padding-left: 13px; margin-bottom: 4px; font: 500 12px/16px var(--font-body); color: var(--text-primary); }
-  .field .box { position: relative; }
-  .field .input { width: 100%; height: 58px; border-radius: var(--radius-full); padding: 0 40px 0 17px; font: 400 15px/1 var(--font-body); }
-  .field .box .ms { position: absolute; right: 18px; top: 19px; color: var(--text-secondary); font-size: 20px; pointer-events: none; }
-  .field .pick { cursor: pointer; }
-  .submit { display: block; height: 50px; font: 600 15px/50px var(--font-body); text-align: center; }
-  .tips { background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 11px 12px 12px; box-shadow: var(--shadow-sm); }
-  .tips p { margin: 0 0 6px; font: 400 13.5px/19px var(--font-body); color: var(--text-secondary); }
-  .tips p:last-child { margin-bottom: 0; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>162 添加银行卡</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .pg-main { flex: 1; display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
+    .home-pad { padding-bottom: 24px; }
+
+    .form-pg { padding: 8px 24px 28px; }
+    .f-label { font: 500 12px/16px var(--font-body); color: var(--text-primary); padding: 0 8px; margin: 12px 0 6px; display: flex; justify-content: space-between; align-items: center; }
+    .f-label a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+    .field-pill { height: 48px; background: var(--surface-card); border-color: var(--border-outline); padding: 0 16px; box-shadow: var(--shadow-xs); }
+    .field-pill .ph { flex: 1; color: var(--text-secondary); font-size: 14px; }
+    .field-pill .ms { color: var(--text-secondary); font-size: 20px; }
+    .submit-btn { margin-top: 20px; height: 44px; }
+    .net-card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; min-height: 64px; border-radius: var(--radius-lg); }
+    .net-name { font: 600 15px/22px var(--font-body); color: var(--text-primary); display: flex; align-items: center; gap: 6px; }
+    .net-tag { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: var(--radius-xs); background: var(--color-accent); color: var(--on-accent); font: 600 11px/15px var(--font-mono); }
+    .net-sub { margin-top: 2px; font: 400 12px/18px var(--font-body); color: var(--text-secondary); }
+    .ch-ic { width: 34px; height: 34px; border-radius: var(--radius-full); }
+    .ch-ic .ms { font-size: 19px; }
+    .tip-card { margin: 20px 0 0; padding: 14px 14px; border-radius: var(--radius-lg); font: 400 12.5px/20px var(--font-body); color: var(--text-secondary); text-align: justify; }
+    .tip-card p { margin: 0 0 8px; }
+    .tip-card p:last-child { margin-bottom: 0; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <div class="left"><a class="back-btn" href="frame_160.html" data-back="frame_160.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-    <div class="title">添加银行卡</div>
-  </div>
-  <div class="body">
-    <div class="field"><label for="a">开户人姓名</label><div class="box"><input class="input" id="a" type="text" placeholder="请输入会员姓名"></div></div>
-    <div class="field"><label for="b">银行账号</label><div class="box"><input class="input" id="b" type="text" placeholder="请输入银行账号/卡号"></div></div>
-    <div class="field"><label for="c">开户银行</label><div class="box"><input class="input pick" id="c" type="text" placeholder="请选择银行" readonly><span class="ms">chevron_right</span></div></div>
-    <div class="field"><label for="d">开户城市</label><div class="box"><input class="input pick" id="d" type="text" placeholder="请选择开户城市" readonly><span class="ms">chevron_right</span></div></div>
-    <div class="field"><label for="e">开户行</label><div class="box"><input class="input" id="e" type="text" placeholder="请输入你的开户行名称"></div></div>
-    <a class="btn-primary submit" href="frame_161.html" style="margin-top:-2px">提交</a>
-    <section class="tips" style="margin-top:25px">
+<body data-page-id="162" data-family="master_11">
+  <div class="phone-shell">
+    <div class="status-bar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <div class="nav-bar"><div class="nav-left"><a class="back-btn" href="frame_160.html" aria-label="返回"><span class="ms">chevron_left</span></a></div><h1 class="nav-title" style="margin:0">添加银行卡</h1><div class="nav-right"><span style="width:32px"></span></div></div>
+    <main class="pg-main form-pg">
+      <div class="f-label">开户人姓名</div>
+      <label class="field-pill"><input type="text" placeholder="请输入会员姓名"></label>
+      <div class="f-label">银行账号</div>
+      <label class="field-pill"><input type="text" inputmode="numeric" class="tabular" placeholder="请输入银行账号/卡号"></label>
+      <div class="f-label">开户银行</div>
+      <div class="field-pill"><span class="ph">请选择银行</span><span class="ms">chevron_right</span></div>
+      <div class="f-label">开户城市</div>
+      <a class="field-pill" href="frame_168.html"><span class="ph">请选择开户城市</span><span class="ms">chevron_right</span></a>
+      <div class="f-label">开户行</div>
+      <label class="field-pill"><input type="text" placeholder="请输入你的开户行名称"></label>
+      <a class="btn-primary btn-block submit-btn" href="frame_161.html">提交</a>
+      <section class="card tip-card">
       <p>绑定银行卡和支付宝账号以及USDT钱包地址请仔细核对!</p>
       <p>钱包地址强烈建议您复制粘贴，不要手动输入，极易造成错误，银行卡和支付宝账号请确保姓名和实名信息一致，否则将无法成功提现。</p>
       <p>提现信息绑定成功后不可自行修改!如需修改请准备好银行卡照片，身份证正反本人自拍口述申请修改提现信息的视频等相关资料联系在线客服处理!</p>
     </section>
+    </main>
   </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

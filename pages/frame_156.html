@@ -1,64 +1,303 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>156 实名认证（资料提交表单页）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 845px; }
-  .body { padding: 0 17px; }
-  .field { margin-top: 15px; }
-  .field:first-child { margin-top: 0; }
-  .field label { display: block; padding-left: 13px; font: 500 12px/16px var(--font-body); color: var(--text-primary); margin-bottom: 4px; }
-  .field .input { width: 100%; height: 58px; border-radius: var(--radius-full); padding: 0 17px; font: 400 15px/1 var(--font-body); }
-  .upload { margin-top: 15px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); padding: 10px 8px 15px; box-shadow: var(--shadow-sm); }
-  .upload h2 { margin: 0 0 9px 5px; font: 600 15px/22px var(--font-display); color: var(--text-primary); }
-  .item { display: flex; align-items: center; height: 85px; margin-bottom: 18px; }
-  .item:last-child { margin-bottom: 0; }
-  .item img { width: 126px; height: 87px; flex: none; }
-  .item .txt { flex: 1; display: flex; flex-direction: column; align-items: center; }
-  .item h3 { margin: 0; font: 600 15px/20px var(--font-display); color: var(--text-primary); }
-  .item p { margin: 0 0 4px; font: 400 11.5px/16px var(--font-body); color: var(--text-secondary); }
-  .item .up { width: 124px; height: 33px; line-height: 31px; text-align: center; font-size: 14px; }
-  .submit { display: block; margin-top: 15px; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>156 实名认证</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .kyc-main {
+      padding: 14px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .field-group label {
+      display: block;
+      font: 500 13px/18px var(--font-body);
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .field-pill input {
+      font-variant-numeric: tabular-nums;
+    }
+    .upload-card {
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .upload-title {
+      font: 600 15px/22px var(--font-display);
+      color: var(--text-primary);
+    }
+    .upload-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .id-sample {
+      width: 138px;
+      height: 88px;
+      flex-shrink: 0;
+      border-radius: var(--radius-md);
+      background: var(--surface-tinted);
+      border: 1.5px solid var(--border-outline);
+      padding: 10px 12px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .id-sample.is-done {
+      border: 1.5px solid var(--color-primary);
+      background: var(--surface-tinted);
+    }
+    .id-front-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .id-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .id-line {
+      height: 5px;
+      border-radius: var(--radius-full);
+      background: var(--primary-start);
+      opacity: 0.45;
+    }
+    .id-line.short { width: 65%; }
+    .id-line.mid { width: 85%; }
+    .id-photo-box {
+      width: 40px;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border-outline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+    .id-photo-box .ms { font-size: 28px; }
+    .id-bottom-bar {
+      height: 5px;
+      width: 100%;
+      border-radius: var(--radius-full);
+      background: var(--primary);
+      opacity: 0.25;
+    }
+    .id-back-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    .emblem-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-full);
+      background: var(--surface-gold-soft);
+      border: 1.5px solid var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-on-gold-soft);
+    }
+    .emblem-circle .ms { font-size: 20px; }
+    .id-back-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .id-hold {
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      background: var(--gradient-vip-soft);
+    }
+    .id-hold .ms.person-ic {
+      font-size: 38px;
+      color: var(--primary);
+    }
+    .id-hold .mini-card {
+      width: 50px;
+      height: 24px;
+      margin-top: -6px;
+      border-radius: var(--radius-xs);
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+    .id-hold .mini-card .ms { font-size: 14px; }
+    .upload-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+    .upload-info .t {
+      font: 600 14px/20px var(--font-display);
+      color: var(--text-primary);
+    }
+    .upload-info .s {
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--text-secondary);
+    }
+    .upload-btn {
+      margin-top: 4px;
+      width: 118px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--color-primary);
+      background: var(--surface-tinted);
+      color: var(--color-primary);
+      font: 600 12px/1 var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--ease-fast), color var(--ease-fast);
+    }
+    .upload-btn.is-done {
+      background: var(--color-success);
+      border: 1px solid var(--color-success);
+      color: var(--on-success);
+    }
+    .hidden-file {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <div class="left"><a class="back-btn" href="frame_074.html" data-back="frame_074.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-    <div class="title">实名认证</div>
-  </div>
-  <div class="body">
-    <div class="field" style="margin-top:2px">
-      <label for="n">真实姓名</label>
-      <input class="input" id="n" type="text" placeholder="请输入真实姓名">
+<body data-page-id="156" data-family="master_10">
+  <div class="phone-shell">
+    <div class="status-bar">
+      <span class="tabular">9:41</span>
+      <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
     </div>
-    <div class="field">
-      <label for="id">身份证号码</label>
-      <input class="input" id="id" type="text" placeholder="请输入身份证号码">
+
+    <div class="nav-bar">
+      <div class="nav-left">
+        <button type="button" class="back-btn light" data-back="frame_074.html" aria-label="返回">
+          <span class="ms">chevron_left</span>
+        </button>
+      </div>
+      <h1 class="nav-title">实名认证</h1>
+      <div class="nav-right"></div>
     </div>
-    <section class="upload">
-      <h2>上传证照信息</h2>
-      <div class="item">
-        <img src="../assets/f156_id_front.png" alt="身份证头像面示意图">
-        <div class="txt"><h3>身份证头像面</h3><p>请确保证件拍摄完整</p><button type="button" class="btn-outline up">上传</button></div>
+
+    <main class="kyc-main">
+      <div class="field-group">
+        <label for="kyc-name">真实姓名</label>
+        <div class="field-pill">
+          <input id="kyc-name" type="text" placeholder="请输入真实姓名">
+        </div>
       </div>
-      <div class="item">
-        <img src="../assets/f156_id_back.png" alt="身份证国徽面示意图">
-        <div class="txt"><h3>身份证国徽面</h3><p>请确保证件拍摄完整</p><button type="button" class="btn-outline up">上传</button></div>
+
+      <div class="field-group">
+        <label for="kyc-id">身份证号码</label>
+        <div class="field-pill">
+          <input id="kyc-id" type="text" placeholder="请输入身份证号码">
+        </div>
       </div>
-      <div class="item">
-        <img src="../assets/f156_id_hold.png" alt="手持身份证示意图">
-        <div class="txt"><h3>手持身份证照片</h3><p>请确保证件信息清晰可见</p><button type="button" class="btn-outline up">上传</button></div>
-      </div>
-    </section>
-    <a class="btn-primary submit" href="frame_158.html">提交</a>
+
+      <section class="card upload-card">
+        <div class="upload-title">上传证照信息</div>
+
+        <div class="upload-row">
+          <div class="id-sample" id="sample-front" aria-hidden="true">
+            <div class="id-front-top">
+              <div class="id-lines">
+                <span class="id-line short"></span>
+                <span class="id-line mid"></span>
+                <span class="id-line short"></span>
+              </div>
+              <div class="id-photo-box"><span class="ms fill">person</span></div>
+            </div>
+            <div class="id-bottom-bar"></div>
+          </div>
+          <div class="upload-info">
+            <span class="t">身份证头像面</span>
+            <span class="s">请确保证件拍摄完整</span>
+            <button type="button" class="upload-btn" data-upload="front">上传</button>
+            <input type="file" accept="image/*" class="hidden-file" id="file-front">
+          </div>
+        </div>
+
+        <div class="upload-row">
+          <div class="id-sample" id="sample-back" aria-hidden="true">
+            <div class="id-back-top">
+              <div class="emblem-circle"><span class="ms fill">verified</span></div>
+            </div>
+            <div class="id-back-lines">
+              <span class="id-line mid"></span>
+              <span class="id-line"></span>
+            </div>
+          </div>
+          <div class="upload-info">
+            <span class="t">身份证国徽面</span>
+            <span class="s">请确保证件拍摄完整</span>
+            <button type="button" class="upload-btn" data-upload="back">上传</button>
+            <input type="file" accept="image/*" class="hidden-file" id="file-back">
+          </div>
+        </div>
+
+        <div class="upload-row">
+          <div class="id-sample id-hold" id="sample-hold" aria-hidden="true">
+            <span class="ms fill person-ic">person</span>
+            <div class="mini-card"><span class="ms">badge</span></div>
+          </div>
+          <div class="upload-info">
+            <span class="t">手持身份证照片</span>
+            <span class="s">请确保证件信息清晰可见</span>
+            <button type="button" class="upload-btn" data-upload="hold">上传</button>
+            <input type="file" accept="image/*" class="hidden-file" id="file-hold">
+          </div>
+        </div>
+      </section>
+
+      <a class="btn-primary btn-block" href="frame_158.html" style="margin-top:8px">提交</a>
+    </main>
   </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
+  <script>
+    (function () {
+      document.querySelectorAll("[data-upload]").forEach(function (btn) {
+        var key = btn.getAttribute("data-upload");
+        var fi = document.getElementById("file-" + key);
+        var box = document.getElementById("sample-" + key);
+        btn.addEventListener("click", function () {
+          if (fi) fi.click();
+        });
+        if (fi) {
+          fi.addEventListener("change", function () {
+            if (fi.files && fi.files.length) {
+              btn.textContent = "已上传";
+              btn.classList.add("is-done");
+              if (box) box.classList.add("is-done");
+            }
+          });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

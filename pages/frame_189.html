@@ -1,71 +1,303 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>189 购物车（管理/批量删除态）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { display: flex; flex-direction: column; height: 844px; min-height: 0; }
-  .scroll { flex: 1; overflow: hidden; }
-  .navbar .right { right: 13px; }
-  .navbar .right .pill { height: 37px; padding: 0 11px; font: 600 14px/37px var(--font-body); color: var(--on-primary); }
-  .list { padding: 0 17px; }
-  .item { display: flex; align-items: center; height: 108.3px; padding: 13px 0 12px; border-bottom: 1px solid var(--divider-soft); }
-  .item .check { width: 20px; height: 20px; margin-right: 13px; }
-  .item img { width: 83px; height: 83px; border-radius: var(--radius); object-fit: cover; flex: none; align-self: flex-start; }
-  .item .body { flex: 1; min-width: 0; height: 83px; margin-left: 8px; display: flex; flex-direction: column; justify-content: space-between; }
-  .item .name { font: 400 14px/19px var(--font-body); color: var(--text-primary); }
-  .item .row { display: flex; align-items: baseline; justify-content: space-between; }
-  .item .p { font: 600 14px/18px var(--font-body); color: var(--text-price-list); }
-  .item .p small { font: 400 12px/1 var(--font-body); color: var(--text-secondary); margin-left: 4px; }
-  .item .n { font-size: 12px; color: var(--text-muted); }
-  .bar { background: var(--surface); border-top: 1px solid var(--border-bar); box-shadow: var(--shadow-card); }
-  .bar .top { display: flex; align-items: center; justify-content: space-between; padding: 0 17px; height: 34px; }
-  .bar .all { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-primary); }
-  .bar .all .check { width: 20px; height: 20px; }
-  .bar .sum { font-size: 12px; color: var(--text-secondary); }
-  .bar .sum b { font: 700 14px/1 var(--font-body); color: var(--primary); }
-  .bar .btns { display: flex; gap: 9px; padding: 8px 17px 0; }
-  .bar .btns a { height: 48px; font: 600 15px/48px var(--font-body); text-align: center; }
-  .bar .btns .btn-primary { flex: 1; }
-  .bar .btns .btn-outline { width: 120px; flex: none; }
-  .bar .home-indicator { height: 45px; }
-  .bar.manage .top { height: 91px; align-items: flex-start; padding-top: 8px; }
-  .bar.manage .all { height: 38px; }
-  .bar.manage .del { height: 38px; padding: 0 13px; border-radius: var(--radius-full); background: var(--error); color: var(--on-error); font: 600 16px/38px var(--font-body); }
-  .bar.manage .home-indicator { position: absolute; left: 0; right: 0; bottom: 0; }
-  .bar.manage { position: relative; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>189 购物车（管理/批量删除态）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .cart-header {
+      background: var(--surface-card);
+      border-bottom: 1px solid var(--border-bar);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .btn-cart-manage {
+      height: 28px;
+      padding: 0 14px;
+      border-radius: var(--radius-full);
+      background: var(--surface-tinted);
+      border: 1px solid var(--color-primary);
+      color: var(--color-primary);
+      font: 600 12px/1 var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cart-list {
+      background: var(--surface-card);
+      border-bottom: 1px solid var(--border-base);
+      padding: 0 16px;
+      margin-bottom: 14px;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--border-base);
+    }
+    .cart-item:last-child { border-bottom: 0; }
+    .cart-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: var(--radius-md);
+      background: var(--surface-tinted);
+      border: 1px solid var(--border-card);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .cart-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .cart-info {
+      flex: 1;
+      min-width: 0;
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cart-title {
+      font: 500 14px/20px var(--font-body);
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .cart-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .cart-price {
+      font: 600 13px/18px var(--font-body);
+      font-variant-numeric: tabular-nums;
+    }
+    .cart-price .pts { color: var(--text-gold-on-white); font-weight: 700; }
+    .cart-price .or { color: var(--text-secondary); font-weight: 400; margin: 0 3px; }
+    .cart-price .usdt-alt { color: var(--text-secondary); font-weight: 500; }
+    .cart-price .usdt-only { color: var(--text-gold-on-white); font-weight: 700; }
+    .cart-qty {
+      font: 500 12px/16px var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .cart-footer {
+      position: sticky;
+      bottom: 0;
+      margin-top: auto;
+      width: 100%;
+      background: var(--surface-card);
+      border-top: 1px solid var(--border-bar);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 16px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 30;
+    }
+    .cart-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .select-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: 500 13px/18px var(--font-body);
+      color: var(--text-secondary);
+    }
+    .cart-total {
+      font: 500 13px/18px var(--font-body);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .cart-total strong {
+      color: var(--text-gold-on-white);
+      font: 700 14px/18px var(--font-display);
+      font-variant-numeric: tabular-nums;
+      margin-left: 4px;
+    }
+    .cart-dual-btns {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr;
+      gap: 10px;
+    }
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 22px;
+      border-radius: var(--radius-full);
+      background: var(--color-error);
+      color: var(--on-error);
+      font: 600 14px/1 var(--font-body);
+      box-shadow: var(--shadow-xs);
+    }
+    .cart-toast {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      background: var(--color-primary);
+      color: var(--text-inverse);
+      font: 500 13px/18px var(--font-body);
+      box-shadow: var(--shadow-pop);
+      z-index: 80;
+    }
+    .cart-toast[hidden] { display: none; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="scroll">
-    <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <div class="navbar">
-      <span class="left"><a class="back-btn" href="frame_180.html" data-back="frame_180.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
-      <span class="title">购物车(3457)</span>
-      <span class="right"><a class="btn-primary pill" href="frame_187.html">完成</a></span>
+<body data-page-id="189" data-family="master_13">
+  <div class="phone-shell">
+    <header class="cart-header">
+    <div class="status-bar">
+      <span class="tabular">9:41</span>
+      <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
     </div>
-    <div class="list">
-      <div class="item"><button type="button" class="check" data-toggle aria-label="勾选"></button><img src="../assets/f187_goods.png" alt="商品图"><div class="body"><div class="name">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</div><div class="row"><span class="p">78 USDT</span><span class="n">x1</span></div></div></div>
-      <div class="item"><button type="button" class="check is-on" data-toggle aria-label="勾选"></button><img src="../assets/f187_goods.png" alt="商品图"><div class="body"><div class="name">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</div><div class="row"><span class="p">78 积分<small>或 256 USDT</small></span><span class="n">x1</span></div></div></div>
-      <div class="item"><button type="button" class="check is-on" data-toggle aria-label="勾选"></button><img src="../assets/f187_goods.png" alt="商品图"><div class="body"><div class="name">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</div><div class="row"><span class="p">78 积分<small>或 256 USDT</small></span><span class="n">x1</span></div></div></div>
-      <div class="item"><button type="button" class="check is-on" data-toggle aria-label="勾选"></button><img src="../assets/f187_goods.png" alt="商品图"><div class="body"><div class="name">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</div><div class="row"><span class="p">78 积分<small>或 256 USDT</small></span><span class="n">x1</span></div></div></div>
-      <div class="item"><button type="button" class="check" data-toggle aria-label="勾选"></button><img src="../assets/f187_goods.png" alt="商品图"><div class="body"><div class="name">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</div><div class="row"><span class="p">78 USDT</span><span class="n">x1</span></div></div></div>
-      <div class="item"><button type="button" class="check" data-toggle aria-label="勾选"></button><img src="../assets/f187_goods.png" alt="商品图"><div class="body"><div class="name">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</div><div class="row"><span class="p">78 USDT</span><span class="n">x1</span></div></div></div>
-    </div>
-  </div>
+      <div class="nav-bar">
+        <div class="nav-left">
+          <a class="back-btn light" href="frame_187.html" data-back="frame_187.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+        </div>
+        <h1 class="nav-title tabular">购物车(3457)</h1>
+        <div class="nav-right">
+          <a class="btn-cart-manage" href="frame_187.html">完成</a>
+        </div>
+      </div>
+    </header>
 
-  <div class="bar manage">
-    <div class="top">
-      <label class="all"><button type="button" class="check is-on" data-toggle aria-label="全选"></button>全选</label>
-      <button type="button" class="del" data-href="frame_187.html">移出购物车</button>
-    </div>
-    <div class="home-indicator"></div>
+    <main class="page-body">
+      <section class="cart-list" aria-label="购物车编辑列表">
+        <article class="cart-item">
+          <button type="button" class="check" data-toggle data-cart-item aria-label="选择商品"></button>
+          <a class="cart-thumb" href="frame_180.html">
+            <img src="../assets/crops/f187_product.png" alt="胶原蛋白肽风味燕窝粥 252g/碗 3碗装">
+          </a>
+          <div class="cart-info">
+            <a class="cart-title" href="frame_180.html">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</a>
+            <div class="cart-meta">
+              <div class="cart-price"><span class="usdt-only">78 USDT</span></div>
+              <span class="cart-qty">x1</span>
+            </div>
+          </div>
+        </article>
+        <article class="cart-item">
+          <button type="button" class="check is-on" data-toggle data-cart-item aria-label="选择商品"></button>
+          <a class="cart-thumb" href="frame_180.html">
+            <img src="../assets/crops/f187_product.png" alt="胶原蛋白肽风味燕窝粥 252g/碗 3碗装">
+          </a>
+          <div class="cart-info">
+            <a class="cart-title" href="frame_180.html">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</a>
+            <div class="cart-meta">
+              <div class="cart-price"><span class="pts">78 积分</span><span class="or">或</span><span class="usdt-alt">256 USDT</span></div>
+              <span class="cart-qty">x1</span>
+            </div>
+          </div>
+        </article>
+        <article class="cart-item">
+          <button type="button" class="check is-on" data-toggle data-cart-item aria-label="选择商品"></button>
+          <a class="cart-thumb" href="frame_180.html">
+            <img src="../assets/crops/f187_product.png" alt="胶原蛋白肽风味燕窝粥 252g/碗 3碗装">
+          </a>
+          <div class="cart-info">
+            <a class="cart-title" href="frame_180.html">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</a>
+            <div class="cart-meta">
+              <div class="cart-price"><span class="pts">78 积分</span><span class="or">或</span><span class="usdt-alt">256 USDT</span></div>
+              <span class="cart-qty">x1</span>
+            </div>
+          </div>
+        </article>
+        <article class="cart-item">
+          <button type="button" class="check is-on" data-toggle data-cart-item aria-label="选择商品"></button>
+          <a class="cart-thumb" href="frame_180.html">
+            <img src="../assets/crops/f187_product.png" alt="胶原蛋白肽风味燕窝粥 252g/碗 3碗装">
+          </a>
+          <div class="cart-info">
+            <a class="cart-title" href="frame_180.html">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</a>
+            <div class="cart-meta">
+              <div class="cart-price"><span class="pts">78 积分</span><span class="or">或</span><span class="usdt-alt">256 USDT</span></div>
+              <span class="cart-qty">x1</span>
+            </div>
+          </div>
+        </article>
+        <article class="cart-item">
+          <button type="button" class="check" data-toggle data-cart-item aria-label="选择商品"></button>
+          <a class="cart-thumb" href="frame_180.html">
+            <img src="../assets/crops/f187_product.png" alt="胶原蛋白肽风味燕窝粥 252g/碗 3碗装">
+          </a>
+          <div class="cart-info">
+            <a class="cart-title" href="frame_180.html">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</a>
+            <div class="cart-meta">
+              <div class="cart-price"><span class="usdt-only">78 USDT</span></div>
+              <span class="cart-qty">x1</span>
+            </div>
+          </div>
+        </article>
+        <article class="cart-item">
+          <button type="button" class="check" data-toggle data-cart-item aria-label="选择商品"></button>
+          <a class="cart-thumb" href="frame_180.html">
+            <img src="../assets/crops/f187_product.png" alt="胶原蛋白肽风味燕窝粥 252g/碗 3碗装">
+          </a>
+          <div class="cart-info">
+            <a class="cart-title" href="frame_180.html">胶原蛋白肽风味燕窝粥 252g/碗 3碗装</a>
+            <div class="cart-meta">
+              <div class="cart-price"><span class="usdt-only">78 USDT</span></div>
+              <span class="cart-qty">x1</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="cart-footer">
+      <div class="cart-footer-row">
+        <button type="button" class="select-all-btn" data-select-all>
+          <span class="check is-on"></span>
+          <span>全选</span>
+        </button>
+        <button type="button" class="btn-danger" id="btnRemoveCart">移出购物车</button>
+      </div>
+      <div class="home-indicator"></div>
+    </footer>
+    <div class="cart-toast" id="cartToast" hidden>已移出选中商品</div>
   </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
+  <script>
+    (function () {
+      var allBtn = document.querySelector("[data-select-all]");
+      if (allBtn) {
+        allBtn.addEventListener("click", function () {
+          var box = allBtn.querySelector(".check");
+          var nextOn = !box.classList.contains("is-on");
+          box.classList.toggle("is-on", nextOn);
+          document.querySelectorAll("[data-cart-item]").forEach(function (c) {
+            c.classList.toggle("is-on", nextOn);
+          });
+        });
+      }
+      var removeBtn = document.getElementById("btnRemoveCart");
+      var toast = document.getElementById("cartToast");
+      if (removeBtn && toast) {
+        removeBtn.addEventListener("click", function () {
+          var n = document.querySelectorAll("[data-cart-item].is-on").length;
+          toast.textContent = n > 0 ? ("已移出 " + n + " 件商品") : "请先选择要移出的商品";
+          toast.hidden = false;
+          setTimeout(function () { toast.hidden = true; }, 1600);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

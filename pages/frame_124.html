@@ -1,84 +1,149 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>124 股权中心（主入口页）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { min-height: 844px; background: var(--bg-page); }
-  .head { position: relative; height: 218px; background: var(--gradient-primary-card); overflow: hidden; }
-  .head .banner { position: absolute; left: 0; top: 82px; width: 390px; height: 130px; object-fit: cover; opacity: 0.9; pointer-events: none; }
-  .head .statusbar, .head .navbar { position: relative; z-index: 1; }
-  .navbar .title { color: var(--on-primary); }
-  .navbar .back-btn { background: var(--surface-glass-20); }
-  .navbar .right { right: 13px; }
-  .detail-btn { display: inline-block; height: 34px; padding: 0 14px; border: 1px solid var(--on-primary-25); border-radius: var(--radius-full); background: var(--accent); color: var(--on-accent); font: 600 14px/32px var(--font-body); }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>124 股权中心（主入口页）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .eq-hero { padding-bottom: 66px; }
+    .nav-pill {
+      height: 28px; padding: 0 12px; border-radius: var(--radius-full);
+      background: var(--surface-glass-20); border: 1px solid var(--on-primary-25);
+      color: var(--on-primary); font: 600 12px/1 var(--font-body);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .eq-banner-visual {
+      padding: 12px 16px 6px;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      position: relative; z-index: 1;
+    }
+    .hero-navy .eq-emblem {
+      width: 52px; height: 52px; border-radius: var(--radius-lg);
+      background: var(--surface-glass-15); border: 1px solid var(--on-primary-25);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-inverse);
+    }
+    .hero-navy .eq-emblem.main {
+      width: 64px; height: 64px; border-radius: var(--radius-xl);
+      background: var(--surface-glass-20); color: var(--color-accent);
+    }
+    .hero-navy .eq-emblem .ms { font-size: 28px; }
+    .hero-navy .eq-emblem.main .ms { font-size: 34px; }
 
-  .panel { position: relative; z-index: 2; margin-top: -16px; background: var(--bg-page); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 16px 17px 36px; }
-  .overview { padding: 18px 16px 16px; text-align: center; box-shadow: var(--shadow-card); }
-  .overview .ul { text-decoration: underline; text-underline-offset: 3px; font: 400 13px/18px var(--font-body); color: var(--on-primary-80); }
-  .overview .price { margin-top: 4px; font: 700 28px/36px var(--font-display); color: var(--on-primary); font-variant-numeric: tabular-nums; }
-  .overview .split { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--on-primary-20); display: grid; grid-template-columns: 1fr 1fr; position: relative; }
-  .overview .split::before { content: ""; position: absolute; left: 50%; top: 14px; bottom: 2px; width: 1px; background: var(--on-primary-25); }
-  .overview .split b { display: block; margin-top: 4px; font: 700 18px/24px var(--font-mono); color: var(--on-primary); font-variant-numeric: tabular-nums; }
+    .eq-asset-card {
+      margin: -50px 16px 0; padding: 22px 16px 18px;
+      border: 1px solid var(--on-primary-25);
+      position: relative; z-index: 2; text-align: center;
+    }
+    .eq-price-label {
+      display: inline-block; font: 500 13px/18px var(--font-body);
+      color: var(--on-primary-80);
+      border-bottom: 1px solid var(--on-primary-25); padding-bottom: 2px;
+    }
+    .eq-price-val {
+      margin-top: 8px; font: 700 32px/38px var(--font-display);
+      color: var(--on-primary); letter-spacing: -0.4px;
+    }
+    .eq-split {
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--on-primary-15);
+      display: grid; grid-template-columns: 1fr 1px 1fr; align-items: center;
+    }
+    .eq-split-line { width: 1px; height: 34px; background: var(--on-primary-25); }
+    .eq-sub-label {
+      display: inline-block; font: 400 12px/16px var(--font-body);
+      color: var(--on-primary-80);
+      border-bottom: 1px solid var(--on-primary-25); padding-bottom: 1px;
+    }
+    .eq-sub-val {
+      margin-top: 6px; font: 700 18px/24px var(--font-display);
+      color: var(--on-primary);
+    }
 
-  .grid { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .gcard { height: 152px; padding: 16px 12px 14px; border-radius: var(--radius-lg); display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
-  .gcard span { font: 600 16px/22px var(--font-display); color: var(--text-primary); }
-  .gcard .ico-box { width: 88px; height: 88px; border-radius: var(--radius-md); overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--primary-hover); box-shadow: var(--shadow-sm); }
-  .gcard .ico-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
-</style>
+    .eq-grid {
+      margin: 18px 16px 28px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .eq-tile {
+      padding: 20px 14px 22px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; transition: transform var(--ease-fast), box-shadow var(--ease-fast);
+    }
+    .eq-tile:active { transform: scale(0.98); }
+    .eq-tile-title { font: 700 16px/22px var(--font-display); color: var(--text-primary); }
+    .eq-tile-icon {
+      width: 64px; height: 64px; border-radius: var(--radius-lg);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .eq-tile-icon .ms { font-size: 32px; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="head">
-    <img class="banner" src="../assets/f124_banner.png" alt="股权中心插画">
-    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <div class="navbar">
-      <div class="left"><a class="back-btn" href="frame_056.html" data-back="frame_056.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-      <div class="title">股权中心</div>
-      <div class="right"><a class="detail-btn" href="frame_132.html">明细</a></div>
-    </div>
-  </div>
-
-  <section class="panel">
-    <div class="card-hero overview">
-      <div class="ul">今日股权价格(USDT)</div>
-      <div class="price">884,573.08</div>
-      <div class="split">
-        <div>
-          <div class="ul">股权余额(个)</div>
-          <b>2,435,481.00</b>
+<body data-page-id="124" data-family="master_08">
+  <div class="phone-shell">
+    <header class="hero-navy eq-hero">
+      <div class="status-bar on-dark">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+      <div class="nav-bar on-dark">
+        <div class="nav-left">
+          <button type="button" class="back-btn glass" data-back="frame_071.html" aria-label="返回">
+            <span class="ms">chevron_left</span>
+          </button>
         </div>
-        <div>
-          <div class="ul">已质押数量(个)</div>
-          <b>5</b>
+        <h1 class="nav-title">股权中心</h1>
+        <div class="nav-right">
+          <a class="nav-pill" href="frame_132.html">明细</a>
         </div>
       </div>
-    </div>
+      <div class="eq-banner-visual" aria-hidden="true">
+        <span class="eq-emblem"><span class="ms">workspace_premium</span></span>
+        <span class="eq-emblem main"><span class="ms fill">handshake</span></span>
+        <span class="eq-emblem"><span class="ms">trending_up</span></span>
+      </div>
+    </header>
 
-    <div class="grid">
-      <a class="card gcard" href="frame_070.html">
-        <span>购买</span>
-        <div class="ico-box"><img src="../assets/f124_buy.png" alt="购买"></div>
-      </a>
-      <a class="card gcard" href="frame_125.html">
-        <span>股权质押</span>
-        <div class="ico-box"><img src="../assets/f124_pledge.png" alt="股权质押"></div>
-      </a>
-      <a class="card gcard" href="frame_126.html">
-        <span>股权合约</span>
-        <div class="ico-box"><img src="../assets/f124_contract.png" alt="股权合约"></div>
-      </a>
-      <a class="card gcard" href="frame_127.html">
-        <span>股权交易</span>
-        <div class="ico-box"><img src="../assets/f124_trade.png" alt="股权交易"></div>
-      </a>
-    </div>
-  </section>
-</div>
-<script src="../interaction.js"></script>
+    <main class="page-body">
+      <!-- 股权行情与资产概览卡片 -->
+      <section class="card-hero eq-asset-card">
+        <div class="eq-price-label">今日股权价格(USDT)</div>
+        <div class="eq-price-val tabular">884,573.08</div>
+        <div class="eq-split">
+          <div>
+            <div class="eq-sub-label">股权余额(个)</div>
+            <div class="eq-sub-val tabular">2,435,481.00</div>
+          </div>
+          <span class="eq-split-line" aria-hidden="true"></span>
+          <div>
+            <div class="eq-sub-label">已质押数量(个)</div>
+            <div class="eq-sub-val tabular">5</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2×2 核心功能入口宫格 -->
+      <section class="eq-grid" aria-label="股权核心功能">
+        <a class="card eq-tile" href="frame_070.html">
+          <span class="eq-tile-title">购买</span>
+          <span class="icon-box eq-tile-icon"><span class="ms fill">account_balance_wallet</span></span>
+        </a>
+        <a class="card eq-tile" href="frame_125.html">
+          <span class="eq-tile-title">股权质押</span>
+          <span class="icon-box gold eq-tile-icon"><span class="ms fill">lock</span></span>
+        </a>
+        <a class="card eq-tile" href="frame_126.html">
+          <span class="eq-tile-title">股权合约</span>
+          <span class="icon-box eq-tile-icon"><span class="ms fill">description</span></span>
+        </a>
+        <a class="card eq-tile" href="frame_127.html">
+          <span class="eq-tile-title">股权交易</span>
+          <span class="icon-box gold eq-tile-icon"><span class="ms fill">currency_exchange</span></span>
+        </a>
+      </section>
+    </main>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

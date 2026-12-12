@@ -1,44 +1,189 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>205 签到记录页</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .navbar { margin-top: 4px; }
-  .list { padding: 12px 17px 40px 18px; display: flex; flex-direction: column; gap: 10px; }
-  .rec { background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
-  .rec .top { height: 64px; padding: 16px 16px 0 16px; display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--divider-soft); }
-  .rec .name { font: 500 15px/18px var(--font-body); color: var(--text-primary); }
-  .rec .time { font: 400 12px/15px var(--font-body); color: var(--text-muted); }
-  .rec .amt { font: 700 17px/22px var(--font-display); color: var(--primary); margin-top: 4px; }
-  .rec .rows { padding: 12px 13px 10px 12px; }
-  .rec .row { display: flex; justify-content: space-between; font: 400 13px/19px var(--font-body); color: var(--text-secondary); }
-  .rec .row b { font-weight: 500; color: var(--text-primary); font-variant-numeric: tabular-nums; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>205 签到记录</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .top-header { background: var(--surface); border-bottom: 1px solid var(--border-bar); }
+    .records-list {
+      padding: 16px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .rec-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+    }
+    .rec-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-base);
+    }
+    .rec-title {
+      font: 600 15px/21px var(--font-body);
+      color: var(--text-primary);
+    }
+    .rec-time {
+      margin-top: 3px;
+      font: 400 12px/16px var(--font-mono);
+      color: var(--text-secondary);
+    }
+    .rec-delta {
+      font: 700 18px/22px var(--font-mono);
+      color: var(--text-gold-on-white);
+      flex-shrink: 0;
+    }
+    .rec-rows {
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rec-kv {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      line-height: 18px;
+    }
+    .rec-kv .k { color: var(--text-secondary); }
+    .rec-kv .v { font-family: var(--font-mono); font-weight: 600; color: var(--text-primary); }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <div class="left"><a class="back-btn" href="frame_202.html" data-back="frame_202.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-    <div class="title">签到记录</div>
+<body data-page-id="205" data-family="master_14">
+  <div class="phone-shell">
+    <div class="top-header">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span class="icons">
+          <span class="ms">signal_cellular_alt</span>
+          <span class="ms">wifi</span>
+          <span class="ms">battery_full</span>
+        </span>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-left">
+          <button type="button" class="back-btn" data-back="frame_202.html" aria-label="返回">
+            <span class="ms">chevron_left</span>
+          </button>
+        </div>
+        <div class="nav-title">签到记录</div>
+      </div>
+    </div>
+
+    <main class="records-list">
+      <article class="card rec-card">
+        <div class="rec-top">
+          <div>
+            <div class="rec-title">签到赠送金额（0.5USD）</div>
+            <div class="rec-time tabular">2024-07-25 12:34</div>
+          </div>
+          <div class="rec-delta tabular">+10</div>
+        </div>
+        <div class="rec-rows">
+          <div class="rec-kv">
+            <span class="k">原有投资金额(USD)</span>
+            <span class="v tabular">16035.59</span>
+          </div>
+          <div class="rec-kv">
+            <span class="k">现有投资金额(USD)</span>
+            <span class="v tabular">1604.42</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rec-card">
+        <div class="rec-top">
+          <div>
+            <div class="rec-title">签到赠送金额（0.5USD）</div>
+            <div class="rec-time tabular">2024-07-25 12:34</div>
+          </div>
+          <div class="rec-delta tabular">+10</div>
+        </div>
+        <div class="rec-rows">
+          <div class="rec-kv">
+            <span class="k">原有投资金额(USD)</span>
+            <span class="v tabular">16035.59</span>
+          </div>
+          <div class="rec-kv">
+            <span class="k">现有投资金额(USD)</span>
+            <span class="v tabular">1604.42</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rec-card">
+        <div class="rec-top">
+          <div>
+            <div class="rec-title">签到赠送金额（0.5USD）</div>
+            <div class="rec-time tabular">2024-07-25 12:34</div>
+          </div>
+          <div class="rec-delta tabular">+10</div>
+        </div>
+        <div class="rec-rows">
+          <div class="rec-kv">
+            <span class="k">原有投资金额(USD)</span>
+            <span class="v tabular">16035.59</span>
+          </div>
+          <div class="rec-kv">
+            <span class="k">现有投资金额(USD)</span>
+            <span class="v tabular">1604.42</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rec-card">
+        <div class="rec-top">
+          <div>
+            <div class="rec-title">签到赠送金额（0.5USD）</div>
+            <div class="rec-time tabular">2024-07-25 12:34</div>
+          </div>
+          <div class="rec-delta tabular">+10</div>
+        </div>
+        <div class="rec-rows">
+          <div class="rec-kv">
+            <span class="k">原有投资金额(USD)</span>
+            <span class="v tabular">16035.59</span>
+          </div>
+          <div class="rec-kv">
+            <span class="k">现有投资金额(USD)</span>
+            <span class="v tabular">1604.42</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rec-card">
+        <div class="rec-top">
+          <div>
+            <div class="rec-title">签到赠送金额（0.5USD）</div>
+            <div class="rec-time tabular">2024-07-25 12:34</div>
+          </div>
+          <div class="rec-delta tabular">+10</div>
+        </div>
+        <div class="rec-rows">
+          <div class="rec-kv">
+            <span class="k">原有投资金额(USD)</span>
+            <span class="v tabular">16035.59</span>
+          </div>
+          <div class="rec-kv">
+            <span class="k">现有投资金额(USD)</span>
+            <span class="v tabular">1604.42</span>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <div class="home-indicator"></div>
   </div>
-  <div class="list">
-    <div class="rec"><div class="top"><div><div class="name">签到赠送金额（0.5USD）</div><div class="time">2024-07-25 12:34</div></div><div class="amt">+10</div></div>
-      <div class="rows"><div class="row"><span>原有投资金额(USD)</span><b>16035.59</b></div><div class="row"><span>现有投资金额(USD)</span><b>1604.42</b></div></div></div>
-    <div class="rec"><div class="top"><div><div class="name">签到赠送金额（0.5USD）</div><div class="time">2024-07-25 12:34</div></div><div class="amt">+10</div></div>
-      <div class="rows"><div class="row"><span>原有投资金额(USD)</span><b>16035.59</b></div><div class="row"><span>现有投资金额(USD)</span><b>1604.42</b></div></div></div>
-    <div class="rec"><div class="top"><div><div class="name">签到赠送金额（0.5USD）</div><div class="time">2024-07-25 12:34</div></div><div class="amt">+10</div></div>
-      <div class="rows"><div class="row"><span>原有投资金额(USD)</span><b>16035.59</b></div><div class="row"><span>现有投资金额(USD)</span><b>1604.42</b></div></div></div>
-    <div class="rec"><div class="top"><div><div class="name">签到赠送金额（0.5USD）</div><div class="time">2024-07-25 12:34</div></div><div class="amt">+10</div></div>
-      <div class="rows"><div class="row"><span>原有投资金额(USD)</span><b>16035.59</b></div><div class="row"><span>现有投资金额(USD)</span><b>1604.42</b></div></div></div>
-    <div class="rec"><div class="top"><div><div class="name">签到赠送金额（0.5USD）</div><div class="time">2024-07-25 12:34</div></div><div class="amt">+10</div></div>
-      <div class="rows"><div class="row"><span>原有投资金额(USD)</span><b>16035.59</b></div><div class="row"><span>现有投资金额(USD)</span><b>1604.42</b></div></div></div>
-  </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

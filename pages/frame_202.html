@@ -1,146 +1,408 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>202 每日签到主页</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { min-height: 844px; padding-bottom: 36px; }
-  .hero { background: var(--gradient-primary-v); color: var(--on-primary); position: relative; padding-bottom: 18px; }
-  .hero-top { position: relative; }
-  .hero-img { display: block; width: 390px; height: 214px; object-fit: cover; margin-top: -12px; }
-  .hero .back-btn { position: absolute; left: 14px; top: 4px; z-index: 2; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>202 每日签到主页</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .checkin-hero { padding-bottom: 54px; text-align: center; }
+    .hero-emblem-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 16px 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-title-art {
+      margin: 0;
+      font: 700 28px/34px var(--font-display);
+      letter-spacing: 1px;
+      color: var(--on-primary);
+    }
+    .hero-cal-stage {
+      position: relative;
+      width: 112px;
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-cal-orb {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-glass-20);
+      border: 1.5px solid var(--on-primary-25);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .hero-cal-orb .ms { font-size: 40px; }
+    .hero-sat {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-full);
+      background: var(--surface-glass-15);
+      border: 1px solid var(--on-primary-25);
+      color: var(--on-primary-90);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-sat .ms { font-size: 14px; }
+    .hero-sat.s1 { left: 2px; top: 8px; }
+    .hero-sat.s2 { right: 2px; top: 6px; color: var(--accent); }
+    .hero-sat.s3 { left: 6px; bottom: 4px; }
+    .hero-sat.s4 { right: 6px; bottom: 4px; }
 
-  .checkin-card { position: relative; z-index: 2; margin: -18px 16px 0; background: var(--surface); border: 1px solid var(--border-card);
-                  border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 14px 12px 14px; }
-  .progress-hd { display: block; }
-  .progress-hd .t { font: 600 17px/24px var(--font-display); color: var(--text-primary); }
-  .progress-hd .t b { color: var(--primary); }
-  .progress-hd .t span { color: var(--text-muted); font-weight: 500; }
-  .progress-hd .sub { margin-top: 2px; font: 400 12px/16px var(--font-body); color: var(--text-secondary); }
+    .checkin-main {
+      margin-top: -42px;
+      padding: 0 16px 28px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .progress-card {
+      padding: 16px 14px 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .progress-head h2 {
+      margin: 0;
+      font: 700 17px/24px var(--font-display);
+      color: var(--text-primary);
+    }
+    .progress-head .num-slash {
+      font-family: var(--font-mono);
+      color: var(--primary);
+    }
+    .progress-head .num-total {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+    .progress-head p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
 
-  .days { margin-top: 12px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-  .day { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-  .day .box { width: 100%; height: 60px; border-radius: var(--radius); background: var(--surface-tinted); border: 1px solid var(--border-card);
-              display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
-  .day .wk { font: 500 12px/16px var(--font-body); color: var(--text-primary); }
-  .day .ms { font-size: 19px; }
-  .day.is-done .ms { color: var(--success); }
-  .day.is-miss .box { background: var(--bg-page-secondary); }
-  .day.is-miss .wk { color: var(--text-secondary); }
-  .day.is-miss .ms { color: var(--text-muted); }
-  .day .ring { width: 18px; height: 18px; border-radius: var(--radius-full); border: 1.5px dashed var(--border-control); }
-  .day.is-today .box { background: var(--primary); border-color: var(--primary); }
-  .day.is-today .wk { color: var(--on-primary); }
-  .day.is-today .ring { border-color: var(--on-primary-90); }
-  .day.is-wait .box { background: var(--bg-page-secondary); }
-  .day.is-wait .wk { color: var(--text-muted); }
-  .day .st { font: 400 11px/15px var(--font-body); color: var(--text-secondary); white-space: nowrap; }
-  .day.is-today .st { color: var(--primary); font-weight: 600; }
+    .week-grid {
+      margin: 14px 0 16px;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .day-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .day-pill {
+      width: 100%;
+      padding: 8px 2px 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-base);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform var(--ease-fast);
+    }
+    .day-pill .w-name {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 14px;
+    }
+    .day-pill .d-ic {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .day-pill .d-ic .ms { font-size: 18px; }
+    .day-status {
+      font-size: 10px;
+      line-height: 14px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
 
-  .checkin-btn { display: block; margin-top: 14px; height: 42px; font: 600 15px/42px var(--font-body); text-align: center; }
+    .day-cell.is-signed .day-pill {
+      background: var(--surface-tinted);
+      border-color: var(--border-card);
+    }
+    .day-cell.is-signed .day-pill .w-name { color: var(--color-primary); }
+    .day-cell.is-signed .day-pill .d-ic { color: var(--color-primary); }
+    .day-cell.is-signed .day-status { color: var(--text-secondary); }
 
-  .sec-hd { display: flex; align-items: baseline; gap: 10px; padding: 20px 16px 0; }
-  .sec-hd h2 { margin: 0; font: 600 16px/24px var(--font-display); color: var(--text-primary); }
-  .sec-hd span { font: 400 12px/16px var(--font-body); color: var(--text-muted); }
+    .day-cell.is-missed .day-pill {
+      background: var(--bg-secondary);
+      border-color: var(--border-base);
+    }
+    .day-cell.is-missed .day-pill .d-ic { color: var(--text-secondary); }
 
-  .reward-card { margin: 10px 16px 0; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md);
-                 box-shadow: var(--shadow-sm); overflow: hidden; }
-  .reward-row { display: flex; align-items: center; justify-content: space-between; padding: 0 14px; height: 35px;
-                border-bottom: 1px solid var(--divider-soft); font: 400 13px/18px var(--font-body); color: var(--text-primary); }
-  .reward-row:last-child { border-bottom: 0; }
-  .reward-row.head { height: 34px; font-size: 12px; color: var(--text-muted); }
-  .reward-row .val { font-variant-numeric: tabular-nums; }
-  .reward-row .val b { font-weight: 600; color: var(--primary); }
-  .reward-row .val small { font-size: 11px; color: var(--text-secondary); margin-left: 3px; }
-  .reward-row.is-current { background: var(--surface-tinted); font-weight: 600; color: var(--primary); }
+    .day-cell.is-today .day-pill {
+      background: var(--surface-gold-soft);
+      border: 1.5px solid var(--color-accent);
+      box-shadow: var(--shadow-xs);
+    }
+    .day-cell.is-today .day-pill .w-name { color: var(--text-on-gold-soft); font-weight: 600; }
+    .day-cell.is-today .day-pill .d-ic {
+      border: 1.5px dashed var(--text-on-gold-soft);
+      color: var(--text-on-gold-soft);
+    }
+    .day-cell.is-today .day-status { color: var(--text-gold-on-white); font-weight: 600; }
 
-  .rules-card { margin: 10px 16px 0; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md);
-                box-shadow: var(--shadow-sm); padding: 14px 16px; }
-  .rules-card p { margin: 0 0 10px; font: 400 13px/20px var(--font-body); color: var(--text-secondary); }
-  .rules-card p:last-child { margin-bottom: 0; }
-</style>
+    .day-cell.is-pending .day-pill .d-ic {
+      border: 1.5px dashed var(--border-control);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+    .sec-head h3 {
+      margin: 0;
+      font: 600 16px/22px var(--font-display);
+      color: var(--text-primary);
+    }
+    .sec-head .sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .reward-card { overflow: hidden; }
+    .reward-table th:first-child,
+    .reward-table td:first-child { text-align: left; padding-left: 16px; }
+    .reward-table th:last-child,
+    .reward-table td:last-child { text-align: right; padding-right: 16px; font-family: var(--font-mono); }
+    .reward-table td { border-bottom: 1px dashed var(--border-base); }
+    .reward-table tbody tr:last-child td { border-bottom: 0; }
+    .reward-table tbody tr { cursor: pointer; }
+    .reward-table .amt-num { font-weight: 700; color: var(--text-gold-on-white); font-size: 13px; }
+    .reward-table .amt-unit { font-size: 11px; color: var(--text-secondary); margin-left: 3px; }
+    .reward-table tr.is-highlight .amt-num { color: var(--text-on-gold-soft); }
+    .reward-table tr.is-highlight .amt-unit { color: var(--text-on-gold-soft); }
+
+    .rules-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 21px;
+      color: var(--text-secondary);
+    }
+    .rules-card p { margin: 0; }
+    .rules-card .def-line {
+      color: var(--text-primary);
+      font-weight: 500;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-base);
+    }
+    .nav-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      background: var(--surface-glass-15);
+      border: 1px solid var(--on-primary-25);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-icon-btn .ms { font-size: 18px; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <header class="hero">
-    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <div class="hero-top">
-      <a class="back-btn" href="frame_037.html" data-back="frame_037.html" aria-label="返回"><span class="ms">chevron_left</span></a>
-      <img class="hero-img" src="../assets/f202_hero.png" alt="每日签到">
-    </div>
-  </header>
-
-  <section class="checkin-card">
-    <a class="progress-hd" href="frame_205.html">
-      <div class="t">已连续签到 <b>4</b><span>/7</span> 天</div>
-      <div class="sub">每连续签到7天可获得现金奖励</div>
-    </a>
-
-    <div class="days">
-      <a class="day is-done" href="frame_205.html">
-        <div class="box"><span class="wk">周一</span><span class="ms fill">check_circle</span></div>
-        <span class="st">已签</span>
-      </a>
-      <a class="day is-miss" href="frame_204.html">
-        <div class="box"><span class="wk">周二</span><span class="ms fill">cancel</span></div>
-        <span class="st">未签到</span>
-      </a>
-      <a class="day is-done" href="frame_205.html">
-        <div class="box"><span class="wk">周三</span><span class="ms fill">check_circle</span></div>
-        <span class="st">已签</span>
-      </a>
-      <a class="day is-done" href="frame_205.html">
-        <div class="box"><span class="wk">周四</span><span class="ms fill">check_circle</span></div>
-        <span class="st">已签</span>
-      </a>
-      <a class="day is-today" href="frame_203.html">
-        <div class="box"><span class="wk">周五</span><span class="ring"></span></div>
-        <span class="st">今天</span>
-      </a>
-      <div class="day is-wait">
-        <div class="box"><span class="wk">周六</span><span class="ring"></span></div>
-        <span class="st">待签</span>
+<body data-page-id="202" data-family="master_14">
+  <div class="phone-shell">
+    <header class="hero-navy checkin-hero">
+      <div class="status-bar on-dark">
+        <span>9:41</span>
+        <span class="icons">
+          <span class="ms">signal_cellular_alt</span>
+          <span class="ms">wifi</span>
+          <span class="ms">battery_full</span>
+        </span>
       </div>
-      <div class="day is-wait">
-        <div class="box"><span class="wk">周日</span><span class="ring"></span></div>
-        <span class="st">待签</span>
+      <div class="nav-bar on-dark">
+        <div class="nav-left">
+          <button type="button" class="back-btn glass" data-back="frame_071.html" aria-label="返回">
+            <span class="ms">chevron_left</span>
+          </button>
+        </div>
+        <div class="nav-right">
+          <a class="nav-icon-btn" href="frame_205.html" aria-label="签到记录" title="签到记录">
+            <span class="ms">history</span>
+          </a>
+        </div>
       </div>
-    </div>
+      <div class="hero-emblem-wrap">
+        <h1 class="hero-title-art">每日签到</h1>
+        <div class="hero-cal-stage" aria-hidden="true">
+          <span class="hero-sat s1"><span class="ms">all_inclusive</span></span>
+          <span class="hero-sat s2"><span class="ms fill">auto_awesome</span></span>
+          <div class="hero-cal-orb"><span class="ms fill">event_available</span></div>
+          <span class="hero-sat s3"><span class="ms">chat_bubble</span></span>
+          <span class="hero-sat s4"><span class="ms">shopping_bag</span></span>
+        </div>
+      </div>
+    </header>
 
-    <a class="btn-primary checkin-btn" href="frame_203.html">签到</a>
-  </section>
+    <main class="checkin-main">
+      <!-- 连续签到进度卡片 -->
+      <section class="card card-lg progress-card">
+        <div class="progress-head">
+          <h2>已连续签到 <span class="num-slash tabular">4</span><span class="num-total tabular">/7</span> 天</h2>
+          <p>每连续签到7天可获得现金奖励</p>
+        </div>
 
-  <div class="sec-hd">
-    <h2>连续签到7天奖励</h2>
-    <span>奖励发至投资余额</span>
+        <div class="week-grid">
+          <div class="day-cell is-signed">
+            <div class="day-pill">
+              <span class="w-name">周一</span>
+              <span class="d-ic"><span class="ms fill">check_circle</span></span>
+            </div>
+            <span class="day-status">已签</span>
+          </div>
+
+          <a class="day-cell is-missed" href="frame_204.html" aria-label="周二未签到，点击补签">
+            <div class="day-pill">
+              <span class="w-name">周二</span>
+              <span class="d-ic"><span class="ms fill">cancel</span></span>
+            </div>
+            <span class="day-status">未签到</span>
+          </a>
+
+          <div class="day-cell is-signed">
+            <div class="day-pill">
+              <span class="w-name">周三</span>
+              <span class="d-ic"><span class="ms fill">check_circle</span></span>
+            </div>
+            <span class="day-status">已签</span>
+          </div>
+
+          <div class="day-cell is-signed">
+            <div class="day-pill">
+              <span class="w-name">周四</span>
+              <span class="d-ic"><span class="ms fill">check_circle</span></span>
+            </div>
+            <span class="day-status">已签</span>
+          </div>
+
+          <a class="day-cell is-today" href="frame_203.html" aria-label="周五今天签到">
+            <div class="day-pill">
+              <span class="w-name">周五</span>
+              <span class="d-ic"></span>
+            </div>
+            <span class="day-status">今天</span>
+          </a>
+
+          <div class="day-cell is-pending">
+            <div class="day-pill">
+              <span class="w-name">周六</span>
+              <span class="d-ic"></span>
+            </div>
+            <span class="day-status">待签</span>
+          </div>
+
+          <div class="day-cell is-pending">
+            <div class="day-pill">
+              <span class="w-name">周日</span>
+              <span class="d-ic"></span>
+            </div>
+            <span class="day-status">待签</span>
+          </div>
+        </div>
+
+        <a class="btn-primary btn-block" href="frame_203.html">签到</a>
+      </section>
+
+      <!-- 连续签到7天奖励区 -->
+      <section>
+        <div class="sec-head">
+          <h3>连续签到7天奖励</h3>
+          <a class="sub" href="frame_205.html">奖励发至投资余额</a>
+        </div>
+        <div class="card card-lg reward-card">
+          <table class="data-table reward-table">
+            <thead>
+              <tr>
+                <th>会员等级</th>
+                <th>奖励金额</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-href="frame_206.html">
+                <td>正式会员</td>
+                <td class="tabular"><span class="amt-num">6</span><span class="amt-unit">USD</span></td>
+              </tr>
+              <tr data-href="frame_207.html">
+                <td>VIP1</td>
+                <td class="tabular"><span class="amt-num">10</span><span class="amt-unit">USD</span></td>
+              </tr>
+              <tr data-href="frame_208.html">
+                <td>VIP2</td>
+                <td class="tabular"><span class="amt-num">15</span><span class="amt-unit">USD</span></td>
+              </tr>
+              <tr class="is-highlight" data-href="frame_209.html">
+                <td>VIP3</td>
+                <td class="tabular"><span class="amt-num">30</span><span class="amt-unit">USD</span></td>
+              </tr>
+              <tr data-href="frame_210.html">
+                <td>VIP4</td>
+                <td class="tabular"><span class="amt-num">50</span><span class="amt-unit">USD</span></td>
+              </tr>
+              <tr data-href="frame_211.html">
+                <td>VIP5</td>
+                <td class="tabular"><span class="amt-num">80</span><span class="amt-unit">USD</span></td>
+              </tr>
+              <tr data-href="frame_212.html">
+                <td>VIP6</td>
+                <td class="tabular"><span class="amt-num">150</span><span class="amt-unit">USD</span></td>
+              </tr>
+              <tr data-href="frame_213.html">
+                <td>VIP7</td>
+                <td class="tabular"><span class="amt-num">300</span><span class="amt-unit">USD</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 签到规则说明区 -->
+      <section>
+        <div class="sec-head">
+          <h3>签到规则说明</h3>
+        </div>
+        <div class="card card-lg rules-card">
+          <p class="def-line">正式会员定义：有正在投资的合同即可，没有在投金额要求</p>
+          <p>1. 会员每日登录平台并完成签到后，即可累计签到天数，并按照对应规则获得签到奖励，每7天一个周期，奖励可连续领取</p>
+          <p>2. 奖励需满足对应会员等级要求，如等级未达标，暂不可领取，待等级达标后方可申领</p>
+          <p>3. 成为VIP可享受补签权益，，补签即补上忘记签到的天数以确保您的连续签到状态延续（仅支持补签当月的未签到日期）</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="home-indicator"></div>
   </div>
-
-  <section class="reward-card">
-    <div class="reward-row head"><span>会员等级</span><span>奖励金额</span></div>
-    <div class="reward-row"><span>正式会员</span><span class="val"><b>6</b><small>USD</small></span></div>
-    <div class="reward-row"><span>VIP1</span><span class="val"><b>10</b><small>USD</small></span></div>
-    <div class="reward-row"><span>VIP2</span><span class="val"><b>15</b><small>USD</small></span></div>
-    <div class="reward-row is-current"><span>VIP3</span><span class="val"><b>30</b><small>USD</small></span></div>
-    <div class="reward-row"><span>VIP4</span><span class="val"><b>50</b><small>USD</small></span></div>
-    <div class="reward-row"><span>VIP5</span><span class="val"><b>80</b><small>USD</small></span></div>
-    <div class="reward-row"><span>VIP6</span><span class="val"><b>150</b><small>USD</small></span></div>
-    <div class="reward-row"><span>VIP7</span><span class="val"><b>300</b><small>USD</small></span></div>
-  </section>
-
-  <div class="sec-hd">
-    <h2>签到规则说明</h2>
-  </div>
-
-  <section class="rules-card">
-    <p>正式会员定义：有正在投资的合同即可，没有在投金额要求</p>
-    <p>1. 会员每日登录平台并完成签到后，即可累计签到天数，并按照对应规则获得签到奖励，每7天一个周期，奖励可连续领取</p>
-    <p>2. 奖励需满足对应会员等级要求，如等级未达标，暂不可领取，待等级达标后方可申领</p>
-    <p>3. 成为VIP可享受补签权益，，补签即补上忘记签到的天数以确保您的连续签到状态延续（仅支持补签当月的未签到日期）</p>
-  </section>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

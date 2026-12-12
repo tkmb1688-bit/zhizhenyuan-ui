@@ -1,140 +1,338 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>116 我的团队主页（精简指标版）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .head { position: relative; height: 108px; }
-  .head .art { position: absolute; right: 3px; top: 10px; width: 167px; height: 97px; }
-  .head .statusbar, .head .navbar { position: relative; z-index: 1; }
-  .navbar { margin-top: -6px; }
-  .me { position: relative; background: var(--surface); border-radius: var(--radius-lg); padding: 8px 8px 0; height: 250px; }
-  .me .banner { display: block; width: 374px; height: 100px; border-radius: var(--radius-md); }
-  .me .logo { position: absolute; left: 18px; top: 55px; width: 73px; height: 73px; border-radius: var(--radius-full); border: 2px solid var(--surface); }
-  .me .who { display: flex; align-items: center; justify-content: space-between; padding: 26px 13px 0 12px; }
-  .me .who b { display: block; font: 600 16px/20px var(--font-body); color: var(--text-primary); }
-  .me .who small { display: block; font: 400 12px/14px var(--font-body); color: var(--text-muted); }
-  .me .who a { height: 33px; padding: 0 13px; font: 600 15px/33px var(--font-body); }
-  .me .lv { display: flex; margin-top: 18px; }
-  .me .lv div { flex: 1; text-align: center; font: 400 12px/16px var(--font-body); color: var(--text-secondary); }
-  .me .lv b { display: block; font: 500 19px/24px var(--font-mono); color: var(--text-primary); }
-  .sec { margin-top: 13px; background: var(--surface); border-radius: var(--radius-lg); padding: 20px 17px 0; }
-  .sec.cont { margin-top: 0; padding-top: 30px; border-radius: 0; }
-  .sec h2 { margin: 0; display: flex; align-items: center; gap: 8px; font: 600 16px/22px var(--font-display); color: var(--text-primary); }
-  .sec h2::before { content: ""; width: 3px; height: 15px; border-radius: var(--radius-full); background: var(--primary); }
-  .grid { display: grid; grid-template-columns: 183px 1fr; margin-top: 8px; }
-  .grid .c { height: var(--row-h); padding-top: 11px; border-bottom: 1px solid var(--divider-soft); min-width: 0; }
-  .grid .c p { margin: 0; display: flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden; font: 400 14px/18px var(--font-body); color: var(--text-primary); }
-  .grid .c p.s { font-size: 12px; }
-  .grid .c p u { text-underline-offset: 2px; }
-  .grid .c p .ms { font-size: 15px; color: var(--text-muted); flex: none; }
-  .grid .c b { display: block; font: 700 19px/24px var(--font-mono); color: var(--text-price-list); }
-  .grid .full { grid-column: 1 / -1; }
-  .tail { height: 40px; background: var(--surface); }
-  .phone { --row-h: 75px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>116 我的团队主页（精简指标版）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .team-hero { padding-bottom: 58px; }
+    .team-hero-deco {
+      position: absolute; right: 16px; top: 44px; opacity: 0.16; pointer-events: none;
+      display: flex; align-items: center; gap: 6px; color: var(--on-primary);
+    }
+    .team-hero-deco .ms { font-size: 56px; }
 
-</style>
+    .profile-card {
+      margin: -46px 16px 0; position: relative; z-index: 2; overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .profile-banner {
+      height: 76px; padding: 12px 16px;
+      background: var(--gradient-primary-card);
+      display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+      position: relative; overflow: hidden;
+    }
+    .profile-banner::before {
+      content: ""; position: absolute; left: -24px; top: -24px; width: 120px; height: 120px;
+      border-radius: var(--radius-full);
+      background: radial-gradient(circle, var(--surface-glass-20) 0%, transparent 72%);
+    }
+    .avatar-cluster {
+      display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end;
+      gap: 4px; max-width: 196px; z-index: 1;
+    }
+    .avatar-dot {
+      width: 24px; height: 24px; border-radius: var(--radius-full);
+      background: var(--surface-glass-20); border: 1px solid var(--on-primary-25);
+      color: var(--on-primary); display: inline-flex; align-items: center; justify-content: center;
+    }
+    .avatar-dot.gold { background: var(--surface-gold-soft); color: var(--text-on-gold-soft); border-color: var(--border-base); }
+    .avatar-dot .ms { font-size: 14px; }
+
+    .profile-main { padding: 0 16px 16px; position: relative; }
+    .profile-avatar-wrap {
+      margin-top: -30px; margin-bottom: 10px;
+      display: flex; align-items: flex-end; justify-content: space-between;
+    }
+    .profile-avatar {
+      width: 58px; height: 58px; border-radius: var(--radius-full);
+      background: var(--gradient-primary); color: var(--accent);
+      border: 3px solid var(--surface); box-shadow: var(--shadow-sm);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .profile-avatar .ms { font-size: 30px; }
+
+    .profile-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .profile-name { font: 700 16px/22px var(--font-display); color: var(--text-primary); }
+    .profile-date { font: 400 12px/18px var(--font-body); color: var(--text-secondary); margin-top: 2px; }
+    .btn-members {
+      height: 34px; padding: 0 16px; font-size: 13px; flex-shrink: 0;
+    }
+
+    .tier-grid {
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider-soft);
+      display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 8px;
+    }
+    .tier-item { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .tier-val { font: 700 20px/26px var(--font-display); color: var(--primary); }
+    .tier-lbl { font: 500 12px/16px var(--font-body); color: var(--text-secondary); }
+
+    .stat-card { margin: 12px 16px 0; padding: 16px 13px 10px; }
+    .stat-card:last-of-type { margin-bottom: 28px; }
+    .stat-head {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
+      font: 700 15px/22px var(--font-display); color: var(--text-primary);
+    }
+    .stat-head::before {
+      content: ""; width: 4px; height: 15px; border-radius: var(--radius-full);
+      background: var(--gradient-primary); flex-shrink: 0;
+    }
+    .stat-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      padding: 12px 0; border-bottom: 1px dashed var(--border-base);
+    }
+    .stat-row:last-child { border-bottom: 0; }
+    .stat-cell { min-width: 0; }
+    .stat-k {
+      display: inline-flex; align-items: center; gap: 3px; flex-wrap: nowrap;
+      font: 500 11px/16px var(--font-body); color: var(--text-secondary);
+      max-width: 100%;
+    }
+    .stat-k .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .stat-k .u-line { text-decoration: underline; text-underline-offset: 2px; }
+    .stat-help {
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-secondary); flex-shrink: 0;
+    }
+    .stat-help .ms { font-size: 14px; }
+    .stat-v {
+      margin-top: 4px; font: 700 18px/24px var(--font-display);
+      color: var(--primary); font-variant-numeric: tabular-nums;
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="head">
-    <img class="art" src="../assets/f115_tablet.png" alt="">
-    <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <div class="navbar">
-      <div class="left"><a class="back-btn" href="frame_071.html" data-back="frame_071.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-      <div class="title">我的团队</div>
-    </div>
-  </div>
+<body data-page-id="116" data-family="master_08">
+  <div class="phone-shell">
+    <header class="hero-navy team-hero">
+      <div class="status-bar on-dark">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+      <div class="nav-bar on-dark">
+        <div class="nav-left">
+          <button type="button" class="back-btn glass" data-back="frame_071.html" aria-label="返回">
+            <span class="ms">chevron_left</span>
+          </button>
+        </div>
+        <h1 class="nav-title">我的团队</h1>
+      </div>
+      <div class="team-hero-deco" aria-hidden="true">
+        <span class="ms">groups</span>
+      </div>
+    </header>
 
-  <section class="me">
-    <img class="banner" src="../assets/f116_banner.png" alt="团队头像墙">
-    <img class="logo" src="../assets/f116_logo.png" alt="用户头像">
-    <div class="who">
-      <div><b>小明天 188****2626</b><small>2024年10月25日注册</small></div>
-      <a class="btn-primary" href="frame_120.html">团队成员</a>
-    </div>
-    <div class="lv">
-      <div><b>46</b>一层下级</div>
-      <div><b>2346</b>二层下级</div>
-      <div><b>54757</b>三层下级</div>
-    </div>
-  </section>
-  <section class="sec">
-    <h2>本人投资数据</h2>
-    <div class="grid">
-      <div class="c"><p>当月综合充值(USDT)<a href="frame_118.html" aria-label="说明"><span class="ms">help</span></a></p><b>5,865</b></div>
-      <div class="c"><p>总计综合充值(USDT)<a href="frame_118.html" aria-label="说明"><span class="ms">help</span></a></p><b>105,865</b></div>
-      <div class="c"><p>当月综合提现(USDT)<a href="frame_119.html" aria-label="说明"><span class="ms">help</span></a></p><b>5,865</b></div>
-      <div class="c"><p>总计综合提现(USDT)<a href="frame_119.html" aria-label="说明"><span class="ms">help</span></a></p><b>105,865</b></div>
-      <div class="c"><p>当月实际投资<button type="button" aria-label="说明"><span class="ms">help</span></button></p><b>5,865</b></div>
-      <div class="c"><p>总计实际投资<button type="button" aria-label="说明"><span class="ms">help</span></button></p><b>105,865</b></div>
-    </div>
-  </section>
-  <section class="sec">
-    <h2>我的下级数据统计</h2>
-    <div class="grid">
-      <div class="c"><p>一级累计投资人数</p><b>35,865</b></div>
-      <div class="c"><p>一级累计投资(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>一级在投人数</p><b>35,865</b></div>
-      <div class="c"><p>一级在投金额(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>今日新增一级投资人数</p><b>35,865</b></div>
-      <div class="c"><p>今日新增一级有效会员</p><b>35,865</b></div>
-      <div class="c"><p>今日一级新增二次投资人</p><b>35,865</b></div>
-      <div class="c"><p>今日新增一级会员投资金(U</p><b>35,865</b></div>
-      <div class="c"><p>二级在投人数</p><b>35,865</b></div>
-      <div class="c"><p>二级在投金额(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>二级累计投资人数</p><b>35,865</b></div>
-      <div class="c"><p class="s">二级累计投资金额(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>三级在投人数</p><b>35,865</b></div>
-      <div class="c"><p>三级在投金额(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>三级累计投资人数</p><b>35,865</b></div>
-      <div class="c"><p>三级累计投资金额(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>三级内在投人数</p><b>35,865</b></div>
-      <div class="c"><p class="s">三级内在投金额(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>三级内累计投资人数</p><b>35,865</b></div>
-      <div class="c"><p class="s">三级内累计投资金额(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>三级内总计投资(USDT)</p><b>35,865</b></div>
-      <div class="c"><p class="s">三级内总计提现(USDT)</p><b>35,865</b></div>
-      <div class="c full"><p>下级累计收益(USDT)</p><b>35,865</b></div>
-    </div>
-  </section>
-  <section class="sec cont">
-    <h2>我的团队数据统计</h2>
-    <div class="grid">
-      <div class="c"><p>总注册人数</p><b>35,865</b></div>
-      <div class="c"><p>累计投资人数</p><b>35,865</b></div>
-      <div class="c"><p>正在投资人数</p><b>35,865</b></div>
-      <div class="c"><p>正在投资金额(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>累计投资金额(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>总计充值(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>当月充值(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>当月投资(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>当月现金提现(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>当月USDT提现(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>当月综合充值(USDT)<a href="frame_118.html" aria-label="说明"><span class="ms">help</span></a></p><b>35,865</b></div>
-      <div class="c"><p><u>总计综合充值(USDT)</u><a href="frame_118.html" aria-label="说明"><span class="ms">help</span></a></p><b>35,865</b></div>
-      <div class="c"><p>当月转出金额(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>当月接收机转账(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>当月提现到投资余额(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>当月实际投资(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>总计现金提现(USDT)<button type="button" aria-label="说明"><span class="ms">help</span></button></p><b>35,865</b></div>
-      <div class="c"><p><u>总计USDT提现(USDT)</u><button type="button" aria-label="说明"><span class="ms">help</span></button></p><b>35,865</b></div>
-      <div class="c"><p>总计提现到投资余额(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>总实际投资(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>总转出金额(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>总接收转账(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>今日新增投资人数</p><b>35,865</b></div>
-      <div class="c"><p>今日新增投资金额(USDT)</p><b>35,865</b></div>
-      <div class="c"><p>今日新增有效会员</p><b>35,865</b></div>
-      <div class="c"><p>今日新增二次投资人数</p><b>35,865</b></div>
-      <div class="c full"><p>今日签到人数</p><b>35,865</b></div>
-    </div>
-  </section>
-  <div class="tail"></div>
-</div>
-<script src="../interaction.js"></script>
+    <main class="page-body">
+      <!-- 个人名片与下级人数概览卡片 -->
+      <section class="card card-lg profile-card">
+        <div class="profile-banner">
+          <div class="avatar-cluster" aria-hidden="true">
+            <span class="avatar-dot"><span class="ms">person</span></span>
+            <span class="avatar-dot gold"><span class="ms">person</span></span>
+            <span class="avatar-dot"><span class="ms">person</span></span>
+            <span class="avatar-dot"><span class="ms">person</span></span>
+            <span class="avatar-dot gold"><span class="ms">person</span></span>
+            <span class="avatar-dot"><span class="ms">person</span></span>
+            <span class="avatar-dot"><span class="ms">person</span></span>
+            <span class="avatar-dot gold"><span class="ms">person</span></span>
+            <span class="avatar-dot"><span class="ms">person</span></span>
+            <span class="avatar-dot"><span class="ms">person</span></span>
+          </div>
+        </div>
+        <div class="profile-main">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar"><span class="ms fill">diamond</span></div>
+          </div>
+          <div class="profile-row">
+            <div>
+              <div class="profile-name tabular">小明天 188****2626</div>
+              <div class="profile-date tabular">2024年10月25日注册</div>
+            </div>
+            <a class="btn-primary btn-members" href="frame_120.html">团队成员</a>
+          </div>
+          <div class="tier-grid">
+            <a class="tier-item" href="frame_120.html">
+              <span class="tier-val tabular">46</span>
+              <span class="tier-lbl">一层下级</span>
+            </a>
+            <a class="tier-item" href="frame_121.html">
+              <span class="tier-val tabular">2346</span>
+              <span class="tier-lbl">二层下级</span>
+            </a>
+            <a class="tier-item" href="frame_122.html">
+              <span class="tier-val tabular">54757</span>
+              <span class="tier-lbl">三层下级</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 板块 1：本人投资数据 -->
+      <section class="card card-lg stat-card">
+        <h2 class="stat-head">本人投资数据</h2>
+        <div class="stat-row">
+          <div class="stat-cell">
+            <a class="stat-k" href="frame_118.html"><span class="txt">当月综合充值(USDT)</span><span class="stat-help"><span class="ms">help</span></span></a>
+            <div class="stat-v">5,865</div>
+          </div>
+          <div class="stat-cell">
+            <a class="stat-k" href="frame_118.html"><span class="txt">总计综合充值(USDT)</span><span class="stat-help"><span class="ms">help</span></span></a>
+            <div class="stat-v">105,865</div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell">
+            <a class="stat-k" href="frame_119.html"><span class="txt">当月综合提现(USDT)</span><span class="stat-help"><span class="ms">help</span></span></a>
+            <div class="stat-v">5,865</div>
+          </div>
+          <div class="stat-cell">
+            <a class="stat-k" href="frame_119.html"><span class="txt">总计综合提现(USDT)</span><span class="stat-help"><span class="ms">help</span></span></a>
+            <div class="stat-v">105,865</div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell">
+            <a class="stat-k" href="frame_118.html"><span class="txt">当月实际投资</span><span class="stat-help"><span class="ms">help</span></span></a>
+            <div class="stat-v">5,865</div>
+          </div>
+          <div class="stat-cell">
+            <a class="stat-k" href="frame_118.html"><span class="txt">总计实际投资</span><span class="stat-help"><span class="ms">help</span></span></a>
+            <div class="stat-v">105,865</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 板块 2：我的下级数据统计（共 12 行 23 项） -->
+      <section class="card card-lg stat-card">
+        <h2 class="stat-head">我的下级数据统计</h2>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">一级累计投资人数</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">一级累计投资(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">一级在投人数</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">一级在投金额(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">今日新增一级投资人数</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">今日新增一级有效会员</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">今日一级新增二次投资人</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">今日新增一级会员投资金(U</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">二级在投人数</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">二级在投金额(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">二级累计投资人数</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">二级累计投资金额(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">三级在投人数</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">三级在投金额(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">三级累计投资人数</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">三级累计投资金额(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">三级内在投人数</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">三级内在投金额(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">三级内累计投资人数</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">三级内累计投资金额(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">三级内总计投资(USDT)</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">三级内总计提现(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">下级累计收益(USDT)</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"></div>
+        </div>
+      </section>
+
+      <!-- 板块 3：我的团队数据统计（共 14 行 27 项） -->
+      <section class="card card-lg stat-card">
+        <h2 class="stat-head">我的团队数据统计</h2>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">总注册人数</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">累计投资人数</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">正在投资人数</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">正在投资金额(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">累计投资金额(USDT)</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">总计充值(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">当月充值(USDT)</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">当月投资(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">当月现金提现(USDT)</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">当月USDT提现(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell">
+            <a class="stat-k" href="frame_118.html"><span class="txt">当月综合充值(USDT)</span><span class="stat-help"><span class="ms">help</span></span></a>
+            <div class="stat-v">35,865</div>
+          </div>
+          <div class="stat-cell">
+            <a class="stat-k" href="frame_118.html"><span class="txt u-line">总计综合充值(USDT)</span><span class="stat-help"><span class="ms">help</span></span></a>
+            <div class="stat-v">35,865</div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">当月转出金额(USDT)</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">当月接收机转账(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">当月提现到投资余额(USDT)</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">当月实际投资(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell">
+            <a class="stat-k" href="frame_119.html"><span class="txt">总计现金提现(USDT)</span><span class="stat-help"><span class="ms">help</span></span></a>
+            <div class="stat-v">35,865</div>
+          </div>
+          <div class="stat-cell">
+            <a class="stat-k" href="frame_119.html"><span class="txt u-line">总计USDT提现(USDT)</span><span class="stat-help"><span class="ms">help</span></span></a>
+            <div class="stat-v">35,865</div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">总计提现到投资余额(USDT)</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">总实际投资(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">总转出金额(USDT)</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">总接收转账(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">今日新增投资人数</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">今日新增投资金额(USDT)</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">今日新增有效会员</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"><div class="stat-k"><span class="txt">今日新增二次投资人数</span></div><div class="stat-v">35,865</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell"><div class="stat-k"><span class="txt">今日签到人数</span></div><div class="stat-v">35,865</div></div>
+          <div class="stat-cell"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

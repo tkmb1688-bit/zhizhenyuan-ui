@@ -1,27 +1,41 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>029 独立组件碎片：“合作企业”九宫格占位模板</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 853px; }
-  .partner { position: absolute; left: 17px; top: 302px; width: 356px; }
-  .partner h2 { margin: 0 0 12px; text-align: center; font: 600 17px/24px var(--font-display); color: var(--text-primary); }
-  .grid9 { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 12px; row-gap: 9.5px; }
-  .grid9 i { display: block; height: 62px; border-radius: var(--radius); border: 1px solid var(--border-card);
-             background: repeating-conic-gradient(var(--bg-page-secondary) 0 25%, var(--surface) 0 50%) 0 0 / 12px 12px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>029 独立组件碎片（合作企业九宫格）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .frag-stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 16px; }
+    .partner-module { width: 100%; padding: 20px 16px 22px; }
+    .partner-title { text-align: center; font: 600 16px/22px var(--font-display); color: var(--text-primary); margin: 0 0 14px; }
+    .partner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .slot { aspect-ratio: 112 / 62; border-radius: var(--radius-md); background: var(--bg-page-secondary); border: 1px solid var(--border-outline); display: block; transition: border-color var(--ease-fast); }
+    .slot:hover { border-color: var(--primary); }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <section class="partner">
-    <h2>合作企业</h2>
-    <div class="grid9"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  </section>
-</div>
-<script src="../interaction.js"></script>
+<body data-page-id="029" data-family="master_03">
+  <div class="phone-shell">
+    <!-- 独立组件碎片：仅「合作企业」标题 + 3×3 空图占位格，无状态栏/顶栏；格位可点进对应 Logo 素材节点 -->
+    <div class="frag-stage">
+      <section class="card card-lg partner-module">
+        <h2 class="partner-title">合作企业</h2>
+        <div class="partner-grid">
+        <a class="slot" href="frame_030.html" aria-label="Intel ARC"></a>
+        <a class="slot" href="frame_031.html" aria-label="PowerVR"></a>
+        <a class="slot" href="frame_032.html" aria-label="空白占位"></a>
+        <a class="slot" href="frame_033.html" aria-label="AMD RADEON"></a>
+        <a class="slot" href="frame_034.html" aria-label="NVIDIA"></a>
+        <a class="slot" href="frame_035.html" aria-label="SAMSUNG EXYNOS"></a>
+        <a class="slot" href="frame_036.html" aria-label="SAMSUNG Exynos"></a>
+        <a class="slot" href="frame_038.html" aria-label="MediaTek"></a>
+        <a class="slot" href="frame_039.html" aria-label="Apple"></a>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

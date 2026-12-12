@@ -1,38 +1,100 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>046 知识学堂 - 问题详情页</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 845px; min-height: 0; background: linear-gradient(155deg, var(--surface-tinted) 0%, var(--bg-page) 45%); }
-  .statusbar { height: 42px; }
-  .nav { padding: 8px 16px 0; }
-  .article { padding: 14px 25px 0 26px; color: var(--text-primary); }
-  .article h1 { margin: 0 0 18px; font: 600 20px/28px var(--font-display); color: var(--text-primary); }
-  .article h2 { margin: 0 0 6px; font: 600 15px/21px var(--font-display); color: var(--text-primary); }
-  .article p { margin: 0; font: 400 14px/20px var(--font-body); color: var(--text-primary); }
-  .pic { margin: 18px 0 20px; height: 196px; background: var(--surface-tinted); border: 1px solid var(--border-card); display: flex; align-items: center; justify-content: center; }
-  .pic .ms { font-size: 112px; color: color-mix(in srgb, var(--primary) 25%, transparent); }
-  .pic-tail { margin: 18px 0 0; height: 196px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>046 知识学堂 - 问题/文章详情页</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .detail-top {
+      background: var(--bg-page);
+    }
+    .detail-body {
+      padding: 8px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .detail-title {
+      margin: 0;
+      font: 700 20px/28px var(--font-display);
+      color: var(--text-primary);
+    }
+    .detail-card {
+      padding: 18px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sec-subtitle {
+      margin: 0;
+      font: 700 15px/22px var(--font-display);
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .sec-para {
+      margin: 0;
+      font: 400 14px/23px var(--font-body);
+      color: var(--text-secondary);
+      text-align: justify;
+    }
+    .img-placeholder {
+      width: 100%;
+      height: 176px;
+      border-radius: var(--radius-md);
+      background: var(--surface-tinted);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+    .img-placeholder .ms {
+      font-size: 56px;
+      opacity: 0.42;
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="nav"><a class="back-btn" href="frame_045.html" data-back="frame_045.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-  <div class="article">
-    <h1>安卓系统手机如何下载交易所? 手机如何下载交易所?</h1>
-    <h2>1.一级标题</h2>
-    <p>本公司是一家专注于人工智能技术研发与行业应用落地的创新型科技企业，致力于以先进的 AI 技术推动企业数字化升级与智能化转型。公司聚焦机器学习、深度学习、自然语言处理、计算机视觉、大模型应用及智能数据分析等核心领域，持续构建自主可控的技术能力与产品体系，为不同行业客户提供高效、可靠、可持续的智能化解决方案。</p>
-    <div class="pic"><span class="ms fill">image</span></div>
-    <h2>1.一级标题</h2>
-    <p>本公司是一家专注于人工智能技术研发与行业应用落地的创新型科技企业，致力于以先进的 AI 技术推动企业数字化升级与智能化转型。公司聚焦机器学习、深度学习、自然语言处理、计算机视觉、大模型应用及智能数据分析等核心领域，持续构建自主可控的技术能力与产品体系，为不同行业客户提供高效、可靠、可持续的智能化解决方案。</p>
-    <div class="pic pic-tail"><span class="ms fill">image</span></div>
+<body data-page-id="046" data-family="master_03">
+  <div class="phone-shell">
+    <header class="detail-top">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-left">
+          <a class="back-btn light" href="frame_045.html" data-back="frame_045.html" aria-label="返回">
+            <span class="ms">chevron_left</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="detail-body">
+      <h1 class="detail-title">安卓系统手机如何下载交易所?手机如何下载交易所?</h1>
+
+      <article class="card card-lg detail-card">
+        <h2 class="sec-subtitle">1.一级标题</h2>
+        <p class="sec-para">本公司是一家专注于人工智能技术研发与行业应用落地的创新型科技企业，致力于以先进的 AI 技术推动企业数字化升级与智能化转型。公司聚焦机器学习、深度学习、自然语言处理、计算机视觉、大模型应用及智能数据分析等核心领域，持续构建自主可控的技术能力与产品体系，为不同行业客户提供高效、可靠、可持续的智能化解决方案。</p>
+
+        <div class="img-placeholder" aria-label="教程插图占位">
+          <span class="ms fill">image</span>
+        </div>
+
+        <h2 class="sec-subtitle">1.一级标题</h2>
+        <p class="sec-para">本公司是一家专注于人工智能技术研发与行业应用落地的创新型科技企业，致力于以先进的 AI 技术推动企业数字化升级与智能化转型。公司聚焦机器学习、深度学习、自然语言处理、计算机视觉、大模型应用及智能数据分析等核心领域，持续构建自主可控的技术能力与产品体系，为不同行业客户提供高效、可靠、可持续的智能化解决方案。</p>
+
+        <div class="img-placeholder" aria-label="教程插图占位">
+          <span class="ms fill">image</span>
+        </div>
+      </article>
+    </main>
+
+    <div style="margin-top:auto" class="home-indicator"></div>
   </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

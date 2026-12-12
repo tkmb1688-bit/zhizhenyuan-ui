@@ -1,46 +1,63 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>013 验证密钥页（已填入12位密钥态）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 844px; }
-  .navbar .back-btn { width: 33px; height: 33px; }
-  .verify { position: absolute; left: 24px; top: 109px; width: 341px; height: 406px; padding: 8px 9px 0; }
-  .verify .art { width: 323px; height: 182px; border-radius: var(--radius-md); border: 1px solid var(--border-card); }
-  .verify h2 { margin: 26px 0 0; text-align: center; font: 700 18px/24px var(--font-display); color: var(--text-primary); }
-  .keybox { display: flex; align-items: center; justify-content: center; margin: 13px 16px 0; height: 66px; border-radius: var(--radius-full);
-            background: var(--surface-tinted); font: 700 15px/1 var(--font-body); color: var(--primary); width: 291px; }
-  .keybox.filled { font: 700 26px/1 var(--font-display); color: var(--text-primary); letter-spacing: 0.5px; word-spacing: 6px; }
-  .verify .submit { display: block; margin: 14px 0 0 16px; width: 299px; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
-  .notice { position: absolute; left: 24px; top: 533px; width: 341px; padding: 9px 12px 10px 13px; }
-  .notice p { margin: 0; font: 400 14px/20px var(--font-body); color: var(--text-secondary); letter-spacing: 0.8px; }
-  .notice p + p { margin-top: 7px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>013 验证密钥页（已粘贴/待提交态）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .hero-stage-halo { position: relative; width: 112px; height: 112px; border-radius: var(--radius-full); background: var(--surface-glass-12); border: 1px solid var(--on-primary-15); display: flex; align-items: center; justify-content: center; }
+    .hero-stage-core { width: 76px; height: 76px; border-radius: var(--radius-xl); background: var(--surface-glass-20); border: 1.5px solid var(--on-primary-25); color: var(--text-inverse); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+    .hero-stage-core .ms { font-size: 38px; }
+    .hero-stage-accent { position: absolute; right: 4px; bottom: 4px; width: 34px; height: 34px; border-radius: var(--radius-full); background: var(--color-accent); color: var(--on-accent); border: 2px solid var(--color-primary); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-xs); }
+    .hero-stage-accent .ms { font-size: 18px; }
+    .key-nav { padding: 0 24px; }
+    .key-card { margin: 8px 24px 0; padding: 14px 14px 20px; border-radius: var(--radius-lg); }
+    .key-art { height: 150px; border-radius: var(--radius-md); background: var(--gradient-primary-card); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .key-art::before { content: ""; position: absolute; width: 220px; height: 220px; border-radius: var(--radius-full); background: radial-gradient(circle, var(--surface-glass-20), transparent 70%); }
+    .key-art > * { position: relative; z-index: 1; }
+    .key-card h2 { text-align: center; font: 700 17px/24px var(--font-display); color: var(--text-primary); margin: 16px 0 12px; }
+    .key-slot { display: flex; align-items: center; justify-content: center; gap: 18px; height: 58px; margin: 0 6px; border-radius: var(--radius-full); background: var(--surface-tinted); border: 1px solid var(--border-base); font: 600 20px/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--on-surface-tinted); letter-spacing: 1px; }
+    .key-slot .grp { display: inline-flex; gap: 1px; }
+    .key-slot .grp i { font-style: normal; }
+    .key-card .btn-primary { margin: 12px 6px 0; width: auto; }
+    .notice { margin: 16px 24px 24px; padding: 14px 16px; border-radius: var(--radius-lg); }
+    .notice p { margin: 0; font: 400 13px/21px var(--font-body); color: var(--text-secondary); text-align: justify; }
+    .notice p + p { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-base); }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <a class="left back-btn" href="frame_012.html" data-back="frame_012.html" aria-label="返回"><span class="ms">chevron_left</span></a>
-    <span class="title">验证密钥</span>
+<body data-page-id="013" data-family="master_01">
+  <div class="phone-shell">
+    <div class="status-bar">
+      <span class="tabular">9:41</span>
+      <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+    </div>
+    <div class="nav-bar key-nav">
+      <div class="nav-left"><a class="back-btn" href="frame_012.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+      <div class="nav-title">验证密钥</div>
+    </div>
+
+    <section class="card card-lg key-card">
+      <div class="key-art">
+        <div class="hero-stage-halo">
+          <div class="hero-stage-core"><span class="ms fill">lock</span></div>
+          <span class="hero-stage-accent"><span class="ms fill">shield</span></span>
+        </div>
+      </div>
+      <h2>粘贴或输入您的密钥</h2>
+      <div class="key-slot tabular" aria-label="12位密钥 1234 5678 9012"><span class="grp"><i>1</i><i>2</i><i>3</i><i>4</i></span><span class="grp"><i>5</i><i>6</i><i>7</i><i>8</i></span><span class="grp"><i>9</i><i>0</i><i>1</i><i>2</i></span></div>
+      <a class="btn-primary btn-block" href="frame_014.html" style="display:flex">提交确认</a>
+    </section>
+
+    <section class="card card-lg notice">
+      <p>请先妥善保管密钥到本地再进行下一步!(包括但不限于纸质文件，收藏夹，备忘录，截图到相册等，建议同时保存多份)。</p>
+      <p>密钥是重置登录密码和支付密码的唯一途径，如果密钥遗失，(可到APP的个人中心--资料修改页面使用支付密码查看再次保存)需要您提供账号的相关信息，比如充值记录证明，您的推荐人信息等，并且需要本人身份证文本发送客服审核处理才能恢复账号请勿把密钥告知任何人！</p>
+    </section>
+
+    <div style="margin-top:auto" class="home-indicator"></div>
   </div>
-
-  <section class="card verify">
-    <img class="img art" src="../assets/f012_lock.png" alt="挂锁插画">
-    <h2>粘贴或输入您的密钥</h2>
-    <div class="keybox filled">1234 5678 9012</div>
-    <a class="btn-primary submit" href="frame_014.html">提交确认</a>
-  </section>
-
-  <section class="card notice">
-    <p>请先妥善保管密钥到本地再进行下一步!(包括但不限于纸质文件，收藏夹，备忘录，截图到相册等，建议同时保存多份)。</p>
-    <p>密钥是重置登录密码和支付密码的唯一途径，如果密钥遗失，（可到APP的个人中心--资料修改页面使用支付密码查看再次保存）需要您提供账号的相关信息，比如充值记录证明，您的推荐人信息等，并且需要本人身份证文本发送客服审核处理才能恢复账号请勿把密钥告知任何人!</p>
-  </section>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

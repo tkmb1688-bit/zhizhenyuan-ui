@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>032 独立素材节点：全黑/不可见合作企业 Logo（空白画板）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  /* 独立素材节点：画板只有一枚 Logo，按原图位置居中摆放 */
-  .phone { height: 853px; }
-  .logo { position: absolute; left: 0.0px; top: 0.0px; width: 0.0px; height: 0.0px; border-radius: var(--radius-sm); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>032 独立组件碎片（空白 Logo 占位节点）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .frag-stage { flex: 1; }
+    .frag-stage a { display: block; width: 100%; height: 100%; min-height: 100vh; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <!-- 原图整屏无可见元素，按规范只保留页面底色 -->
-</div>
-<script src="../interaction.js"></script>
+<body data-page-id="032" data-family="master_03">
+  <div class="phone-shell">
+    <!-- 032：原图为纯黑空帧（节点内无可见内容，疑似纯黑矢量 Logo）。保留纯净 --bg-page 画布，点击回合作企业九宫格 029。
+         不添加任何状态栏、顶栏、说明文案或装饰结构，仅保留可点击空画布。 -->
+    <div class="frag-stage"><a href="frame_029.html" aria-label="返回合作企业九宫格"></a></div>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

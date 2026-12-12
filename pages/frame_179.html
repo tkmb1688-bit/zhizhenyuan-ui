@@ -1,82 +1,192 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>179 商品详情页（长图完整版，底部栏非吸底）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { min-height: 844px; }
-  .statusbar { background: var(--surface); }
-  .hero { position: relative; height: 389px; background: var(--surface-muted); }
-  .hero .back-btn { position: absolute; top: 10px; left: 12px; }
-  .info { background: var(--surface); padding: 16px 16px 20px; border-bottom: 1px solid var(--border); border-radius: 0 0 var(--radius-md) var(--radius-md); }
-  .info h1 { margin: 0; font: 600 16px/24px var(--font-display); color: var(--text-primary); }
-  .info .price { margin-top: 10px; font: 700 22px/30px var(--font-display); color: var(--text-price); font-variant-numeric: tabular-nums; }
-  .qty { margin-top: 10px; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-         padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
-  .qty .label { font-weight: 500; color: var(--text-primary); }
-  .stepper { display: flex; align-items: center; gap: 22px; }
-  .stepper button { width: 24px; height: 24px; border-radius: var(--radius-sm); background: var(--bg-page-secondary); color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center; }
-  .stepper button .ms { font-size: 16px; }
-  .stepper [data-step-value] { font: 600 14px/1 var(--font-mono); color: var(--text-primary); min-width: 10px; text-align: center; }
-  .rules { margin-top: 10px; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 16px; }
-  .rules h2 { margin: 0 0 8px; font: 600 16px/24px var(--font-display); color: var(--text-primary); }
-  .rules p { margin: 0 0 6px; font: 500 13px/20px var(--font-body); color: var(--text-secondary); }
-  .rules p:last-child { margin-bottom: 0; }
-  .detail-info { margin-top: 10px; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 16px 16px 20px; }
-  .detail-info h2 { margin: 0 0 8px; font: 600 16px/24px var(--font-display); color: var(--text-primary); }
-  .detail-info p { margin: 0; font: 400 13px/21px var(--font-body); color: var(--text-secondary); }
-  .bar { margin-top: 36px; background: var(--surface); border-top: 1px solid var(--border-bar); padding: 10px 20px 36px; display: flex; align-items: center; gap: 18px; }
-  .bar .side { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--text-secondary); font-size: 10px; line-height: 14px; }
-  .bar .side .ms { font-size: 21px; }
-  .bar .side.is-on .ms { color: var(--error); font-variation-settings: "FILL" 1; }
-  .bar .buy { flex: 1; height: 48px; margin-left: 12px; font: 500 16px/48px var(--font-body); text-align: center; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>179 商品详情（长图完整版）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .top-sb { background: var(--surface-card); }
+    .hero-media {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      background: var(--surface-muted);
+      overflow: hidden;
+    }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-media .float-back {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      z-index: 2;
+    }
+    .pd-block {
+      background: var(--surface-card);
+      padding: 16px;
+      border-bottom: 1px solid var(--border-base);
+    }
+    .pd-block + .pd-block {
+      margin-top: 10px;
+      border-top: 1px solid var(--border-base);
+    }
+    .pd-title {
+      margin: 0;
+      font: 600 16px/24px var(--font-display);
+      color: var(--text-primary);
+    }
+    .pd-price {
+      margin-top: 10px;
+      font: 700 22px/28px var(--font-display);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-gold-on-white);
+    }
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+    }
+    .qty-label { font: 500 14px/20px var(--font-body); color: var(--text-primary); }
+    .stepper { display: inline-flex; align-items: center; gap: 14px; }
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-xs);
+      background: var(--bg-page-secondary);
+      border: 1px solid var(--border-outline);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn .ms { font-size: 16px; }
+    .step-val {
+      min-width: 18px;
+      text-align: center;
+      font: 600 14px/20px var(--font-mono);
+      color: var(--text-primary);
+    }
+    .sec-title {
+      margin: 0 0 8px;
+      font: 600 15px/22px var(--font-display);
+      color: var(--text-primary);
+    }
+    .rule-list {
+      display: flex;
+      flex-direction: column;
+      font: 400 13px/20px var(--font-body);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .rule-list > div {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border-base);
+    }
+    .rule-list > div:first-child { padding-top: 0; }
+    .rule-list > div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .info-text {
+      margin: 0;
+      font: 400 13px/21px var(--font-body);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .flow-spacer { height: 24px; }
+    /* 179 原图特征：文末非吸底操作栏（随文档流置底） */
+    .flow-cta {
+      margin-top: auto;
+      background: var(--surface-card);
+      border-top: 1px solid var(--border-bar);
+      padding: 10px 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .cta-tool {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--text-secondary);
+      font-size: 11px;
+      line-height: 14px;
+      flex-shrink: 0;
+    }
+    .cta-tool .ms { font-size: 21px; }
+    .cta-tool.is-on { color: var(--error); }
+    .cta-tool.is-on .ms { font-variation-settings: "FILL" 1; }
+    .flow-cta .btn-primary { flex: 1; height: 44px; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-
-  <div class="hero">
-    <img class="img-cover" src="../assets/f180_product.png" alt="商品主图">
-    <a class="back-btn" href="frame_176.html" data-back="frame_176.html" aria-label="返回"><span class="ms">chevron_left</span></a>
-  </div>
-
-  <section class="info">
-    <h1>荣耀X50 智能手机5G 全球首款瑞士SGS整机五星抗跌耐摔</h1>
-    <div class="price">268 USDT</div>
-  </section>
-
-  <section class="qty">
-    <span class="label">购买/兑换数量</span>
-    <div class="stepper" data-stepper>
-      <button type="button" data-step="-1" aria-label="减少"><span class="ms">remove</span></button>
-      <span data-step-value>1</span>
-      <button type="button" data-step="1" aria-label="增加"><span class="ms">add</span></button>
+<body data-page-id="179" data-family="master_12">
+  <div class="phone-shell">
+    <div class="status-bar top-sb">
+      <span>9:41</span>
+      <span class="icons">
+        <span class="ms">signal_cellular_alt</span>
+        <span class="ms">wifi</span>
+        <span class="ms">battery_full</span>
+      </span>
     </div>
-  </section>
 
-  <section class="rules">
-    <h2>兑换规则</h2>
-    <p>1. 平台正式会员均可参与积分兑换商品活动</p>
-    <p>2.兑换订单的审核结果或者物流信息请在约定时间后关注积分页面的兑换记录</p>
-    <p>3.兑换订单24小时内完成审核，兑换失败会显示原因</p>
-    <p>4.发货时间为5个工作日内，节假日顺延，请耐心等待物流信息更新</p>
-  </section>
+    <div class="hero-media">
+      <img src="../assets/crops/f179_product.png" alt="商品图">
+      <button type="button" class="back-btn float-back" data-back="frame_176.html" aria-label="返回">
+        <span class="ms">chevron_left</span>
+      </button>
+    </div>
 
-  <section class="detail-info">
-    <h2>商品信息</h2>
-    <p>当天投资，周期结束返息，周期结束返本（例如在本月1日成功投资，一个周期10天，则在本月11日获得周期内的所有收益)在周期结束时，系统将周期内的所有收益和项目本金一同返还到您的会员帐号中;</p>
-  </section>
+    <section class="pd-block">
+      <h1 class="pd-title">荣耀X50 智能手机5G 全球首款瑞士SGS整机五星抗跌耐摔</h1>
+      <div class="pd-price tabular">268 USDT</div>
+    </section>
 
-  <div class="bar">
-    <button type="button" class="side" data-toggle><span class="ms">favorite</span>收藏</button>
-    <a class="side" href="frame_187.html"><span class="ms">shopping_cart</span>加购物车</a>
-    <a class="btn-primary buy" href="frame_182.html">立即购买</a>
+    <section class="pd-block qty-row">
+      <span class="qty-label">购买/兑换数量</span>
+      <div class="stepper" data-stepper>
+        <button type="button" class="step-btn" data-step="-1" aria-label="减少数量">
+          <span class="ms">remove</span>
+        </button>
+        <span class="step-val tabular" data-step-value>1</span>
+        <button type="button" class="step-btn" data-step="1" aria-label="增加数量">
+          <span class="ms">add</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="pd-block">
+      <h2 class="sec-title">兑换规则</h2>
+      <div class="rule-list">
+        <div>1. 平台正式会员均可参与积分兑换商品活动</div>
+        <div>2.兑换订单的审核结果或者物流信息请在约定时间后关注积分页面的兑换记录</div>
+        <div>3.兑换订单24小时内完成审核，兑换失败会显示原因</div>
+        <div>4.发货时间为5个工作日内，节假日顺延，请耐心等待物流信息更新</div>
+      </div>
+    </section>
+
+    <!-- 合并 p2 续屏：商品信息 -->
+    <section class="pd-block">
+      <h2 class="sec-title">商品信息</h2>
+      <p class="info-text">当天投资，周期结束返息，周期结束返本（例如在本月1日成功投资，一个周期10天，则在本月11日获得周期内的所有收益)在周期结束时，系统将周期内的所有收益和项目本金一同返还到您的会员帐号中;</p>
+    </section>
+
+    <div class="flow-spacer"></div>
+
+    <!-- 179 原图底部操作栏位于文档流底端（非吸底固定） -->
+    <footer class="flow-cta">
+      <button type="button" class="cta-tool" data-toggle>
+        <span class="ms">favorite_border</span>
+        <span>收藏</span>
+      </button>
+      <a class="cta-tool" href="frame_187.html">
+        <span class="ms">shopping_cart</span>
+        <span>加购物车</span>
+      </a>
+      <a class="btn-primary" href="frame_182.html">立即购买</a>
+    </footer>
   </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

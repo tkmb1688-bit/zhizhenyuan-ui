@@ -1,141 +1,626 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>214 VIP 会员等级制度总览页</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .navbar { height: 44px; margin-top: 2px; }
-  .navbar .title { font-size: 16px; }
-  .navbar .left { left: 14px; }
-  .list { padding-top: 6px; }
-  .lv { margin-bottom: 26px; }
-  .lvh { margin: 0; height: 40px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 600 18px/24px var(--font-display); color: var(--text-primary); }
-  .lvh img { width: 15px; height: 20px; }
-  .lvc { margin: 9px 18px 0; padding: 12px 12px 13px; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
-  .hd { display: flex; justify-content: space-between; align-items: center; height: 22px; padding: 0 13px; margin-bottom: 13px; }
-  .hd h3 { margin: 0; font: 600 16px/22px var(--font-display); color: var(--on-primary); }
-  .hd span { font: 400 12px/16px var(--font-body); color: var(--on-primary-80); }
-  .hd2 { margin-top: 25px; margin-bottom: 14px; }
-  .row { height: 33px; margin-bottom: 9px; border-radius: var(--radius-full); background: var(--surface-glass-15); display: flex; align-items: center; padding: 0 12px 0 2px; }
-  .row .no { width: 25px; height: 25px; margin-left: 1px; border-radius: var(--radius-full); background: var(--surface-glass-20); color: var(--accent); font: 500 14px/25px var(--font-body); text-align: center; }
-  .row .k { margin-left: 8px; font: 400 14px/20px var(--font-body); color: var(--on-primary-90); display: inline-flex; align-items: center; gap: 4px; }
-  .v { margin-left: auto; font: 500 14px/20px var(--font-body); color: var(--accent-soft); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
-  .q { display: inline-flex; color: var(--on-primary-70); }
-  .q .ms { font-size: 15px; }
-  .cond { height: 40px; margin-bottom: 10px; border-radius: var(--radius-full); background: var(--surface-glass-15); display: flex; align-items: center; padding: 0 12px 0 2px; }
-  .cond:last-child { margin-bottom: 0; }
-  .cond .cl { height: 34px; padding: 0 8px 0 11px; border-radius: var(--radius-full); background: var(--surface-glass-20); display: inline-flex; align-items: center; gap: 4px; font: 400 14px/20px var(--font-body); color: var(--on-primary-90); }
-  .st { height: 17px; padding: 0 5px; border-radius: var(--radius-full); font: 500 10px/17px var(--font-body); }
-  .st.ok { background: var(--surface-tinted); color: var(--primary); }
-  .st.no-ok { background: var(--on-primary-25); color: var(--on-primary); }
-  .lv:last-child { margin-bottom: 18px; }
-  .note { margin-top: 0; border: 1px solid var(--border-card); border-bottom: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--surface);
-          padding: 25px 25px 24px 26px; font: 400 13.5px/19px var(--font-body); color: var(--text-secondary); }
-  .note p { margin: 0; }
-  .note .t { margin-bottom: 38px; }
-  .note .p1 { margin-bottom: 4px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>214 VIP会员等级制度</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .top-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-bar);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .vip-rules-wrap {
+      padding: 16px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .tier-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tier-heading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font: 700 17px/24px var(--font-display);
+      color: var(--primary);
+    }
+    .tier-heading .wing {
+      color: var(--text-gold-on-white);
+      font-size: 16px;
+    }
+    .tier-card {
+      padding: 15px 14px 16px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tier-card > div + div {
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-base);
+    }
+    .tier-subhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .tier-subhead h2 {
+      margin: 0;
+      font: 600 14px/20px var(--font-display);
+      color: var(--text-primary);
+    }
+    .tier-subhead span {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .tier-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .tier-pill-row {
+      padding: 9px 12px;
+      border-radius: var(--radius-full);
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tier-pill-l {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+    .row-num {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--radius-full);
+      background: var(--surface-tinted);
+      color: var(--primary);
+      font: 700 11px/1 var(--font-mono);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cond-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .cond-tag {
+      padding: 1px 7px;
+      border-radius: var(--radius-full);
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 16px;
+    }
+    .cond-tag.is-done {
+      background: var(--surface-tinted);
+      color: var(--color-primary);
+      border: 1px solid var(--color-primary);
+    }
+    .cond-tag.is-unmet {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-base);
+    }
+    .tier-pill-r {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font: 600 12px/18px var(--font-mono);
+      color: var(--color-primary);
+      text-align: right;
+    }
+    .tier-pill-r.is-rate {
+      color: var(--text-gold-on-white);
+      font-weight: 700;
+    }
+    .help-ic {
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+    }
+    .help-ic .ms { font-size: 14px; }
+    .tier-pill-r .help-ic { color: var(--primary); }
+
+    .notice-card {
+      padding: 16px 14px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-outline);
+      border-radius: var(--radius-lg);
+      font-size: 12.5px;
+      line-height: 21px;
+      color: var(--text-secondary);
+    }
+    .notice-title {
+      font: 600 14px/20px var(--font-display);
+      color: var(--text-primary);
+      margin: 0 0 14px;
+    }
+    .notice-card p { margin: 0 0 8px; }
+    .notice-card p:last-child { margin-bottom: 0; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <div class="left"><a class="back-btn" href="frame_206.html" data-back="frame_206.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-    <div class="title">VIP会员等级制度</div>
+<body data-page-id="214" data-family="master_14">
+  <div class="phone-shell">
+    <div class="top-header">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span class="icons">
+          <span class="ms">signal_cellular_alt</span>
+          <span class="ms">wifi</span>
+          <span class="ms">battery_full</span>
+        </span>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-left">
+          <button type="button" class="back-btn" data-back="frame_211.html" aria-label="返回">
+            <span class="ms">chevron_left</span>
+          </button>
+        </div>
+        <div class="nav-title">VIP会员等级制度</div>
+      </div>
+    </div>
+
+    <main class="vip-rules-wrap">
+      <!-- VIP 0等级制度（逐字保留原图无空格排版） -->
+      <section class="tier-block">
+        <a class="tier-heading" href="frame_206.html">
+          <span class="ms fill wing">auto_awesome</span>
+          <span>VIP 0等级制度</span>
+          <span class="ms fill wing">auto_awesome</span>
+        </a>
+        <div class="tier-card">
+          <div>
+            <div class="tier-subhead">
+              <h2>奖励制度</h2>
+              <span>奖励到提现余额</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">1</span>
+                  <span>叠加利率</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="叠加利率说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r tabular">-</span>
+              </div>
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">2</span>
+                  <span>转盘抽奖</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="转盘抽奖说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r tabular">-</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="tier-subhead">
+              <h2>升级条件</h2>
+              <span>全部满足才可升级</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="cond-label">条件1</span>
+                  <span class="cond-tag is-done">已达成</span>
+                </span>
+                <span class="tier-pill-r">注册实名即可成为新星会员</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIP 1 等级制度 -->
+      <section class="tier-block">
+        <a class="tier-heading" href="frame_207.html">
+          <span class="ms fill wing">auto_awesome</span>
+          <span>VIP 1 等级制度</span>
+          <span class="ms fill wing">auto_awesome</span>
+        </a>
+        <div class="tier-card">
+          <div>
+            <div class="tier-subhead">
+              <h2>奖励制度</h2>
+              <span>奖励到提现余额</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">1</span>
+                  <span>叠加利率</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="叠加利率说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r is-rate tabular">0.05%</span>
+              </div>
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">2</span>
+                  <span>转盘抽奖</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="转盘抽奖说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r tabular">1次</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="tier-subhead">
+              <h2>升级条件</h2>
+              <span>全部满足才可升级</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="cond-label">条件1</span>
+                  <span class="cond-tag is-done">已达成</span>
+                </span>
+                <span class="tier-pill-r tabular">累积投资达到 10000 USDT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIP 2 等级制度 -->
+      <section class="tier-block">
+        <a class="tier-heading" href="frame_208.html">
+          <span class="ms fill wing">auto_awesome</span>
+          <span>VIP 2 等级制度</span>
+          <span class="ms fill wing">auto_awesome</span>
+        </a>
+        <div class="tier-card">
+          <div>
+            <div class="tier-subhead">
+              <h2>奖励制度</h2>
+              <span>奖励到提现余额</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">1</span>
+                  <span>叠加利率</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="叠加利率说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r is-rate tabular">0.1%</span>
+              </div>
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">2</span>
+                  <span>转盘抽奖</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="转盘抽奖说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r tabular">2次</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="tier-subhead">
+              <h2>升级条件</h2>
+              <span>全部满足才可升级</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="cond-label">条件1</span>
+                  <span class="cond-tag is-done">已达成</span>
+                </span>
+                <span class="tier-pill-r tabular">累积投资达到 50000 USDT</span>
+              </div>
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="cond-label">条件2</span>
+                  <span class="cond-tag is-unmet">未达成</span>
+                </span>
+                <span class="tier-pill-r tabular">
+                  <span>直推VIP会员 3 人</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="直推VIP会员说明"><span class="ms">help</span></button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIP 3 等级制度 -->
+      <section class="tier-block">
+        <a class="tier-heading" href="frame_209.html">
+          <span class="ms fill wing">auto_awesome</span>
+          <span>VIP 3 等级制度</span>
+          <span class="ms fill wing">auto_awesome</span>
+        </a>
+        <div class="tier-card">
+          <div>
+            <div class="tier-subhead">
+              <h2>奖励制度</h2>
+              <span>奖励到提现余额</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">1</span>
+                  <span>叠加利率</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="叠加利率说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r is-rate tabular">0.15%</span>
+              </div>
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">2</span>
+                  <span>转盘抽奖</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="转盘抽奖说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r tabular">3次</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="tier-subhead">
+              <h2>升级条件</h2>
+              <span>全部满足才可升级</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="cond-label">条件1</span>
+                  <span class="cond-tag is-done">已达成</span>
+                </span>
+                <span class="tier-pill-r tabular">累积投资达到 200000 USDT</span>
+              </div>
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="cond-label">条件2</span>
+                  <span class="cond-tag is-unmet">未达成</span>
+                </span>
+                <span class="tier-pill-r tabular">
+                  <span>直推VIP会员 5 人</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="直推VIP会员说明"><span class="ms">help</span></button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIP 4 等级制度 -->
+      <section class="tier-block">
+        <a class="tier-heading" href="frame_210.html">
+          <span class="ms fill wing">auto_awesome</span>
+          <span>VIP 4 等级制度</span>
+          <span class="ms fill wing">auto_awesome</span>
+        </a>
+        <div class="tier-card">
+          <div>
+            <div class="tier-subhead">
+              <h2>奖励制度</h2>
+              <span>奖励到提现余额</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">1</span>
+                  <span>叠加利率</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="叠加利率说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r is-rate tabular">0.2%</span>
+              </div>
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">2</span>
+                  <span>转盘抽奖</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="转盘抽奖说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r tabular">4次</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="tier-subhead">
+              <h2>升级条件</h2>
+              <span>全部满足才可升级</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="cond-label">条件1</span>
+                  <span class="cond-tag is-done">已达成</span>
+                </span>
+                <span class="tier-pill-r tabular">累积投资达到 500000 USDT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIP 5 等级制度（逐字保留 1,000,000 $） -->
+      <section class="tier-block">
+        <a class="tier-heading" href="frame_211.html">
+          <span class="ms fill wing">auto_awesome</span>
+          <span>VIP 5 等级制度</span>
+          <span class="ms fill wing">auto_awesome</span>
+        </a>
+        <div class="tier-card">
+          <div>
+            <div class="tier-subhead">
+              <h2>奖励制度</h2>
+              <span>奖励到提现余额</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">1</span>
+                  <span>叠加利率</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="叠加利率说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r is-rate tabular">0.25%</span>
+              </div>
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">2</span>
+                  <span>转盘抽奖</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="转盘抽奖说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r tabular">5次</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="tier-subhead">
+              <h2>升级条件</h2>
+              <span>全部满足才可升级</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="cond-label">条件1</span>
+                  <span class="cond-tag is-done">已达成</span>
+                </span>
+                <span class="tier-pill-r tabular">累积投资达到 1,000,000 $</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIP 6 等级制度 -->
+      <section class="tier-block">
+        <a class="tier-heading" href="frame_212.html">
+          <span class="ms fill wing">auto_awesome</span>
+          <span>VIP 6 等级制度</span>
+          <span class="ms fill wing">auto_awesome</span>
+        </a>
+        <div class="tier-card">
+          <div>
+            <div class="tier-subhead">
+              <h2>奖励制度</h2>
+              <span>奖励到提现余额</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">1</span>
+                  <span>叠加利率</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="叠加利率说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r is-rate tabular">0.3%</span>
+              </div>
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">2</span>
+                  <span>转盘抽奖</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="转盘抽奖说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r tabular">6次</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="tier-subhead">
+              <h2>升级条件</h2>
+              <span>全部满足才可升级</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="cond-label">条件1</span>
+                  <span class="cond-tag is-done">已达成</span>
+                </span>
+                <span class="tier-pill-r tabular">累积投资达到 2000000 USDT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIP 7 等级制度（逐字保留 3,000,000 USDT） -->
+      <section class="tier-block">
+        <a class="tier-heading" href="frame_213.html">
+          <span class="ms fill wing">auto_awesome</span>
+          <span>VIP 7 等级制度</span>
+          <span class="ms fill wing">auto_awesome</span>
+        </a>
+        <div class="tier-card">
+          <div>
+            <div class="tier-subhead">
+              <h2>奖励制度</h2>
+              <span>奖励到提现余额</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">1</span>
+                  <span>叠加利率</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="叠加利率说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r is-rate tabular">0.35%</span>
+              </div>
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="row-num">2</span>
+                  <span>转盘抽奖</span>
+                  <button type="button" class="help-ic" data-open="rate-help" aria-label="转盘抽奖说明"><span class="ms">help</span></button>
+                </span>
+                <span class="tier-pill-r tabular">7次</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="tier-subhead">
+              <h2>升级条件</h2>
+              <span>全部满足才可升级</span>
+            </div>
+            <div class="tier-rows">
+              <div class="tier-pill-row">
+                <span class="tier-pill-l">
+                  <span class="cond-label">条件1</span>
+                  <span class="cond-tag is-done">已达成</span>
+                </span>
+                <span class="tier-pill-r tabular">累积投资达到 3,000,000 USDT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 底部规则说明卡片（逐字保留原文，含 元 / 星锐会员 / 0.03%） -->
+      <section class="notice-card">
+        <div class="notice-title">注意：</div>
+        <p>1. VIP2和VIP3多一个升级条件</p>
+        <p>2. 叠加利率即在项目固定利率的基础上额外增加对应的利率，并且是要成为VIP1及以上会员之后再投资的项目才享有对应的叠加利率（普通会员投资A项目10000元，日基础利率0.6%，日基础收益为60元，如果星锐会员投资同一项目，假设对应等级的叠加利率为0.03%，那么此时的日利率为0.63%，日收益将达到63元，以此类推）</p>
+      </section>
+    </main>
+
+    <div class="home-indicator"></div>
+
+    <div id="rate-help" class="overlay" data-modal hidden role="dialog" aria-modal="true">
+      <div class="modal">
+        <div class="t-title" style="margin-bottom:8px">等级制度说明</div>
+        <p class="t-body text-secondary" style="margin:0 0 16px">叠加利率即在项目固定利率的基础上额外增加对应的利率，并且是要成为VIP1及以上会员之后再投资的项目才享有对应的叠加利率。</p>
+        <button type="button" class="btn-primary btn-block" data-close>我知道了</button>
+      </div>
+    </div>
   </div>
-  <div class="list">
-  <section class="lv">
-   <h2 class="lvh"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADMklEQVR42n2VX0wcVRTGf+feARdYHNC2LMuiHSxiV6oGqZa0tompKY3tQ9U2+uaLxjeTpiEmaqJvxsQXn3zqa/XBP4maxliTaiRNbVYLKKEE20BbKEu3KAsUurtz+zCz7OwMcJKbzNzM+c53vvPljFDfiRdCJIypfpd1vvFzrQiAMV5C+RhTuasqWJ1nhZExLs++8kJPclt/xnUNf/z29adzo5n3UNogakNWChSI9o5fxS1p1RCPk971NKlH0gOqscnglltb/6gqyqIAzatnPhlbXlrAWDHanC7slPNFpZ2NgBAwASBt8eGWQ4uTEyMs5eeJ282Y1cKJqD5hjcqCWhZdvfvM3v4TZKcn+XPwHBOjGWL1jRgk7+mjItMKiO0zKRSZnbluRIk8/+IRWlIO5384w/zcLO+Pfts50PDkpjZQa0Ai/Dc7o/4a/Jk7uSztO9L0HTyG65YYiKXvoSwqrIL6KED5YouA1rByl8uD5yRz/kdWlvO0Ow5OVzfEG31zBgDKeX5oYq2e2CKoeKM83Jo02ZtTjA9fQrRFbayOufncM/fu5L5Ca59V2XMV0IqzlaYjvcs9+ua7JB7dQXbqKhd/+Z7hi7+X8rM3j6G0XzAosglppBQUSywn7Z7r4yMUCwW2tnfQ/8Y7HH/7pE489oRZ19Fr7Sk0D7Su3eev/Htrav62FRN3/7ZUB7V19dhbEiTbtzM9c+OjfPbWxx6AihhSsHuraRoDNbXs3L3H7D/6OqnObpQoJseG+Ob059weGxWsmmoLCAhNu4OtVjvWsmhKtpnunudIbn+cK8MZhi78WsPiYhGtw2tERddIjYXT/ZTpPfASDyVSrN5dYvraBLnsDBgxaH9GgX0lNO0JqC/gusTe+sA5UMhe7Tt8nAb7Qe97A26pRG56igs/fcelv8dOrY5f/gzl2cAHim5Fq/dgf09Lw9l9L7/G1jYHEcH4iKVikRvj/3D2y9NMjgwJrovQ3BfSKKCTMaAVdS2JVdu2a7XydRFDoeCysPD/wspc1qZYRGje6/E2bB4SGoSprmlV5hd1a2SfyzrPZSk22zHRv4lsRDW8/EP7pgwgYSpRHe4DiRMXR2gujFAAAAAASUVORK5CYII=" alt="">VIP 0等级制度<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADI0lEQVR42pVUS0hUYRT+zn/v3EnnoeYrMx3QkYasnAwVJaOmgrCHFQghEQXSxogWEa2CaNHCRW2qVe1a9KJNZGSbIBQx0swMR7MZpzQflY3Ow3Hm/i3uHe+9MxZ14PD/3POfc893zncOIcMJo3D8v3CIIJbiTKqNK0oEMKZ8TsiajWDwYZqzXtVvnEOwZqGh+QxvOXedFzi3cpDOrlPRGJprB1fuxWWbee0OD4ILITDRpDiSqjoELD0bVTkgZOWiyOGCtMaCeDyGaHghpMBiaiAtCbYSPWkgUh8CJbs97kx7NqLLwNTEGDwdZx1gDGDCCnQtkKFmumAQkLWneTIei8I/OgDvYA/mHg/PtV29wxuPnuJCpkXzIYKoYdWXigOMMHipfcZWUPw2J7egusZzGJXbG/BjdgrTkz4kYjE1c6XrRmhJZQxgDDwShmAxP3S56+Fy10LmHGNDfai43LoWsWUNIgiiRqGU7nEAxGCTbNdc7jow0Yz3vS/R86rz5vzdGz8hiDr+EUSlTDyd3JyDWazIX1+Kma8+vHx8B4HxEWRabe32Mqc96PedRCIBMCUBAVJhChF18UhAMBpqWo4sFjc0teDQ6fPYUr8b0fm5qsC49wricbVGqcXmuovMYVtX5N3b3FrhbtwPs8UKEGHK58X7N93g0SWlnqqPkdmkdkyWYXOUx5qOt5kq6zyQMjIgJ+Lw9nfj2b3bmP8SUJxIY49oBEOALMPqcL7dc6TVtKlmJ0TJhOnAJ/R0PsBwOFEbHBvtSw2iBEpCS8IyScjLL9xmMknoef4IH/t74R8ZIkSXdPNMaQuDYNtmZLYkIb/EwTdWbceGchey84oQWfyFgdddeNf9ihAJKzxLETHJZPut/tyS+xfnGg+0oNRVBdEspe25z2Mfngb9EwdXZl3XJYK9GjmOMr7v2AlU1u2CpM4QEYEYw8LPWfR1PcHrF09DoW9TVsiyOgGp1c2ugbnU2bHWLFwQRFE3uwzhxQV8D/hJ4Qv9ddkSsmu0Qf2H3fwn0XhEpHvI0/1odfYnE0jnkf4k/lcw+kNc9S9GqqdktcobzvEbCCkOsSW6QCoAAAAASUVORK5CYII=" alt=""></h2>
-   <div class="lvc card-hero">
-    <div class="hd"><h3>奖励制度</h3><span>奖励到提现余额</span></div>
-    <div class="row"><span class="no">1</span><span class="k">叠加利率<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">-</span></div>
-    <div class="row"><span class="no">2</span><span class="k">转盘抽奖<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">-</span></div>
-    <div class="hd hd2"><h3>升级条件</h3><span>全部满足才可升级</span></div>
-    <div class="cond"><span class="cl">条件1<span class="st ok">已达成</span></span><span class="v">注册实名即可成为新星会员</span></div>
-   </div>
-  </section>
-  <section class="lv">
-   <h2 class="lvh"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADMklEQVR42n2VX0wcVRTGf+feARdYHNC2LMuiHSxiV6oGqZa0tompKY3tQ9U2+uaLxjeTpiEmaqJvxsQXn3zqa/XBP4maxliTaiRNbVYLKKEE20BbKEu3KAsUurtz+zCz7OwMcJKbzNzM+c53vvPljFDfiRdCJIypfpd1vvFzrQiAMV5C+RhTuasqWJ1nhZExLs++8kJPclt/xnUNf/z29adzo5n3UNogakNWChSI9o5fxS1p1RCPk971NKlH0gOqscnglltb/6gqyqIAzatnPhlbXlrAWDHanC7slPNFpZ2NgBAwASBt8eGWQ4uTEyMs5eeJ282Y1cKJqD5hjcqCWhZdvfvM3v4TZKcn+XPwHBOjGWL1jRgk7+mjItMKiO0zKRSZnbluRIk8/+IRWlIO5384w/zcLO+Pfts50PDkpjZQa0Ai/Dc7o/4a/Jk7uSztO9L0HTyG65YYiKXvoSwqrIL6KED5YouA1rByl8uD5yRz/kdWlvO0Ow5OVzfEG31zBgDKeX5oYq2e2CKoeKM83Jo02ZtTjA9fQrRFbayOufncM/fu5L5Ca59V2XMV0IqzlaYjvcs9+ua7JB7dQXbqKhd/+Z7hi7+X8rM3j6G0XzAosglppBQUSywn7Z7r4yMUCwW2tnfQ/8Y7HH/7pE489oRZ19Fr7Sk0D7Su3eev/Htrav62FRN3/7ZUB7V19dhbEiTbtzM9c+OjfPbWxx6AihhSsHuraRoDNbXs3L3H7D/6OqnObpQoJseG+Ob059weGxWsmmoLCAhNu4OtVjvWsmhKtpnunudIbn+cK8MZhi78WsPiYhGtw2tERddIjYXT/ZTpPfASDyVSrN5dYvraBLnsDBgxaH9GgX0lNO0JqC/gusTe+sA5UMhe7Tt8nAb7Qe97A26pRG56igs/fcelv8dOrY5f/gzl2cAHim5Fq/dgf09Lw9l9L7/G1jYHEcH4iKVikRvj/3D2y9NMjgwJrovQ3BfSKKCTMaAVdS2JVdu2a7XydRFDoeCysPD/wspc1qZYRGje6/E2bB4SGoSprmlV5hd1a2SfyzrPZSk22zHRv4lsRDW8/EP7pgwgYSpRHe4DiRMXR2gujFAAAAAASUVORK5CYII=" alt="">VIP 1 等级制度<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADI0lEQVR42pVUS0hUYRT+zn/v3EnnoeYrMx3QkYasnAwVJaOmgrCHFQghEQXSxogWEa2CaNHCRW2qVe1a9KJNZGSbIBQx0swMR7MZpzQflY3Ow3Hm/i3uHe+9MxZ14PD/3POfc893zncOIcMJo3D8v3CIIJbiTKqNK0oEMKZ8TsiajWDwYZqzXtVvnEOwZqGh+QxvOXedFzi3cpDOrlPRGJprB1fuxWWbee0OD4ILITDRpDiSqjoELD0bVTkgZOWiyOGCtMaCeDyGaHghpMBiaiAtCbYSPWkgUh8CJbs97kx7NqLLwNTEGDwdZx1gDGDCCnQtkKFmumAQkLWneTIei8I/OgDvYA/mHg/PtV29wxuPnuJCpkXzIYKoYdWXigOMMHipfcZWUPw2J7egusZzGJXbG/BjdgrTkz4kYjE1c6XrRmhJZQxgDDwShmAxP3S56+Fy10LmHGNDfai43LoWsWUNIgiiRqGU7nEAxGCTbNdc7jow0Yz3vS/R86rz5vzdGz8hiDr+EUSlTDyd3JyDWazIX1+Kma8+vHx8B4HxEWRabe32Mqc96PedRCIBMCUBAVJhChF18UhAMBpqWo4sFjc0teDQ6fPYUr8b0fm5qsC49wricbVGqcXmuovMYVtX5N3b3FrhbtwPs8UKEGHK58X7N93g0SWlnqqPkdmkdkyWYXOUx5qOt5kq6zyQMjIgJ+Lw9nfj2b3bmP8SUJxIY49oBEOALMPqcL7dc6TVtKlmJ0TJhOnAJ/R0PsBwOFEbHBvtSw2iBEpCS8IyScjLL9xmMknoef4IH/t74R8ZIkSXdPNMaQuDYNtmZLYkIb/EwTdWbceGchey84oQWfyFgdddeNf9ihAJKzxLETHJZPut/tyS+xfnGg+0oNRVBdEspe25z2Mfngb9EwdXZl3XJYK9GjmOMr7v2AlU1u2CpM4QEYEYw8LPWfR1PcHrF09DoW9TVsiyOgGp1c2ugbnU2bHWLFwQRFE3uwzhxQV8D/hJ4Qv9ddkSsmu0Qf2H3fwn0XhEpHvI0/1odfYnE0jnkf4k/lcw+kNc9S9GqqdktcobzvEbCCkOsSW6QCoAAAAASUVORK5CYII=" alt=""></h2>
-   <div class="lvc card-hero">
-    <div class="hd"><h3>奖励制度</h3><span>奖励到提现余额</span></div>
-    <div class="row"><span class="no">1</span><span class="k">叠加利率<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">0.05%</span></div>
-    <div class="row"><span class="no">2</span><span class="k">转盘抽奖<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">1次</span></div>
-    <div class="hd hd2"><h3>升级条件</h3><span>全部满足才可升级</span></div>
-    <div class="cond"><span class="cl">条件1<span class="st ok">已达成</span></span><span class="v">累积投资达到 10000 USDT</span></div>
-   </div>
-  </section>
-  <section class="lv">
-   <h2 class="lvh"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADMklEQVR42n2VX0wcVRTGf+feARdYHNC2LMuiHSxiV6oGqZa0tompKY3tQ9U2+uaLxjeTpiEmaqJvxsQXn3zqa/XBP4maxliTaiRNbVYLKKEE20BbKEu3KAsUurtz+zCz7OwMcJKbzNzM+c53vvPljFDfiRdCJIypfpd1vvFzrQiAMV5C+RhTuasqWJ1nhZExLs++8kJPclt/xnUNf/z29adzo5n3UNogakNWChSI9o5fxS1p1RCPk971NKlH0gOqscnglltb/6gqyqIAzatnPhlbXlrAWDHanC7slPNFpZ2NgBAwASBt8eGWQ4uTEyMs5eeJ282Y1cKJqD5hjcqCWhZdvfvM3v4TZKcn+XPwHBOjGWL1jRgk7+mjItMKiO0zKRSZnbluRIk8/+IRWlIO5384w/zcLO+Pfts50PDkpjZQa0Ai/Dc7o/4a/Jk7uSztO9L0HTyG65YYiKXvoSwqrIL6KED5YouA1rByl8uD5yRz/kdWlvO0Ow5OVzfEG31zBgDKeX5oYq2e2CKoeKM83Jo02ZtTjA9fQrRFbayOufncM/fu5L5Ca59V2XMV0IqzlaYjvcs9+ua7JB7dQXbqKhd/+Z7hi7+X8rM3j6G0XzAosglppBQUSywn7Z7r4yMUCwW2tnfQ/8Y7HH/7pE489oRZ19Fr7Sk0D7Su3eev/Htrav62FRN3/7ZUB7V19dhbEiTbtzM9c+OjfPbWxx6AihhSsHuraRoDNbXs3L3H7D/6OqnObpQoJseG+Ob059weGxWsmmoLCAhNu4OtVjvWsmhKtpnunudIbn+cK8MZhi78WsPiYhGtw2tERddIjYXT/ZTpPfASDyVSrN5dYvraBLnsDBgxaH9GgX0lNO0JqC/gusTe+sA5UMhe7Tt8nAb7Qe97A26pRG56igs/fcelv8dOrY5f/gzl2cAHim5Fq/dgf09Lw9l9L7/G1jYHEcH4iKVikRvj/3D2y9NMjgwJrovQ3BfSKKCTMaAVdS2JVdu2a7XydRFDoeCysPD/wspc1qZYRGje6/E2bB4SGoSprmlV5hd1a2SfyzrPZSk22zHRv4lsRDW8/EP7pgwgYSpRHe4DiRMXR2gujFAAAAAASUVORK5CYII=" alt="">VIP 2 等级制度<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADI0lEQVR42pVUS0hUYRT+zn/v3EnnoeYrMx3QkYasnAwVJaOmgrCHFQghEQXSxogWEa2CaNHCRW2qVe1a9KJNZGSbIBQx0swMR7MZpzQflY3Ow3Hm/i3uHe+9MxZ14PD/3POfc893zncOIcMJo3D8v3CIIJbiTKqNK0oEMKZ8TsiajWDwYZqzXtVvnEOwZqGh+QxvOXedFzi3cpDOrlPRGJprB1fuxWWbee0OD4ILITDRpDiSqjoELD0bVTkgZOWiyOGCtMaCeDyGaHghpMBiaiAtCbYSPWkgUh8CJbs97kx7NqLLwNTEGDwdZx1gDGDCCnQtkKFmumAQkLWneTIei8I/OgDvYA/mHg/PtV29wxuPnuJCpkXzIYKoYdWXigOMMHipfcZWUPw2J7egusZzGJXbG/BjdgrTkz4kYjE1c6XrRmhJZQxgDDwShmAxP3S56+Fy10LmHGNDfai43LoWsWUNIgiiRqGU7nEAxGCTbNdc7jow0Yz3vS/R86rz5vzdGz8hiDr+EUSlTDyd3JyDWazIX1+Kma8+vHx8B4HxEWRabe32Mqc96PedRCIBMCUBAVJhChF18UhAMBpqWo4sFjc0teDQ6fPYUr8b0fm5qsC49wricbVGqcXmuovMYVtX5N3b3FrhbtwPs8UKEGHK58X7N93g0SWlnqqPkdmkdkyWYXOUx5qOt5kq6zyQMjIgJ+Lw9nfj2b3bmP8SUJxIY49oBEOALMPqcL7dc6TVtKlmJ0TJhOnAJ/R0PsBwOFEbHBvtSw2iBEpCS8IyScjLL9xmMknoef4IH/t74R8ZIkSXdPNMaQuDYNtmZLYkIb/EwTdWbceGchey84oQWfyFgdddeNf9ihAJKzxLETHJZPut/tyS+xfnGg+0oNRVBdEspe25z2Mfngb9EwdXZl3XJYK9GjmOMr7v2AlU1u2CpM4QEYEYw8LPWfR1PcHrF09DoW9TVsiyOgGp1c2ugbnU2bHWLFwQRFE3uwzhxQV8D/hJ4Qv9ddkSsmu0Qf2H3fwn0XhEpHvI0/1odfYnE0jnkf4k/lcw+kNc9S9GqqdktcobzvEbCCkOsSW6QCoAAAAASUVORK5CYII=" alt=""></h2>
-   <div class="lvc card-hero">
-    <div class="hd"><h3>奖励制度</h3><span>奖励到提现余额</span></div>
-    <div class="row"><span class="no">1</span><span class="k">叠加利率<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">0.1%</span></div>
-    <div class="row"><span class="no">2</span><span class="k">转盘抽奖<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">2次</span></div>
-    <div class="hd hd2"><h3>升级条件</h3><span>全部满足才可升级</span></div>
-    <div class="cond"><span class="cl">条件1<span class="st ok">已达成</span></span><span class="v">累积投资达到 50000 USDT</span></div>
-    <div class="cond"><span class="cl">条件2<span class="st no-ok">未达成</span></span><span class="v">直推VIP会员 3 人<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span></div>
-   </div>
-  </section>
-  <section class="lv">
-   <h2 class="lvh"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADMklEQVR42n2VX0wcVRTGf+feARdYHNC2LMuiHSxiV6oGqZa0tompKY3tQ9U2+uaLxjeTpiEmaqJvxsQXn3zqa/XBP4maxliTaiRNbVYLKKEE20BbKEu3KAsUurtz+zCz7OwMcJKbzNzM+c53vvPljFDfiRdCJIypfpd1vvFzrQiAMV5C+RhTuasqWJ1nhZExLs++8kJPclt/xnUNf/z29adzo5n3UNogakNWChSI9o5fxS1p1RCPk971NKlH0gOqscnglltb/6gqyqIAzatnPhlbXlrAWDHanC7slPNFpZ2NgBAwASBt8eGWQ4uTEyMs5eeJ282Y1cKJqD5hjcqCWhZdvfvM3v4TZKcn+XPwHBOjGWL1jRgk7+mjItMKiO0zKRSZnbluRIk8/+IRWlIO5384w/zcLO+Pfts50PDkpjZQa0Ai/Dc7o/4a/Jk7uSztO9L0HTyG65YYiKXvoSwqrIL6KED5YouA1rByl8uD5yRz/kdWlvO0Ow5OVzfEG31zBgDKeX5oYq2e2CKoeKM83Jo02ZtTjA9fQrRFbayOufncM/fu5L5Ca59V2XMV0IqzlaYjvcs9+ua7JB7dQXbqKhd/+Z7hi7+X8rM3j6G0XzAosglppBQUSywn7Z7r4yMUCwW2tnfQ/8Y7HH/7pE489oRZ19Fr7Sk0D7Su3eev/Htrav62FRN3/7ZUB7V19dhbEiTbtzM9c+OjfPbWxx6AihhSsHuraRoDNbXs3L3H7D/6OqnObpQoJseG+Ob059weGxWsmmoLCAhNu4OtVjvWsmhKtpnunudIbn+cK8MZhi78WsPiYhGtw2tERddIjYXT/ZTpPfASDyVSrN5dYvraBLnsDBgxaH9GgX0lNO0JqC/gusTe+sA5UMhe7Tt8nAb7Qe97A26pRG56igs/fcelv8dOrY5f/gzl2cAHim5Fq/dgf09Lw9l9L7/G1jYHEcH4iKVikRvj/3D2y9NMjgwJrovQ3BfSKKCTMaAVdS2JVdu2a7XydRFDoeCysPD/wspc1qZYRGje6/E2bB4SGoSprmlV5hd1a2SfyzrPZSk22zHRv4lsRDW8/EP7pgwgYSpRHe4DiRMXR2gujFAAAAAASUVORK5CYII=" alt="">VIP 3 等级制度<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADI0lEQVR42pVUS0hUYRT+zn/v3EnnoeYrMx3QkYasnAwVJaOmgrCHFQghEQXSxogWEa2CaNHCRW2qVe1a9KJNZGSbIBQx0swMR7MZpzQflY3Ow3Hm/i3uHe+9MxZ14PD/3POfc893zncOIcMJo3D8v3CIIJbiTKqNK0oEMKZ8TsiajWDwYZqzXtVvnEOwZqGh+QxvOXedFzi3cpDOrlPRGJprB1fuxWWbee0OD4ILITDRpDiSqjoELD0bVTkgZOWiyOGCtMaCeDyGaHghpMBiaiAtCbYSPWkgUh8CJbs97kx7NqLLwNTEGDwdZx1gDGDCCnQtkKFmumAQkLWneTIei8I/OgDvYA/mHg/PtV29wxuPnuJCpkXzIYKoYdWXigOMMHipfcZWUPw2J7egusZzGJXbG/BjdgrTkz4kYjE1c6XrRmhJZQxgDDwShmAxP3S56+Fy10LmHGNDfai43LoWsWUNIgiiRqGU7nEAxGCTbNdc7jow0Yz3vS/R86rz5vzdGz8hiDr+EUSlTDyd3JyDWazIX1+Kma8+vHx8B4HxEWRabe32Mqc96PedRCIBMCUBAVJhChF18UhAMBpqWo4sFjc0teDQ6fPYUr8b0fm5qsC49wricbVGqcXmuovMYVtX5N3b3FrhbtwPs8UKEGHK58X7N93g0SWlnqqPkdmkdkyWYXOUx5qOt5kq6zyQMjIgJ+Lw9nfj2b3bmP8SUJxIY49oBEOALMPqcL7dc6TVtKlmJ0TJhOnAJ/R0PsBwOFEbHBvtSw2iBEpCS8IyScjLL9xmMknoef4IH/t74R8ZIkSXdPNMaQuDYNtmZLYkIb/EwTdWbceGchey84oQWfyFgdddeNf9ihAJKzxLETHJZPut/tyS+xfnGg+0oNRVBdEspe25z2Mfngb9EwdXZl3XJYK9GjmOMr7v2AlU1u2CpM4QEYEYw8LPWfR1PcHrF09DoW9TVsiyOgGp1c2ugbnU2bHWLFwQRFE3uwzhxQV8D/hJ4Qv9ddkSsmu0Qf2H3fwn0XhEpHvI0/1odfYnE0jnkf4k/lcw+kNc9S9GqqdktcobzvEbCCkOsSW6QCoAAAAASUVORK5CYII=" alt=""></h2>
-   <div class="lvc card-hero">
-    <div class="hd"><h3>奖励制度</h3><span>奖励到提现余额</span></div>
-    <div class="row"><span class="no">1</span><span class="k">叠加利率<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">0.15%</span></div>
-    <div class="row"><span class="no">2</span><span class="k">转盘抽奖<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">3次</span></div>
-    <div class="hd hd2"><h3>升级条件</h3><span>全部满足才可升级</span></div>
-    <div class="cond"><span class="cl">条件1<span class="st ok">已达成</span></span><span class="v">累积投资达到 200000 USDT</span></div>
-    <div class="cond"><span class="cl">条件2<span class="st no-ok">未达成</span></span><span class="v">直推VIP会员 5 人<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span></div>
-   </div>
-  </section>
-  <section class="lv">
-   <h2 class="lvh"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADMklEQVR42n2VX0wcVRTGf+feARdYHNC2LMuiHSxiV6oGqZa0tompKY3tQ9U2+uaLxjeTpiEmaqJvxsQXn3zqa/XBP4maxliTaiRNbVYLKKEE20BbKEu3KAsUurtz+zCz7OwMcJKbzNzM+c53vvPljFDfiRdCJIypfpd1vvFzrQiAMV5C+RhTuasqWJ1nhZExLs++8kJPclt/xnUNf/z29adzo5n3UNogakNWChSI9o5fxS1p1RCPk971NKlH0gOqscnglltb/6gqyqIAzatnPhlbXlrAWDHanC7slPNFpZ2NgBAwASBt8eGWQ4uTEyMs5eeJ282Y1cKJqD5hjcqCWhZdvfvM3v4TZKcn+XPwHBOjGWL1jRgk7+mjItMKiO0zKRSZnbluRIk8/+IRWlIO5384w/zcLO+Pfts50PDkpjZQa0Ai/Dc7o/4a/Jk7uSztO9L0HTyG65YYiKXvoSwqrIL6KED5YouA1rByl8uD5yRz/kdWlvO0Ow5OVzfEG31zBgDKeX5oYq2e2CKoeKM83Jo02ZtTjA9fQrRFbayOufncM/fu5L5Ca59V2XMV0IqzlaYjvcs9+ua7JB7dQXbqKhd/+Z7hi7+X8rM3j6G0XzAosglppBQUSywn7Z7r4yMUCwW2tnfQ/8Y7HH/7pE489oRZ19Fr7Sk0D7Su3eev/Htrav62FRN3/7ZUB7V19dhbEiTbtzM9c+OjfPbWxx6AihhSsHuraRoDNbXs3L3H7D/6OqnObpQoJseG+Ob059weGxWsmmoLCAhNu4OtVjvWsmhKtpnunudIbn+cK8MZhi78WsPiYhGtw2tERddIjYXT/ZTpPfASDyVSrN5dYvraBLnsDBgxaH9GgX0lNO0JqC/gusTe+sA5UMhe7Tt8nAb7Qe97A26pRG56igs/fcelv8dOrY5f/gzl2cAHim5Fq/dgf09Lw9l9L7/G1jYHEcH4iKVikRvj/3D2y9NMjgwJrovQ3BfSKKCTMaAVdS2JVdu2a7XydRFDoeCysPD/wspc1qZYRGje6/E2bB4SGoSprmlV5hd1a2SfyzrPZSk22zHRv4lsRDW8/EP7pgwgYSpRHe4DiRMXR2gujFAAAAAASUVORK5CYII=" alt="">VIP 4 等级制度<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADI0lEQVR42pVUS0hUYRT+zn/v3EnnoeYrMx3QkYasnAwVJaOmgrCHFQghEQXSxogWEa2CaNHCRW2qVe1a9KJNZGSbIBQx0swMR7MZpzQflY3Ow3Hm/i3uHe+9MxZ14PD/3POfc893zncOIcMJo3D8v3CIIJbiTKqNK0oEMKZ8TsiajWDwYZqzXtVvnEOwZqGh+QxvOXedFzi3cpDOrlPRGJprB1fuxWWbee0OD4ILITDRpDiSqjoELD0bVTkgZOWiyOGCtMaCeDyGaHghpMBiaiAtCbYSPWkgUh8CJbs97kx7NqLLwNTEGDwdZx1gDGDCCnQtkKFmumAQkLWneTIei8I/OgDvYA/mHg/PtV29wxuPnuJCpkXzIYKoYdWXigOMMHipfcZWUPw2J7egusZzGJXbG/BjdgrTkz4kYjE1c6XrRmhJZQxgDDwShmAxP3S56+Fy10LmHGNDfai43LoWsWUNIgiiRqGU7nEAxGCTbNdc7jow0Yz3vS/R86rz5vzdGz8hiDr+EUSlTDyd3JyDWazIX1+Kma8+vHx8B4HxEWRabe32Mqc96PedRCIBMCUBAVJhChF18UhAMBpqWo4sFjc0teDQ6fPYUr8b0fm5qsC49wricbVGqcXmuovMYVtX5N3b3FrhbtwPs8UKEGHK58X7N93g0SWlnqqPkdmkdkyWYXOUx5qOt5kq6zyQMjIgJ+Lw9nfj2b3bmP8SUJxIY49oBEOALMPqcL7dc6TVtKlmJ0TJhOnAJ/R0PsBwOFEbHBvtSw2iBEpCS8IyScjLL9xmMknoef4IH/t74R8ZIkSXdPNMaQuDYNtmZLYkIb/EwTdWbceGchey84oQWfyFgdddeNf9ihAJKzxLETHJZPut/tyS+xfnGg+0oNRVBdEspe25z2Mfngb9EwdXZl3XJYK9GjmOMr7v2AlU1u2CpM4QEYEYw8LPWfR1PcHrF09DoW9TVsiyOgGp1c2ugbnU2bHWLFwQRFE3uwzhxQV8D/hJ4Qv9ddkSsmu0Qf2H3fwn0XhEpHvI0/1odfYnE0jnkf4k/lcw+kNc9S9GqqdktcobzvEbCCkOsSW6QCoAAAAASUVORK5CYII=" alt=""></h2>
-   <div class="lvc card-hero">
-    <div class="hd"><h3>奖励制度</h3><span>奖励到提现余额</span></div>
-    <div class="row"><span class="no">1</span><span class="k">叠加利率<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">0.2%</span></div>
-    <div class="row"><span class="no">2</span><span class="k">转盘抽奖<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">4次</span></div>
-    <div class="hd hd2"><h3>升级条件</h3><span>全部满足才可升级</span></div>
-    <div class="cond"><span class="cl">条件1<span class="st ok">已达成</span></span><span class="v">累积投资达到 500000 USDT</span></div>
-   </div>
-  </section>
-  <section class="lv">
-   <h2 class="lvh"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADMklEQVR42n2VX0wcVRTGf+feARdYHNC2LMuiHSxiV6oGqZa0tompKY3tQ9U2+uaLxjeTpiEmaqJvxsQXn3zqa/XBP4maxliTaiRNbVYLKKEE20BbKEu3KAsUurtz+zCz7OwMcJKbzNzM+c53vvPljFDfiRdCJIypfpd1vvFzrQiAMV5C+RhTuasqWJ1nhZExLs++8kJPclt/xnUNf/z29adzo5n3UNogakNWChSI9o5fxS1p1RCPk971NKlH0gOqscnglltb/6gqyqIAzatnPhlbXlrAWDHanC7slPNFpZ2NgBAwASBt8eGWQ4uTEyMs5eeJ282Y1cKJqD5hjcqCWhZdvfvM3v4TZKcn+XPwHBOjGWL1jRgk7+mjItMKiO0zKRSZnbluRIk8/+IRWlIO5384w/zcLO+Pfts50PDkpjZQa0Ai/Dc7o/4a/Jk7uSztO9L0HTyG65YYiKXvoSwqrIL6KED5YouA1rByl8uD5yRz/kdWlvO0Ow5OVzfEG31zBgDKeX5oYq2e2CKoeKM83Jo02ZtTjA9fQrRFbayOufncM/fu5L5Ca59V2XMV0IqzlaYjvcs9+ua7JB7dQXbqKhd/+Z7hi7+X8rM3j6G0XzAosglppBQUSywn7Z7r4yMUCwW2tnfQ/8Y7HH/7pE489oRZ19Fr7Sk0D7Su3eev/Htrav62FRN3/7ZUB7V19dhbEiTbtzM9c+OjfPbWxx6AihhSsHuraRoDNbXs3L3H7D/6OqnObpQoJseG+Ob059weGxWsmmoLCAhNu4OtVjvWsmhKtpnunudIbn+cK8MZhi78WsPiYhGtw2tERddIjYXT/ZTpPfASDyVSrN5dYvraBLnsDBgxaH9GgX0lNO0JqC/gusTe+sA5UMhe7Tt8nAb7Qe97A26pRG56igs/fcelv8dOrY5f/gzl2cAHim5Fq/dgf09Lw9l9L7/G1jYHEcH4iKVikRvj/3D2y9NMjgwJrovQ3BfSKKCTMaAVdS2JVdu2a7XydRFDoeCysPD/wspc1qZYRGje6/E2bB4SGoSprmlV5hd1a2SfyzrPZSk22zHRv4lsRDW8/EP7pgwgYSpRHe4DiRMXR2gujFAAAAAASUVORK5CYII=" alt="">VIP 5 等级制度<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADI0lEQVR42pVUS0hUYRT+zn/v3EnnoeYrMx3QkYasnAwVJaOmgrCHFQghEQXSxogWEa2CaNHCRW2qVe1a9KJNZGSbIBQx0swMR7MZpzQflY3Ow3Hm/i3uHe+9MxZ14PD/3POfc893zncOIcMJo3D8v3CIIJbiTKqNK0oEMKZ8TsiajWDwYZqzXtVvnEOwZqGh+QxvOXedFzi3cpDOrlPRGJprB1fuxWWbee0OD4ILITDRpDiSqjoELD0bVTkgZOWiyOGCtMaCeDyGaHghpMBiaiAtCbYSPWkgUh8CJbs97kx7NqLLwNTEGDwdZx1gDGDCCnQtkKFmumAQkLWneTIei8I/OgDvYA/mHg/PtV29wxuPnuJCpkXzIYKoYdWXigOMMHipfcZWUPw2J7egusZzGJXbG/BjdgrTkz4kYjE1c6XrRmhJZQxgDDwShmAxP3S56+Fy10LmHGNDfai43LoWsWUNIgiiRqGU7nEAxGCTbNdc7jow0Yz3vS/R86rz5vzdGz8hiDr+EUSlTDyd3JyDWazIX1+Kma8+vHx8B4HxEWRabe32Mqc96PedRCIBMCUBAVJhChF18UhAMBpqWo4sFjc0teDQ6fPYUr8b0fm5qsC49wricbVGqcXmuovMYVtX5N3b3FrhbtwPs8UKEGHK58X7N93g0SWlnqqPkdmkdkyWYXOUx5qOt5kq6zyQMjIgJ+Lw9nfj2b3bmP8SUJxIY49oBEOALMPqcL7dc6TVtKlmJ0TJhOnAJ/R0PsBwOFEbHBvtSw2iBEpCS8IyScjLL9xmMknoef4IH/t74R8ZIkSXdPNMaQuDYNtmZLYkIb/EwTdWbceGchey84oQWfyFgdddeNf9ihAJKzxLETHJZPut/tyS+xfnGg+0oNRVBdEspe25z2Mfngb9EwdXZl3XJYK9GjmOMr7v2AlU1u2CpM4QEYEYw8LPWfR1PcHrF09DoW9TVsiyOgGp1c2ugbnU2bHWLFwQRFE3uwzhxQV8D/hJ4Qv9ddkSsmu0Qf2H3fwn0XhEpHvI0/1odfYnE0jnkf4k/lcw+kNc9S9GqqdktcobzvEbCCkOsSW6QCoAAAAASUVORK5CYII=" alt=""></h2>
-   <div class="lvc card-hero">
-    <div class="hd"><h3>奖励制度</h3><span>奖励到提现余额</span></div>
-    <div class="row"><span class="no">1</span><span class="k">叠加利率<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">0.25%</span></div>
-    <div class="row"><span class="no">2</span><span class="k">转盘抽奖<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">5次</span></div>
-    <div class="hd hd2"><h3>升级条件</h3><span>全部满足才可升级</span></div>
-    <div class="cond"><span class="cl">条件1<span class="st ok">已达成</span></span><span class="v">累积投资达到 1,000,000 $</span></div>
-   </div>
-  </section>
-  <section class="lv">
-   <h2 class="lvh"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADMklEQVR42n2VX0wcVRTGf+feARdYHNC2LMuiHSxiV6oGqZa0tompKY3tQ9U2+uaLxjeTpiEmaqJvxsQXn3zqa/XBP4maxliTaiRNbVYLKKEE20BbKEu3KAsUurtz+zCz7OwMcJKbzNzM+c53vvPljFDfiRdCJIypfpd1vvFzrQiAMV5C+RhTuasqWJ1nhZExLs++8kJPclt/xnUNf/z29adzo5n3UNogakNWChSI9o5fxS1p1RCPk971NKlH0gOqscnglltb/6gqyqIAzatnPhlbXlrAWDHanC7slPNFpZ2NgBAwASBt8eGWQ4uTEyMs5eeJ282Y1cKJqD5hjcqCWhZdvfvM3v4TZKcn+XPwHBOjGWL1jRgk7+mjItMKiO0zKRSZnbluRIk8/+IRWlIO5384w/zcLO+Pfts50PDkpjZQa0Ai/Dc7o/4a/Jk7uSztO9L0HTyG65YYiKXvoSwqrIL6KED5YouA1rByl8uD5yRz/kdWlvO0Ow5OVzfEG31zBgDKeX5oYq2e2CKoeKM83Jo02ZtTjA9fQrRFbayOufncM/fu5L5Ca59V2XMV0IqzlaYjvcs9+ua7JB7dQXbqKhd/+Z7hi7+X8rM3j6G0XzAosglppBQUSywn7Z7r4yMUCwW2tnfQ/8Y7HH/7pE489oRZ19Fr7Sk0D7Su3eev/Htrav62FRN3/7ZUB7V19dhbEiTbtzM9c+OjfPbWxx6AihhSsHuraRoDNbXs3L3H7D/6OqnObpQoJseG+Ob059weGxWsmmoLCAhNu4OtVjvWsmhKtpnunudIbn+cK8MZhi78WsPiYhGtw2tERddIjYXT/ZTpPfASDyVSrN5dYvraBLnsDBgxaH9GgX0lNO0JqC/gusTe+sA5UMhe7Tt8nAb7Qe97A26pRG56igs/fcelv8dOrY5f/gzl2cAHim5Fq/dgf09Lw9l9L7/G1jYHEcH4iKVikRvj/3D2y9NMjgwJrovQ3BfSKKCTMaAVdS2JVdu2a7XydRFDoeCysPD/wspc1qZYRGje6/E2bB4SGoSprmlV5hd1a2SfyzrPZSk22zHRv4lsRDW8/EP7pgwgYSpRHe4DiRMXR2gujFAAAAAASUVORK5CYII=" alt="">VIP 6 等级制度<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADI0lEQVR42pVUS0hUYRT+zn/v3EnnoeYrMx3QkYasnAwVJaOmgrCHFQghEQXSxogWEa2CaNHCRW2qVe1a9KJNZGSbIBQx0swMR7MZpzQflY3Ow3Hm/i3uHe+9MxZ14PD/3POfc893zncOIcMJo3D8v3CIIJbiTKqNK0oEMKZ8TsiajWDwYZqzXtVvnEOwZqGh+QxvOXedFzi3cpDOrlPRGJprB1fuxWWbee0OD4ILITDRpDiSqjoELD0bVTkgZOWiyOGCtMaCeDyGaHghpMBiaiAtCbYSPWkgUh8CJbs97kx7NqLLwNTEGDwdZx1gDGDCCnQtkKFmumAQkLWneTIei8I/OgDvYA/mHg/PtV29wxuPnuJCpkXzIYKoYdWXigOMMHipfcZWUPw2J7egusZzGJXbG/BjdgrTkz4kYjE1c6XrRmhJZQxgDDwShmAxP3S56+Fy10LmHGNDfai43LoWsWUNIgiiRqGU7nEAxGCTbNdc7jow0Yz3vS/R86rz5vzdGz8hiDr+EUSlTDyd3JyDWazIX1+Kma8+vHx8B4HxEWRabe32Mqc96PedRCIBMCUBAVJhChF18UhAMBpqWo4sFjc0teDQ6fPYUr8b0fm5qsC49wricbVGqcXmuovMYVtX5N3b3FrhbtwPs8UKEGHK58X7N93g0SWlnqqPkdmkdkyWYXOUx5qOt5kq6zyQMjIgJ+Lw9nfj2b3bmP8SUJxIY49oBEOALMPqcL7dc6TVtKlmJ0TJhOnAJ/R0PsBwOFEbHBvtSw2iBEpCS8IyScjLL9xmMknoef4IH/t74R8ZIkSXdPNMaQuDYNtmZLYkIb/EwTdWbceGchey84oQWfyFgdddeNf9ihAJKzxLETHJZPut/tyS+xfnGg+0oNRVBdEspe25z2Mfngb9EwdXZl3XJYK9GjmOMr7v2AlU1u2CpM4QEYEYw8LPWfR1PcHrF09DoW9TVsiyOgGp1c2ugbnU2bHWLFwQRFE3uwzhxQV8D/hJ4Qv9ddkSsmu0Qf2H3fwn0XhEpHvI0/1odfYnE0jnkf4k/lcw+kNc9S9GqqdktcobzvEbCCkOsSW6QCoAAAAASUVORK5CYII=" alt=""></h2>
-   <div class="lvc card-hero">
-    <div class="hd"><h3>奖励制度</h3><span>奖励到提现余额</span></div>
-    <div class="row"><span class="no">1</span><span class="k">叠加利率<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">0.3%</span></div>
-    <div class="row"><span class="no">2</span><span class="k">转盘抽奖<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">6次</span></div>
-    <div class="hd hd2"><h3>升级条件</h3><span>全部满足才可升级</span></div>
-    <div class="cond"><span class="cl">条件1<span class="st ok">已达成</span></span><span class="v">累积投资达到 2000000 USDT</span></div>
-   </div>
-  </section>
-  <section class="lv">
-   <h2 class="lvh"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADMklEQVR42n2VX0wcVRTGf+feARdYHNC2LMuiHSxiV6oGqZa0tompKY3tQ9U2+uaLxjeTpiEmaqJvxsQXn3zqa/XBP4maxliTaiRNbVYLKKEE20BbKEu3KAsUurtz+zCz7OwMcJKbzNzM+c53vvPljFDfiRdCJIypfpd1vvFzrQiAMV5C+RhTuasqWJ1nhZExLs++8kJPclt/xnUNf/z29adzo5n3UNogakNWChSI9o5fxS1p1RCPk971NKlH0gOqscnglltb/6gqyqIAzatnPhlbXlrAWDHanC7slPNFpZ2NgBAwASBt8eGWQ4uTEyMs5eeJ282Y1cKJqD5hjcqCWhZdvfvM3v4TZKcn+XPwHBOjGWL1jRgk7+mjItMKiO0zKRSZnbluRIk8/+IRWlIO5384w/zcLO+Pfts50PDkpjZQa0Ai/Dc7o/4a/Jk7uSztO9L0HTyG65YYiKXvoSwqrIL6KED5YouA1rByl8uD5yRz/kdWlvO0Ow5OVzfEG31zBgDKeX5oYq2e2CKoeKM83Jo02ZtTjA9fQrRFbayOufncM/fu5L5Ca59V2XMV0IqzlaYjvcs9+ua7JB7dQXbqKhd/+Z7hi7+X8rM3j6G0XzAosglppBQUSywn7Z7r4yMUCwW2tnfQ/8Y7HH/7pE489oRZ19Fr7Sk0D7Su3eev/Htrav62FRN3/7ZUB7V19dhbEiTbtzM9c+OjfPbWxx6AihhSsHuraRoDNbXs3L3H7D/6OqnObpQoJseG+Ob059weGxWsmmoLCAhNu4OtVjvWsmhKtpnunudIbn+cK8MZhi78WsPiYhGtw2tERddIjYXT/ZTpPfASDyVSrN5dYvraBLnsDBgxaH9GgX0lNO0JqC/gusTe+sA5UMhe7Tt8nAb7Qe97A26pRG56igs/fcelv8dOrY5f/gzl2cAHim5Fq/dgf09Lw9l9L7/G1jYHEcH4iKVikRvj/3D2y9NMjgwJrovQ3BfSKKCTMaAVdS2JVdu2a7XydRFDoeCysPD/wspc1qZYRGje6/E2bB4SGoSprmlV5hd1a2SfyzrPZSk22zHRv4lsRDW8/EP7pgwgYSpRHe4DiRMXR2gujFAAAAAASUVORK5CYII=" alt="">VIP 7 等级制度<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAYCAYAAAD3Va0xAAADI0lEQVR42pVUS0hUYRT+zn/v3EnnoeYrMx3QkYasnAwVJaOmgrCHFQghEQXSxogWEa2CaNHCRW2qVe1a9KJNZGSbIBQx0swMR7MZpzQflY3Ow3Hm/i3uHe+9MxZ14PD/3POfc893zncOIcMJo3D8v3CIIJbiTKqNK0oEMKZ8TsiajWDwYZqzXtVvnEOwZqGh+QxvOXedFzi3cpDOrlPRGJprB1fuxWWbee0OD4ILITDRpDiSqjoELD0bVTkgZOWiyOGCtMaCeDyGaHghpMBiaiAtCbYSPWkgUh8CJbs97kx7NqLLwNTEGDwdZx1gDGDCCnQtkKFmumAQkLWneTIei8I/OgDvYA/mHg/PtV29wxuPnuJCpkXzIYKoYdWXigOMMHipfcZWUPw2J7egusZzGJXbG/BjdgrTkz4kYjE1c6XrRmhJZQxgDDwShmAxP3S56+Fy10LmHGNDfai43LoWsWUNIgiiRqGU7nEAxGCTbNdc7jow0Yz3vS/R86rz5vzdGz8hiDr+EUSlTDyd3JyDWazIX1+Kma8+vHx8B4HxEWRabe32Mqc96PedRCIBMCUBAVJhChF18UhAMBpqWo4sFjc0teDQ6fPYUr8b0fm5qsC49wricbVGqcXmuovMYVtX5N3b3FrhbtwPs8UKEGHK58X7N93g0SWlnqqPkdmkdkyWYXOUx5qOt5kq6zyQMjIgJ+Lw9nfj2b3bmP8SUJxIY49oBEOALMPqcL7dc6TVtKlmJ0TJhOnAJ/R0PsBwOFEbHBvtSw2iBEpCS8IyScjLL9xmMknoef4IH/t74R8ZIkSXdPNMaQuDYNtmZLYkIb/EwTdWbceGchey84oQWfyFgdddeNf9ihAJKzxLETHJZPut/tyS+xfnGg+0oNRVBdEspe25z2Mfngb9EwdXZl3XJYK9GjmOMr7v2AlU1u2CpM4QEYEYw8LPWfR1PcHrF09DoW9TVsiyOgGp1c2ugbnU2bHWLFwQRFE3uwzhxQV8D/hJ4Qv9ddkSsmu0Qf2H3fwn0XhEpHvI0/1odfYnE0jnkf4k/lcw+kNc9S9GqqdktcobzvEbCCkOsSW6QCoAAAAASUVORK5CYII=" alt=""></h2>
-   <div class="lvc card-hero">
-    <div class="hd"><h3>奖励制度</h3><span>奖励到提现余额</span></div>
-    <div class="row"><span class="no">1</span><span class="k">叠加利率<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">0.35%</span></div>
-    <div class="row"><span class="no">2</span><span class="k">转盘抽奖<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">7次</span></div>
-    <div class="hd hd2"><h3>升级条件</h3><span>全部满足才可升级</span></div>
-    <div class="cond"><span class="cl">条件1<span class="st ok">已达成</span></span><span class="v">累积投资达到 3,000,000 USDT</span></div>
-   </div>
-  </section>
-  </div>
-  <section class="note">
-    <p class="t">注意：</p>
-    <p class="p1">1. VIP2和VIP3多一个升级条件</p>
-    <p>2. 叠加利率即在项目固定利率的基础上额外增加对应的利率，并且是要成为VIP1及以上会员之后再投资的项目才享有对应的叠加利率（普通会员投资A项目10000元，日基础利率0.6%，日基础收益为60元，如果星锐会员投资同一项目，假设对应等级的叠加利率为0.03%，那么此时的日利率为0.63%，日收益将达到63元，以此类推）</p>
-  </section>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

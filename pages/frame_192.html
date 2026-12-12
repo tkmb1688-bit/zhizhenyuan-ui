@@ -1,52 +1,348 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>192 邀请好友 — 机型选择入口页</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 844px; }
-  .statusbar { position: relative; z-index: 2; }
-  .banner { position: absolute; left: 0; top: 42px; width: 390px; height: 396px; }
-  .phone > .back-btn { position: absolute; left: 17px; top: 52px; z-index: 3; }
-  .os { position: absolute; left: 17px; right: 17px; height: 141.7px; padding: 16px 16px 0; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
-  .os .hd { display: flex; align-items: center; gap: 8px; height: 42px; }
-  .os .hd img { width: 42px; height: 42px; border-radius: var(--radius-full); flex: none; }
-  .os .hd .tx { flex: 1; min-width: 0; }
-  .os .hd .tt { font: 600 16px/21px var(--font-body); color: var(--text-primary); white-space: nowrap; }
-  .os .hd .st { font-size: 12px; line-height: 16px; color: var(--text-secondary); white-space: nowrap; }
-  .os .faq { height: 33px; padding: 0 12px; font: 500 14px/31px var(--font-body); color: var(--text-secondary); border: 1px solid var(--border-control); border-radius: var(--radius-full); background: var(--surface); flex: none; }
-  .os .go { display: block; margin-top: 18px; height: 48px; font: 600 16px/48px var(--font-body); text-align: center; }
-  .os.a { top: 421.7px; }
-  .os.i { top: 581.7px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>192 邀请好友 — 机型选择入口页</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .promo-hero {
+      padding: 0 16px 28px;
+    }
+    .promo-nav {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .promo-title-block {
+      text-align: center;
+      margin-top: 2px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-navy .promo-title-l1 {
+      font: 700 28px/36px var(--font-display);
+      color: var(--text-inverse);
+      letter-spacing: 0.5px;
+      font-style: italic;
+    }
+    .hero-navy .promo-title-l2 {
+      font: 700 28px/36px var(--font-display);
+      color: var(--color-accent);
+      letter-spacing: 0.5px;
+      font-style: italic;
+    }
+    .promo-visual {
+      margin-top: 14px;
+      padding: 16px 14px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-glass-12);
+      border: 1px solid var(--on-primary-25);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+    .visual-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .visual-chip {
+      padding: 4px 8px;
+      border-radius: var(--radius-full);
+      background: var(--surface-glass-15);
+      border: 1px solid var(--on-primary-25);
+      color: var(--on-primary-90);
+      font: 500 11px/14px var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .visual-chip .ms { font-size: 14px; color: var(--color-accent); }
+    .mini-phone {
+      width: 112px;
+      padding: 10px 8px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-card);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+      border: 2px solid var(--on-primary-25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-phone-notch {
+      width: 34px;
+      height: 4px;
+      border-radius: var(--radius-full);
+      background: var(--border-control);
+    }
+    .mini-phone-brand {
+      font: 700 13px/18px var(--font-display);
+      color: var(--color-primary);
+    }
+    .mini-phone-cta {
+      width: 100%;
+      height: 24px;
+      border-radius: var(--radius-full);
+      background: var(--gradient-primary);
+      color: var(--text-inverse);
+      font: 600 10px/1 var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .mini-phone-cta .ms { font-size: 12px; }
+    .im-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+    }
+    .im-tile {
+      height: 28px;
+      border-radius: var(--radius-xs);
+      background: var(--surface-tinted);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .im-tile .ms { font-size: 16px; }
+    .im-tile::after {
+      content: "";
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      width: 5px;
+      height: 5px;
+      border-radius: var(--radius-full);
+      background: var(--color-success);
+    }
+    .im-bubble {
+      width: 100%;
+      padding: 5px 8px;
+      border-radius: var(--radius);
+      background: var(--surface-glass-20);
+      border: 1px solid var(--on-primary-25);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-inverse);
+    }
+    .im-bubble .ms { font-size: 14px; color: var(--color-accent); }
+    .im-wave {
+      flex: 1;
+      height: 4px;
+      border-radius: var(--radius-full);
+      background: var(--on-primary-70);
+    }
+    .promo-content {
+      padding: 0 16px 28px;
+      margin-top: -16px;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .device-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .device-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .os-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .os-badge.android {
+      background: var(--color-success);
+      color: var(--on-success);
+    }
+    .os-badge.ios {
+      background: var(--text-primary);
+      color: var(--text-inverse);
+    }
+    .os-badge .ms { font-size: 24px; }
+    .device-meta { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; }
+    .device-name {
+      font: 700 15px/20px var(--font-display);
+      color: var(--text-primary);
+    }
+    .device-sub {
+      margin-top: 3px;
+      font: 400 12px/16px var(--font-body);
+      color: var(--text-secondary);
+    }
+    .faq-pill {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-outline);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font: 500 12px/1 var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .info-card {
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .info-label {
+      font: 500 12px/16px var(--font-body);
+      color: var(--text-secondary);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--border-base);
+    }
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .invite-code-val {
+      font: 600 16px/22px var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      letter-spacing: 0.3px;
+    }
+    .invite-url-val {
+      flex: 1;
+      min-width: 0;
+      font: 500 12px/19px var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+    .copy-pill {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      background: var(--surface-tinted);
+      border: 1px solid color-mix(in srgb, var(--color-primary) 28%, transparent);
+      color: var(--color-primary);
+      font: 600 12px/1 var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .copy-pill .ms { font-size: 15px; }
+    .promo-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .copy-toast {
+      position: fixed;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 108px;
+      padding: 16px 12px;
+      border-radius: var(--radius-md);
+      background: var(--color-primary);
+      color: var(--text-inverse);
+      box-shadow: var(--shadow-pop);
+      border: 1px solid var(--on-primary-25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      z-index: 70;
+    }
+    .copy-toast .ms { font-size: 26px; }
+    .copy-toast span:last-child { font: 500 13px/16px var(--font-body); }
+    .copy-toast[hidden] { display: none; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <img class="banner" src="../assets/f192_banner.png" alt="邀请好友 加入智臻源">
-  <a class="back-btn" href="frame_074.html" data-back="frame_074.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+<body data-page-id="192" data-family="master_13">
+  <div class="phone-shell">
+    <header class="hero-navy promo-hero">
+      <div class="status-bar on-dark" style="padding-left:10px;padding-right:6px">
+        <span class="tabular">9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+      <div class="promo-nav">
+        <a class="back-btn glass" href="frame_074.html" data-back="frame_074.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+      </div>
+      <div class="promo-title-block">
+        <div class="promo-title-l1">邀请好友</div>
+        <div class="promo-title-l2">加入智臻源</div>
+      </div>
+      <div class="promo-visual" aria-label="邀请好友主题视觉">
+        <div class="visual-side">
+          <span class="icon-box lg glass"><span class="ms fill">smart_toy</span></span>
+          <span class="visual-chip"><span class="ms">hub</span>智能互联</span>
+        </div>
+        <div class="mini-phone">
+          <span class="mini-phone-notch"></span>
+          <span class="icon-box sm navy"><span class="ms fill">diamond</span></span>
+          <span class="mini-phone-brand">智臻源</span>
+          <span class="mini-phone-cta"><span class="ms">download</span>立即下载</span>
+        </div>
+        <div class="visual-side">
+          <span class="icon-box lg glass"><span class="ms fill">group_add</span></span>
+          <span class="visual-chip"><span class="ms">verified</span>好友同行</span>
+        </div>
+      </div>
+    </header>
+    <main class="page-body promo-content">
+      <section class="card card-lg device-card">
+        <div class="device-top">
+          <span class="os-badge android" aria-hidden="true"><span class="ms fill">android</span></span>
+          <div class="device-meta">
+            <div class="device-name">Android 安卓手机用户</div>
+            <div class="device-sub">小米、VIVO、OPPO等品牌手机</div>
+          </div>
+          <a class="faq-pill" href="frame_045.html">常见问题</a>
+        </div>
+        <a class="btn-primary btn-block" href="frame_193.html">邀请好友</a>
+      </section>
 
-  <section class="os a">
-    <div class="hd">
-      <img src="data:image/png;base64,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" alt="Android">
-      <div class="tx"><div class="tt">Android 安卓手机用户</div><div class="st">小米、VIVO、OPPO等品牌手机</div></div>
-      <button type="button" class="faq">常见问题</button>
-    </div>
-    <a class="btn-primary go" href="frame_193.html">邀请好友</a>
-  </section>
-
-  <section class="os i">
-    <div class="hd">
-      <img src="data:image/png;base64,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" alt="iOS">
-      <div class="tx"><div class="tt">IOS 苹果手机用户</div><div class="st">苹果iPhone、iPad等设备</div></div>
-      <button type="button" class="faq">常见问题</button>
-    </div>
-    <a class="btn-primary go" href="frame_193.html">邀请好友</a>
-  </section>
-</div>
-<script src="../interaction.js"></script>
+      <section class="card card-lg device-card">
+        <div class="device-top">
+          <span class="os-badge ios" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.465 2.21-1.22 2.97-.79.8-2.06 1.42-3.15 1.34-.13-1.08.39-2.23 1.15-3.01.8-.83 2.13-1.43 3.22-1.3zM20.53 17.16c-.53 1.19-.78 1.72-1.46 2.77-.95 1.45-2.29 3.25-3.95 3.26-1.48.01-1.86-.96-3.87-.95-2.01.01-2.43.97-3.91.96-1.66-.02-2.93-1.64-3.88-3.09-2.66-4.05-2.94-8.81-1.3-11.33 1.17-1.8 3.01-2.85 4.75-2.85 1.77 0 2.88.97 4.35.97 1.43 0 2.3-.97 4.34-.97 1.54 0 3.17.84 4.33 2.29-3.81 2.09-3.19 7.54.6 8.94z"/></svg></span>
+          <div class="device-meta">
+            <div class="device-name">IOS 苹果手机用户</div>
+            <div class="device-sub">苹果iPhone、iPad等设备</div>
+          </div>
+          <a class="faq-pill" href="frame_045.html">常见问题</a>
+        </div>
+        <a class="btn-primary btn-block" href="frame_193.html">邀请好友</a>
+      </section>
+    </main>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

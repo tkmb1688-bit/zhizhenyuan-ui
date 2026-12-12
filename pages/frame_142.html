@@ -1,19 +1,29 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>142 空白画板</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  /* 原图为纯色空白画板（Figma 废弃或占位帧）：整屏单一底色，无状态栏、无导航栏、无 Home 指示条、无任何文字、图形与可交互控件。
-     还原规则：零结构变动，故本页只保留 .phone 容器与 --bg-page 底色，高度按原图 1024 像素 ÷ 1.2 换算。 */
-  .phone { min-height: 853px; background: var(--bg-page); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>142 空白画板</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+
+    /* 纯净空白画板：仅保留 --bg-primary 背景的 .phone-shell，不含任何可见元素 */
+    .phone-shell.blank { background: var(--bg-primary); min-height: 100vh; }
+
+  </style>
 </head>
-<body>
-<div class="phone" aria-label="空白画板"></div>
-<script src="../interaction.js"></script>
+<body data-page-id="142" data-family="master_09">
+  <div class="phone-shell blank">
+    <!--
+      frame_142 空白占位画板（Figma 节点 3006-13319）
+      原稿整张画布为单一纯色底，无状态栏、无导航栏、无任何文案或交互控件。
+      本文件保留标准 HTML 骨架与纯净 --bg-primary 的 .phone-shell 空画布，
+      如后续产品确认该页的真实用途，可直接在此容器内补充内容。
+    -->
+    <main class="page-body" aria-hidden="true"></main>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

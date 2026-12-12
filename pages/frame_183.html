@@ -1,63 +1,213 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>183 积分兑换现金</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .navbar .right .pill { height: 37px; padding: 0 13px; font: 600 14px/37px var(--font-body); color: var(--on-primary); }
-  .navbar .right { right: 13px; }
-  .wrap { padding: 50px 17px 0; }
-  .pts { height: 82px; border-radius: var(--radius-md); background: var(--gradient-accent-soft); border: 1px solid var(--border-card); padding: 14px 16px 0; position: relative; }
-  .pts .lb { font: 500 12px/16px var(--font-body); color: var(--text-primary); }
-  .pts .num { font: 700 32px/40px var(--font-display); color: var(--text-primary); letter-spacing: 0.5px; }
-  .pts img { position: absolute; right: 21px; top: 11px; width: 77px; height: 65px; mix-blend-mode: multiply; }
-  .ex { margin-top: 18px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 12px 13px 12px; }
-  .ex h2 { margin: 0 0 6px; font: 600 15px/22px var(--font-body); color: var(--text-primary); }
-  .ex .input { width: 100%; height: 46px; padding: 0 10px; font: 500 22px/46px var(--font-body); border-radius: var(--radius); background: var(--bg-page-secondary); border-color: var(--border-control); }
-  .ex .tip { margin-top: 6px; font-size: 13px; line-height: 20px; color: var(--text-muted); }
-  .go { display: block; margin-top: 18px; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
-  .rules { margin-top: 18px; background: var(--bg-page-secondary); border-radius: var(--radius-md); padding: 16px 17px 18px; }
-  .rules h2 { margin: 0 0 10px; font: 600 15px/22px var(--font-body); color: var(--text-primary); }
-  .rules ul { margin: 0; padding-left: 21px; }
-  .rules li { font-size: 14px; line-height: 23px; color: var(--text-secondary); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>183 积分兑换现金</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .top-wrap { background: var(--surface-card); border-bottom: 1px solid var(--border-bar); }
+    .detail-pill {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      background: var(--surface-tinted);
+      border: 1px solid var(--color-primary);
+      color: var(--color-primary);
+      font: 600 12px/1 var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ex-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+    .pts-banner {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: var(--radius-lg);
+    }
+    .pts-banner .lbl { font-size: 13px; color: var(--text-on-gold-soft); font-weight: 500; }
+    .pts-banner .num {
+      margin-top: 6px;
+      font: 700 32px/36px var(--font-display);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+    .coin-pair {
+      position: relative;
+      width: 64px;
+      height: 52px;
+      flex-shrink: 0;
+    }
+    .coin-lg {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-full);
+      background: var(--gradient-accent);
+      color: var(--on-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      position: absolute;
+      left: 0;
+      top: 4px;
+    }
+    .coin-lg .ms { font-size: 26px; }
+    .coin-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-full);
+      background: var(--surface-gold-soft);
+      border: 2px solid var(--color-accent);
+      color: var(--text-on-gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+    }
+    .coin-sm .ms { font-size: 16px; }
+    .form-card { padding: 16px; border-radius: var(--radius-lg); }
+    .form-title {
+      margin: 0 0 12px;
+      font: 600 15px/22px var(--font-display);
+      color: var(--text-primary);
+    }
+    .amount-box {
+      height: 48px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-outline);
+      border-radius: var(--radius-md);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+    }
+    .amount-box:focus-within { border-color: var(--color-primary); }
+    .amount-box input {
+      width: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font: 600 17px/24px var(--font-display);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+    .amount-box input::placeholder { font-weight: 400; color: var(--text-muted); }
+    .est-tip {
+      margin-top: 10px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+    .rules-card {
+      padding: 16px;
+      background: var(--surface-tinted);
+      border: 1px solid var(--border-base);
+      border-radius: var(--radius-lg);
+    }
+    .rules-card h2 {
+      margin: 0 0 10px;
+      font: 600 15px/22px var(--font-display);
+      color: var(--color-primary);
+    }
+    .rules-card ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+    .rules-card li {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border-base);
+    }
+    .rules-card li:first-child { padding-top: 0; }
+    .rules-card li:last-child { border-bottom: 0; padding-bottom: 0; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <span class="left"><a class="back-btn" href="frame_176.html" data-back="frame_176.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
-    <span class="title">积分兑换现金</span>
-    <span class="right"><a class="btn-primary pill" href="frame_184.html">积分明细</a></span>
+<body data-page-id="183" data-family="master_12">
+  <div class="phone-shell">
+    <header class="top-wrap">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span class="icons">
+          <span class="ms">signal_cellular_alt</span>
+          <span class="ms">wifi</span>
+          <span class="ms">battery_full</span>
+        </span>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-left">
+          <button type="button" class="back-btn light" data-back="frame_176.html" aria-label="返回">
+            <span class="ms">chevron_left</span>
+          </button>
+        </div>
+        <h1 class="nav-title">积分兑换现金</h1>
+        <div class="nav-right">
+          <a class="detail-pill" href="frame_184.html">积分明细</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="ex-body">
+      <section class="card-vip-soft pts-banner">
+        <div>
+          <div class="lbl">我的可用积分</div>
+          <div class="num tabular">642</div>
+        </div>
+        <div class="coin-pair" aria-hidden="true">
+          <span class="coin-lg"><span class="ms fill">monetization_on</span></span>
+          <span class="coin-sm"><span class="ms fill">stars</span></span>
+        </div>
+      </section>
+
+      <section class="card form-card">
+        <h2 class="form-title">兑换数量</h2>
+        <div class="amount-box">
+          <input id="pts-input" type="number" inputmode="numeric" min="0" placeholder="请输入积分数量">
+        </div>
+        <div class="est-tip tabular" id="est-tip">预计可兑换 0 USDT</div>
+      </section>
+
+      <a class="btn-primary btn-block" href="frame_184.html">立即兑换</a>
+
+      <section class="rules-card">
+        <h2>兑换规则</h2>
+        <ul>
+          <li>• 100积分=1USDT</li>
+          <li>• 最低兑换数量5积分</li>
+        </ul>
+      </section>
+    </main>
   </div>
-
-  <div class="wrap">
-    <section class="pts">
-      <div class="lb">我的可用积分</div>
-      <div class="num">642</div>
-      <img src="../assets/f183_coins.png" alt="金币">
-    </section>
-
-    <section class="ex">
-      <h2>兑换数量</h2>
-      <input class="input" type="number" placeholder="请输入积分数量">
-      <div class="tip">预计可兑换 0 USDT</div>
-    </section>
-
-    <a class="btn-primary go" href="frame_184.html">立即兑换</a>
-
-    <section class="rules">
-      <h2>兑换规则</h2>
-      <ul>
-        <li>100积分=1USDT</li>
-        <li>最低兑换数量5积分</li>
-      </ul>
-    </section>
-  </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
+  <script>
+    (function () {
+      var ip = document.getElementById("pts-input");
+      var tip = document.getElementById("est-tip");
+      if (!ip || !tip) return;
+      ip.addEventListener("input", function () {
+        var v = parseFloat(ip.value);
+        if (!v || v <= 0) { tip.textContent = "预计可兑换 0 USDT"; return; }
+        var u = (v / 100).toFixed(2).replace(/\.?0+$/, "");
+        tip.textContent = "预计可兑换 " + u + " USDT";
+      });
+    })();
+  </script>
 </body>
 </html>

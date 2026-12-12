@@ -1,23 +1,54 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>024 独立组件碎片：“去兑换”按钮</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 853px; min-height: 0; background: var(--bg-page); }
-  .ex-btn { position: absolute; left: 157.5px; top: 412.5px; height: 28px; padding: 0 9px 0 13px;
-            display: inline-flex; align-items: center; justify-content: center; gap: 2px;
-            font: 500 13px/28px var(--font-body); white-space: nowrap; box-shadow: var(--shadow-sm); }
-  .ex-btn .ms { font-size: 16px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>024 独立组件碎片：“去兑换”按钮</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .fragment-canvas {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      background: var(--bg-page);
+    }
+    .redeem-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 36px;
+      padding: 0 18px 0 22px;
+      border-radius: var(--radius-full);
+      background: var(--gradient-primary);
+      color: var(--on-primary);
+      font: 600 14px/1 var(--font-body);
+      font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--ease-fast), opacity var(--ease-fast);
+    }
+    .redeem-btn:active {
+      transform: scale(0.97);
+    }
+    .redeem-btn .ms {
+      font-size: 18px;
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <a class="btn-primary ex-btn" href="frame_183.html">去兑换<span class="ms">chevron_right</span></a>
-</div>
-<script src="../interaction.js"></script>
+<body data-page-id="024" data-family="master_02">
+  <div class="phone-shell">
+    <!-- 独立按钮组件碎片节点（与 frame_023 积分文案成对），按原图居中展示 -->
+    <main class="fragment-canvas">
+      <a class="btn-primary redeem-btn" href="frame_183.html">
+        <span>去兑换</span>
+        <span class="ms">chevron_right</span>
+      </a>
+    </main>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

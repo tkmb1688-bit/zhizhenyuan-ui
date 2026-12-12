@@ -1,29 +1,59 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>165 地址管理（空状态）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 845px; }
-  .empty { display: block; width: 92px; height: 104px; margin: 97px auto 0; }
-  .txt { margin-top: 14px; text-align: center; font: 500 14px/20px var(--font-body); color: var(--text-secondary); }
-  .new { display: block; width: 208px; height: 33px; margin: 9px auto 0; font: 600 14px/33px var(--font-body); text-align: center; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>165 地址管理（空态）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .pg-main { flex: 1; display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
+    .home-pad { padding-bottom: 24px; }
+
+    .empty-stage {
+      width: 112px; height: 112px; border-radius: var(--radius-full);
+      background: var(--surface-tinted); border: 1px solid var(--border-base);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .empty-core {
+      width: 76px; height: 76px; border-radius: var(--radius-lg);
+      background: var(--gradient-primary); color: var(--text-inverse);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-card);
+    }
+    .empty-core .ms { font-size: 40px; }
+    .ad-list { padding: 8px 16px 0; display: flex; flex-direction: column; gap: 12px; }
+    .ad-card { padding: 14px 16px 0; border-radius: var(--radius-lg); }
+    .ad-who { font: 500 14px/20px var(--font-body); color: var(--text-secondary); font-variant-numeric: tabular-nums; display: flex; gap: 14px; }
+    .ad-line { margin-top: 6px; font: 600 15px/22px var(--font-body); color: var(--text-primary); padding-bottom: 12px; border-bottom: 1px dashed var(--border-base); }
+    .ad-ops { display: flex; align-items: center; justify-content: space-between; height: 46px; }
+    .ad-def { display: inline-flex; align-items: center; gap: 8px; }
+    .def-badge {
+      padding: 2px 8px; border-radius: var(--radius-xs);
+      background: var(--surface-tinted); border: 1px solid var(--color-primary);
+      color: var(--color-primary); font: 500 11px/16px var(--font-body);
+    }
+    .box-check { width: 18px; height: 18px; border-radius: var(--radius-xs); border: 1.5px solid var(--border-control); background: var(--surface-card); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .box-check.is-on { background: var(--color-primary); border-color: var(--color-primary); }
+    .box-check.is-on::after { content: ""; width: 8px; height: 4.5px; border: 2px solid var(--text-inverse); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+    .ad-act { display: inline-flex; align-items: center; gap: 20px; font: 500 13px/18px var(--font-body); color: var(--text-secondary); }
+    .ad-act a, .ad-act button { color: var(--text-secondary); font: inherit; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <div class="left"><a class="back-btn" href="frame_074.html" data-back="frame_074.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-    <div class="title">地址管理</div>
+<body data-page-id="165" data-family="master_11">
+  <div class="phone-shell">
+    <div class="status-bar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <div class="nav-bar"><div class="nav-left"><a class="back-btn" href="frame_074.html" aria-label="返回"><span class="ms">chevron_left</span></a></div><h1 class="nav-title" style="margin:0">地址管理</h1><div class="nav-right"><span style="width:32px"></span></div></div>
+    <main class="pg-main" style="align-items:center;padding:96px 24px 32px">
+      <div class="empty-stage">
+        <div class="empty-core"><span class="ms fill">description</span></div>
+      </div>
+      <div style="margin-top:22px;font:500 14px/20px var(--font-body);color:var(--text-secondary)">暂无数据</div>
+      <a class="btn-primary" href="frame_167.html" style="margin-top:16px;height:44px;min-width:240px">新建收货地址</a>
+    </main>
   </div>
-  <img class="empty" src="../assets/f165_empty.png" alt="暂无数据插画">
-  <div class="txt">暂无数据</div>
-  <a class="btn-primary new" href="frame_167.html">新建收货地址</a>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

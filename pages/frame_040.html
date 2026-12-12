@@ -1,75 +1,112 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>040 设计组件库与素材草稿画板（智臻源模块拆件集合）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  /* 组件草稿画板比手机视口宽：按原截图可见范围（776px ÷ 1.2 ≈ 647px）还原，右侧超出部分照原图截断 */
-  .phone { width: 647px; height: 2194px; }
-  .abs { position: absolute; display: block; }
-  .cal { left: 43px; top: 46px; width: 48px; height: 48px; border-radius: var(--radius-full); overflow: hidden; }
-  .cal img, .fill img { width: 100%; height: 100%; display: block; }
-  .horn { left: 45px; top: 119px; width: 26px; height: 23px; }
-  .notice { left: 37.5px; top: 171.5px; width: 357.5px; height: 42px; border-radius: var(--radius-full); display: flex; align-items: center; padding: 0 10px 0 9px; gap: 8px; color: var(--text-primary); }
-  .notice img { width: 26px; height: 22px; }
-  .notice .txt { flex: 1; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .notice .ms { color: var(--text-secondary); }
-  .video1 { left: 43px; top: 246px; width: 357px; height: 200px; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-card); }
-  .video2 { left: 448px; top: 246px; width: 357px; height: 200px; overflow: hidden; }
-  .dashed { border: 1px dashed var(--primary); border-radius: var(--radius); }
-  .sq { top: 869px; width: 129px; height: 129px; }
-  .cardr { left: 532.5px; top: 904px; width: 120px; height: 117px; border-radius: var(--radius-md); overflow: hidden; }
-  .cardr img { width: 114px; height: 117px; display: block; }
-  .txt3 { left: 71.5px; top: 1147.5px; width: 365px; height: 48px; }
-  .inner { left: 491px; top: 1100px; width: 124px; height: 94px; }
-  .fields { left: 464px; top: 1291px; width: 300px; }
-  .fields div { position: relative; height: 25px; border-bottom: 1px solid var(--border); font-size: 13px; line-height: 24px; color: var(--text-secondary); }
-  .fields .v { position: absolute; left: 168px; top: 0; white-space: nowrap; color: var(--info); }
-  .fields .p { position: absolute; left: 178px; top: 10px; width: 60px; height: 4px; border-radius: var(--radius-full); background: var(--info); }
-  .tablet { left: 497.5px; top: 1606px; width: 149px; height: 188px; border-radius: var(--radius-md) 0 0 var(--radius-md); }
-  .news { left: 43px; top: 1747px; width: 357px; height: 94px; }
-  .news img { position: absolute; left: 12.5px; top: 12.5px; width: 124px; height: 69px; border-radius: var(--radius); }
-  .news .t { position: absolute; left: 145px; right: 20px; top: 15px; font-size: 16px; line-height: 20px; color: var(--text-primary); }
-  .news .d { position: absolute; left: 145px; top: 64px; font: 500 12px/16px var(--font-mono); color: var(--text-muted); }
-  .thumb2 { left: 56px; top: 1880px; width: 124px; height: 70px; border-radius: var(--radius); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>040 设计组件库与素材草稿画板（智臻源模块拆件集合）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    /* 组件库草稿板：无状态栏/顶栏，只按原图自上而下平铺各拆件本体 */
+    .board { padding: 24px 16px 32px; display: flex; flex-direction: column; gap: 18px; }
+    .marquee-bar { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: var(--radius-full); background: var(--surface); border: 1px solid var(--border-card); color: var(--text-primary); font-size: 13px; }
+    .marquee-bar .txt { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .video-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .video-thumb { position: relative; display: block; overflow: hidden; border: 1px solid var(--border-card); }
+    .video-thumb.rounded { border-radius: var(--radius-md); }
+    .video-thumb.square { border-radius: 0; }
+    .video-thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .play-dot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 32px; height: 32px; border-radius: var(--radius-full); background: color-mix(in srgb, var(--surface-card) 92%, transparent); color: var(--color-primary); display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+    .play-dot .ms { font-size: 20px; }
+    .comp-set { border: 1.5px dashed var(--primary-start); border-radius: var(--radius-md); padding: 12px; background: var(--surface); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .comp-set img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+    .round-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .round-trio a { display: block; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-card); }
+    .round-trio img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+    .titles-card { padding: 8px 12px; border-radius: var(--radius-md); background: var(--primary); display: flex; justify-content: center; }
+    .titles-card img { width: 100%; height: auto; }
+    .set2 { border: 1.5px dashed var(--primary-start); border-radius: var(--radius-md); padding: 12px; background: var(--surface); }
+    .set2 img { width: 100%; height: auto; border-radius: var(--radius); }
+    .prog-bar { flex: 1; height: 6px; border-radius: var(--radius-full); background: var(--bg-page-secondary); overflow: hidden; }
+    .prog-fill { width: 50%; height: 100%; border-radius: var(--radius-full); background: var(--gradient-primary); display: block; }
+    .news-card { padding: 10px; border-radius: var(--radius-lg); border: 1px solid var(--border-card); background: var(--surface); display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-xs); }
+    .news-thumb { width: 96px; height: 56px; border-radius: var(--radius-md); object-fit: cover; flex-shrink: 0; border: 1px solid var(--border-card); background: var(--surface-tinted); }
+    .news-title { font: 600 13px/18px var(--font-body); color: var(--text-primary); }
+    .news-time { font: 500 11px/16px var(--font-mono); color: var(--text-secondary); font-variant-numeric: tabular-nums; margin-top: 4px; }
+    .hero-tablet { display: block; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-card); }
+    .hero-tablet img { width: 100%; height: auto; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="abs cal"><img src="data:image/png;base64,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" alt="签到日历图标"></div>
-  <img class="abs horn" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAcCAYAAACZOmSXAAAFl0lEQVR42u2XbWyWVxnHf+c+930/76XtWiiT7uGlzrEOiKxlkOkWhRbd0ohDAwtxS0iGk8VPU2ccMXGkMSbqNHXKXDAhapa4bg3g6zYtaDXgQjKYg4KOjq48wkrfnvZ57rfz4oe6JXXJ5MXML/sn59M5uX4n1/9c5zoH3tfVSsq7hHQP/B+gqdKtn3rQfuRzX7N1xVssUt71nrAXr15vH/31qO05Y+0Pz1rbc9raZevuvqINiKsB1y260X7xiRdZvbKZNwKIQnB9kC58ee1CwskLlxXXuTKsEPn5S+yOx3/DZ9c2MxHA9BiMjlSZuGCIAtjxgxeRqYKddUY+IKV885rhQroHFrWuNTt7nmfNqqVMxTBZhrELE9gowEQBlUloaWulcWkrAJs3f+bHPT09jcuXL7dXABfi7SH9ral8vb3z3i91PfDNZ7ltZQsFCSOTIC3YJMFHk5cKiaYyCas3bkNI98DNNy/n/vvuY9++fcybN8++q+dSeke9dH5N7cIPAhrhpll6yzraOu/l9vZWVix0KE1DJYLxAEpjAedLFZrmOdTW+Cg/S0WkiIJpvnVPEZIK3d3dPPTQTvbvP8D27dsJgkC8A54qXG83bH+C9rVrKORcKpHGcwWtzWlamnyUtlwoG8arYIQg1g6lsRCRKOrzDq7nYL0Ul3QO68PZn3+F7l0P87GPr2f37t10dXWxbNkyhoeHxX+kXYjbNn+fnds20rGqgbbFBRbk09w4PwXaMvhGyOBIyKXJhDBIULFC6ISmgqBjRZat62oo1ktSQpEWCUkEQf0KKmHCk3v20NvbSxyFbNq0Cc/z7Bx4qqZoPtByJ68Oe5wcdiiNS4zxKFcdJqZhumoJQksYaaJIk0QKqzXWGBJlUNpy65I0jtFkiFGx5tzQP3jkka/S1t5G/6F+gjCks6MDz/PettkFyBQW4jkOo1MusTLMpMEYD20cXKmRjsZYgzYWbQ3WWBxhkEIQRJYgNtTmHIy2SBtjtUs6X8/f/nQQlSRsWN/B4OAgH7rpJqSUc+EqngZjCQKN1pJEOUjHxVqD5yocoQGFtQZtNEoZXAlWWMamDYmCSmiJEwuOwSqF46apq68DoFQ6Tz6fZ3R0FGvt3FILyuP40gVtULEhCKEaQqIdtPExNoMli7FptPFJlEc1dAhDizZw9qJi4FREEIIwFqsUYbXCY994jOFzw9TU1LB48RJOHD9OkiRz4ToqiZPHDnF9k0djvUPGB9+drXTfA88D4UgQKbTJk+gMQeQTxQ5nSoq+I1VeHooBge8KrDaEM2W+9/h3uburi87OTrLZDM/19aGU2vGOS+YvvZ8Wp06MkESgYohDKE/BpXGYnIE4mS1M1wWsT6zyRCqDQKINeFKQ8R0aC5I4TKhWIg4e/NUXGhoa2LplC0ePHOXPAwNorZ+a4/lb+ml3s2gobrS1DUXisEzxw59nVfvtIEBKl1RK4MrZbAgBicqSaM0NDSAl1OYkdXlBpao4/8oLYKI9wI/6+/t5dNcuKtWquOyu5maX2l17zlBNJJVAo63h2OFnaKhfxKr2O/BTECnIpWeoKyia6hzOjcb88aXTvPDk/QRjr4mr7mqqqutKF6tkUlDIORQXaK5rzPG7vRv42be7OP/6KCkJE+U8/xzzOPZ3zStDcOL3+wjGxj96zS118KX9aD3rqSMkn/xEJ56fYeT0L8Xer88XA7/tozYHRucoT+c51f8UI8efAyYG/lts992nz00GgYNjwQoIE48bFji0tG/j1MBPvmNM9PAfnr5HHPpFXhdXbHHGS0cojw0FVlez/5PHxPDJPqQD2dTsiT/5uuS65juwiM631hg9I4de3ium3nxVXC74suAXX+sVh58/jPh3mqbGY07/9WmsiVa+pw9WL9ticVIPvv9fuFb9C9I2nJPs90jIAAAAAElFTkSuQmCC" alt="小喇叭图标">
-  <div class="abs notice card">
-    <img src="data:image/png;base64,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" alt="">
-    <span class="txt">奖励机制变动通知变动通知变动通知变动...</span>
-    <span class="ms">chevron_right</span>
+<body data-page-id="040" data-family="master_03">
+  <div class="phone-shell">
+    <main class="board">
+      <!-- 1. 签到日历按钮 + 独立小喇叭图标 -->
+      <div style="display:flex;align-items:center;gap:16px">
+        <a class="icon-box round navy" href="frame_202.html" aria-label="每日签到"><span class="ms fill">calendar_month</span></a>
+        <a class="icon-box sm gold" href="frame_048.html" aria-label="公告喇叭"><span class="ms fill">campaign</span></a>
+      </div>
+
+      <!-- 2. 跑马灯通知条 -->
+      <a class="marquee-bar" href="frame_048.html">
+        <span class="icon-box sm gold" style="width:24px;height:24px"><span class="ms fill" style="font-size:15px">campaign</span></span>
+        <span class="txt">奖励机制变动通知变动通知变动通知变动...</span>
+        <span class="ms text-muted" style="font-size:16px">chevron_right</span>
+      </a>
+
+      <!-- 3. 视频封面：圆角版 / 直角版 -->
+      <div class="video-row">
+        <a class="video-thumb rounded" href="frame_028.html"><img src="../assets/crops/f040_video_cover.png" alt="ZHIZHENYUAN shopping 圆角版"><span class="play-dot" aria-hidden="true"><span class="ms fill">play_arrow</span></span></a>
+        <a class="video-thumb square" href="frame_028.html"><img src="../assets/crops/f040_video_cover.png" alt="ZHIZHENYUAN shopping 直角版"><span class="play-dot" aria-hidden="true"><span class="ms fill">play_arrow</span></span></a>
+      </div>
+
+      <!-- 4. 活动三卡组件集（直角） -->
+      <div class="comp-set">
+        <a href="frame_045.html"><img src="../assets/crops/f040_act_school.png" alt="知识学堂"></a>
+        <a href="frame_223.html"><img src="../assets/crops/f040_act_wheel.png" alt="幸运转盘"></a>
+        <a href="frame_192.html"><img src="../assets/crops/f040_act_invite.png" alt="邀请好友"></a>
+      </div>
+
+      <!-- 5. 活动三卡（圆角版） -->
+      <div class="round-trio">
+        <a href="frame_045.html"><img src="../assets/crops/f040_act_school.png" alt="知识学堂 圆角版"></a>
+        <a href="frame_223.html"><img src="../assets/crops/f040_act_wheel.png" alt="幸运转盘 圆角版"></a>
+        <a href="frame_192.html"><img src="../assets/crops/f040_act_invite.png" alt="邀请好友 圆角版"></a>
+      </div>
+
+      <!-- 6. 拆离的标题文字与图标层 -->
+      <div class="titles-card"><img src="../assets/crops/f040_title_layers.png" alt="知识学堂 幸运转盘 邀请好友 拆离标题层"></div>
+
+      <!-- 7. 右侧变体组件集：知识学堂 / 产品严选 / 幸运转盘 -->
+      <div class="set2"><img src="../assets/crops/f040_set2_cards.png" alt="知识学堂 产品严选 幸运转盘 变体组件集"></div>
+
+      <!-- 8. 投资字段片段 -->
+      <div class="card card-lg" style="padding:2px 14px">
+        <div class="kv-row"><span class="k">投资模式</span><span class="v text-brand">按天付息，到期还本</span></div>
+        <div class="kv-row"><span class="k">项目状态</span><span class="v"><span class="badge badge-blue">进行中</span></span></div>
+        <div class="kv-row">
+          <span class="k">项目进度</span>
+          <span class="v" style="display:flex;align-items:center;gap:8px;width:58%">
+            <span class="prog-bar"><span class="prog-fill"></span></span>
+            <span class="tabular text-brand">50%</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 9. 新闻卡片 + 独立缩略图 -->
+      <a class="news-card" href="frame_044.html">
+        <img class="news-thumb" src="../assets/crops/f040_news_sphere.png" alt="新闻缩略图">
+        <div style="min-width:0;flex:1">
+          <div class="news-title">新闻标题新闻标题新闻标题新闻标题新闻标题</div>
+          <div class="news-time tabular">2024-02-02 09:59:03</div>
+        </div>
+      </a>
+      <div><img class="news-thumb" src="../assets/crops/f040_news_sphere.png" alt="独立新闻缩略图"></div>
+
+      <!-- 10. 3D 科技平板主视觉 -->
+      <a class="hero-tablet" href="frame_037.html"><img src="../assets/crops/f040_tablet_hero.png" alt="3D 平板电脑主视觉"></a>
+    </main>
   </div>
-  <div class="abs video1 fill"><img src="../assets/f028_video.png" alt="视频封面组件"></div>
-  <div class="abs video2 fill"><img src="../assets/f028_video.png" alt="视频封面组件（直角）"></div>
-
-  <div class="abs dashed" style="left:31px; top:848px; width:459px; height:192px"></div>
-  <img class="abs sq" style="left:51.5px" src="../assets/f040_sq1.png" alt="知识学堂">
-  <img class="abs sq" style="left:193.5px" src="../assets/f040_sq2.png" alt="幸运转盘">
-  <img class="abs sq" style="left:329px" src="../assets/f040_sq3.png" alt="邀请好友">
-  <div class="abs cardr"><img src="../assets/f040_cardr.png" alt="知识学堂"></div>
-
-  <img class="abs txt3" src="../assets/f040_txt.png" alt="知识学堂 幸运转盘 邀请好友 文字贴层">
-  <div class="abs dashed" style="left:470px; top:1079px; width:200px; height:135px"></div>
-  <img class="abs inner" src="../assets/f040_inner.png" alt="知识学堂">
-
-  <div class="abs fields">
-    <div>投资模式<span class="v">按天付收益，到期返本</span></div>
-    <div>项目状态</div>
-    <div>项目进度<i class="p"></i></div>
-  </div>
-
-  <img class="abs tablet" src="../assets/f040_tablet.png" alt="发光平板主视觉">
-
-  <div class="abs news card"><img src="../assets/f037_news.png" alt=""><span class="t">新闻标题新闻标题新闻标题新闻标题新闻标题</span><span class="d">2024-02-02 09:59:03</span></div>
-  <img class="abs thumb2" src="../assets/f037_news.png" alt="线框球缩略图">
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

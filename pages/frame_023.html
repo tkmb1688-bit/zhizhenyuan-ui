@@ -1,25 +1,59 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>023 独立组件碎片：可兑换现金积分文案</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 853px; min-height: 0; background: var(--bg-page); }
-  .fragment { position: absolute; left: 123px; top: 408px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-  .fragment .num { font: 400 28px/32px var(--font-display); color: var(--text-primary); font-variant-numeric: tabular-nums; letter-spacing: -0.2px; }
-  .fragment .label { font: 400 12px/16px var(--font-body); color: var(--text-secondary); white-space: nowrap; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>023 独立组件碎片：可兑换现金积分文案</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .fragment-canvas {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      background: var(--bg-page);
+    }
+    .fragment-block {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px 26px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px dashed var(--border-control);
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--ease-fast), transform var(--ease-fast);
+    }
+    .fragment-block:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .fragment-num {
+      font: 400 34px/40px var(--font-display);
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.4px;
+    }
+    .fragment-sub {
+      margin-top: 6px;
+      font: 400 13px/18px var(--font-body);
+      color: var(--text-secondary);
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="fragment">
-    <div class="num">683</div>
-    <div class="label">积分可兑换现金</div>
+<body data-page-id="023" data-family="master_02">
+  <div class="phone-shell">
+    <!-- 独立组件碎片节点（与 frame_024 去兑换按钮成对），按原图布局居左对齐展示于居中画布 -->
+    <main class="fragment-canvas">
+      <a class="fragment-block" href="frame_183.html" aria-label="683 积分可兑换现金">
+        <span class="fragment-num">683</span>
+        <span class="fragment-sub">积分可兑换现金</span>
+      </a>
+    </main>
   </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

@@ -1,63 +1,76 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>079 账户详情页（余额与多维账户明细总览）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { min-height: 1124px; padding-bottom: 120px; }
-  .navbar { margin-top: 2px; }
-  .nav-pill { height: 36px; padding: 0 12px; display: inline-flex; align-items: center; font: 600 14px/1 var(--font-body); }
-  .summary { margin: 18px 15px 0; height: 72px; display: flex; align-items: center; padding: 0 12px; }
-  .summary .cell { flex: 1; display: flex; align-items: center; gap: 8px; }
-  .summary img { width: 30px; height: auto; }
-  .summary .lbl { font: 400 12px/16px var(--font-body); color: var(--on-primary-80); }
-  .summary .val { font: 700 17px/22px var(--font-display); color: var(--on-primary); font-variant-numeric: tabular-nums; }
-  .sec-title { text-align: center; margin: 28px 0 10px; font: 600 14px/20px var(--font-body); color: var(--text-primary); }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; padding: 0 17px 0 16px; }
-  .item { height: 82px; padding: 16px 17px 0; display: block; }
-  .item.wide { grid-column: span 2; }
-  .item .num { font: 500 20px/26px var(--font-display); color: var(--text-price-list); font-variant-numeric: tabular-nums; }
-  .item .name { margin-top: 2px; font: 400 14px/20px var(--font-body); color: var(--text-secondary); display: flex; align-items: center; gap: 4px; }
-  .item .name .ms { font-size: 16px; color: var(--text-secondary); }
-  .tip { margin-top: 13px; text-align: center; font: 400 12px/18px var(--font-body); color: var(--text-secondary); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>079 账户详情页（余额与多维账户明细总览）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .rec-btn { height: 34px; padding: 0 14px; border-radius: var(--radius-full); background: var(--gradient-primary); color: var(--on-primary); font: 600 13px/1 var(--font-body); display: inline-flex; align-items: center; box-shadow: var(--shadow-sm); }
+    .top-sum { margin: 6px 16px 0; padding: 14px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .top-sum .it { display: flex; align-items: center; gap: 10px; }
+    .top-sum .lb { font-size: 12px; color: var(--on-primary-80); }
+    .top-sum .vl { font: 700 18px/24px var(--font-display); color: var(--on-primary); }
+    .sec-title { margin: 20px 0 10px; text-align: center; font: 500 14px/20px var(--font-body); color: var(--text-secondary); }
+    .acc-grid { margin: 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .acc-card { display: block; padding: 14px 14px 12px; border-radius: var(--radius-md); }
+    .acc-card .n { font: 700 18px/24px var(--font-display); color: var(--text-gold-on-white); font-variant-numeric: tabular-nums; }
+    .acc-card .t { margin-top: 4px; font-size: 13px; color: var(--text-secondary); }
+    .acc-wide { margin: 10px 16px 0; display: block; padding: 14px 14px 12px; border-radius: var(--radius-lg); }
+    .acc-wide .t { margin-top: 4px; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+    .acc-wide .t .ms { font-size: 16px; color: var(--primary); }
+    .tip { margin: 16px 16px 32px; text-align: center; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <span class="left"><a class="back-btn" href="frame_071.html" data-back="frame_071.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
-    <span class="title">账户详情</span>
-    <span class="right"><a class="btn-primary nav-pill" href="frame_115.html">投资记录</a></span>
-  </div>
+<body data-page-id="079" data-family="master_05">
+  <div class="phone-shell">
+    <div class="status-bar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <div class="nav-bar">
+      <a class="back-btn nav-left" data-back="frame_071.html" href="frame_071.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+      <div class="nav-title">账户详情</div>
+      <a class="rec-btn nav-right" href="frame_115.html">投资记录</a>
+    </div>
 
-  <div class="card-hero summary">
-    <div class="cell"><img src="data:image/png;base64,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" alt="投资余额图标"><div><div class="lbl">投资余额(USDT)</div><div class="val">243508.17</div></div></div>
-    <div class="cell"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAiCAYAAAAtZZsLAAAJwklEQVR42s2YW49k11mGn3Xap9q7uqpruns87ZnM2GN7jEVAhiSyiRSFoCRIIKRcc8Mt3MFPgL+BuOCWS0tYghsIijAO4NhKMrZnPDPdnj5MdVXXcZ/3Wlzs6u6anoHEDkIsaau2Smuv9a7v8L7ftwTxVwFACP4/Dv3FgK3PdV/im8vD/cJv9XPni+es78QXACu+IHi3enfPseDZROfaRwiQCt3pmF6/l3c6kQRJY8HhsBasA5w7n96uL7C23UysNpYChBDn+wvEar6lKPPJ6WjYb9LlGkbxPIBr4ADRibnz5tfd1771XV69fZvNJMBaSAtHWVmqxlHWjrq22AacczSNo2mgrBzWCqSQGCXRUiGlQqCQUmO0xtM+RitOTye9H7/3I/fBv/2dmx7dlTTN01ZdHVwQ/2b7Zh0yifnGt7/jvvqtP+Jk4XE0zkgij8DTpIUlLQXLAvI8pyhyqrKiqWvquqKua5xzKCHwpMKTCqMUvtIYpTFSEQYh3U5C4AXUVYmzlunJp3z4r39jR4/vqwuXXHbxyvXbL153b/zW28SdLj/52afsjzKCKGG6LDiZLaAsoK6hqaGxtP5u2ndn20WkBKnaXyHOH6E0/SCiH3cJPZ/IC7ixe4P+1mt0B6/K0ZPPocyfid+LJPE8dra32L1+nSs3XmKzn5Coil7sUzWO0aLkZF4xXVaczkvmy4o0b0gLS1U76tpRW4FwDiVk+0iJRqCExDeGbpRwdTPh6sCjGyqEDni0N+FuvI1QPo6cy1a8AKgUyovQ2qC0QoddwtBxZdMjDA1bJRzN4GSSszHLWCxLyrLB2jZ+hXNUtaOq2piUTiCERDiBRBIYQ68TsjuIuLEtERLGc9je6vHKnbcYHv7UDfc+EFTVZYBnQSlZFJaDUYYNpwyPj5l7BZt6E+F80tMl+XhJfrqknGU0WUFTWurGYRu35mWJEhopPbT20MbHaA/faXSxJJ3G7BUd8kqxf1SxSJdsX3udb37z9/iXfzp9d/jg3vfXrajPXS5aWtg/mrI3vMdmUHDztauYZIdSaI7LgM8WIfunMfvDnPl0Sp6mlGVBXbXJ4qxFAUZIjNJ42uAbQ2B8OmFEEkmMWpCnTyjyFO0EcSdGG401L2Kd/z2keErZniJqIaAuK5RfIU3I42WH2YMcKRzjac7hqODwtCJdLsmzjDTPKMuCqqqxTQPWogErFWiLBJQQWGVo6prx6YjFfEqepQjrSMIOOEuDYzKrceg2uZx7VuoEoJQkigxxEvHC1Q1kFPHgcMHj4wUnpwum0znLdEFellQrWnEr5pbOIVckLUXLhYKWJ9NsyXR6SpGl2LpGItBS0o1ilDEY45F0DL6nWyTWghLP0ozRkiSOSDZivDCktJbpdMnRcMp0NmO2mDPPUihKqMuWXnCtDEoBSiOMIVAauaKZxlqauqKuytUeBi0lnSDiytYOW4NthFL4vmR75ybHjz/GnqnLZRdrJYnjkE4S01jBfL5kfLo4B7fMc6jWeHBNgc54Ma1rqrIkCSJeuXmT3//6gK8MHMcnc45GBUWlUCqkv7HJ9WtX6CUB4wV89rDkQZLwJ8c/DP46eTM/S97zLHYItIROJ6CTJGSLBeNJxmiaMl3MWWQZlCXUVUvW69oNYKGVqwahNL9xo8MP3i7o7TjuHmk+emR4dFCynI4RTUM3OOHqlRlJ0mW+mHE8POLgsKLhXMpBXLKgUZDEIfFGSLpImcxLpouMtCigqlpwTd3yyVkcO9fGTF2fK8luN+TN17s0vVt8NpVcCab8+bcXPD7+kL/9hz4ffu6oyxIQpHlKY5v2rFIy30NdFElr5ZYQYCR0O4Y4gSGOrGgoygJbla117Jm8uVXsOagbzoVeSMBhizHv31X8x0mPO1cVv/PGEb++8YDu4U/Z9W7zibyG5wf4vk8QhKyKIzxtsP+MjxCLZ13sBEYKNr2K0ABNRZpXlFXVglovFp1tQZ2BPh8WaoutKhZpST2vOLRD7p+8SxF/TF1WWHcbPwiJOjHdbo/+Rh8QKCkxRv939WA7agvCOToSXFWS5S2VICQI25rZuZWL3dNxKMRZ0Yd1kp7XUKiag2WXvx+9zHeTGYne5LC5Sbc/YGuwxfUXrrM98EkzKIoM6xz9Pyblzy5qhpYHRbvJvBI8mmuyCcyziqpuXSeNweJ4bs32FLj2/+HC8uLomFgIxu4WP8lv86ODLRSwtbnBte0BOzsvcPNFn+vbcP8A0jxjvlhwb+d3s9XCaxZcVb1F7TgazpgVPqN5jdaK0PMpqgq7HqxnwKS8qI7OQDpHWTS8/8mIWycTXno5xcZXGVlFWTpEWTIbjzAOjNulziPKskCUY5r5p1Bnq1h+jouL0jIeL1mUAdbBRuwzOtUXCaDUBe+JBqzkqZbB2nN+tC7i/pOUw/F9Ov4envFRykOqgLkKOfE6fH6/zweejxeGpOnkIt7FuovXY7BxFJUlEBB6IGldGnoeSkrKSmFV1QJdz+bGtjR0trjxwPMQtkvuLI3QhNIjMD6+5yO0adUjDEniLl4QIGSDZ+T/kCTOoaSjH2sGPZ/JOEVITZIk+J5PVZWUVUVdVxRVm911VbXAzmJTSpASKRWB1vhK40lF6AdEQUQURQR+gFYGKQQbyQZbg220MTzez5FrDdbTxYIDrKOjLa/tRvS2Iv5z/IRe4tMfDEgLy2g8Zz6bMJ/NyMqSuq7aFmAd5IrQrBDU1mGkQyiJkBKpJFobkrjLRrKB7/k4a9Fa8+rNkFhY/t3YtSRc50EpwDYMh2M+vbdHf6nI0ow7uwG9nU0eHiyZzDOaxlJbixQSqQ2WtkBA65W7wTOGSHtEnoevPYJVPegbj8AP8LRho9tjdzeGGg4O57z/0RF79w+ZZs07bSsnLwFcqcLeSz94/Z1/fP/nd77W5dduX+XOSz36sSSoKuR8wSEZE78gyxvKxtDYEOsEtmllSQmFUQajPZT0MFKhpTr/9YxHHMX0Y59Xd6B2cDKNGD66x89/9mPmxw//8JwNnnGxEPDOX909uvbyey9fH3zj1tt/wOYg4eFRyUf7NZ88Fhw9kQxnirxsEDikqLHWUq8UxZOSQK5aTSkxSBQgXVu4+iuAs3TBsrzFK7cMvhyzf++HnPzpX/b5i7dAqEt3D/23LrrkVYD6v/2d732F5buvvPEGMhwwnlcMJyWTRcEkryhrB04B6qL1tGeKIpFS4gmJJwQGgUIgASMVvvGIgogw9GiyfR7ee4+Tg48FdfHcm4UVwEv3KYJngvV/d7gLg/xSt1uOL3ED5X7BZdCvePH1VNv5pYwkfrWdf6lDi7W++P96XN7Wuece7L8ABDzs2U8CtGwAAAAASUVORK5CYII=" alt="提现余额图标"><div><div class="lbl">提现余额(USDT)</div><div class="val">4908.85</div></div></div>
-  </div>
+    <section class="card-hero top-sum">
+      <div class="it">
+        <span class="icon-box glass round"><span class="ms fill">paid</span></span>
+        <div><div class="lb">投资余额(USDT)</div><div class="vl tabular">243508.17</div></div>
+      </div>
+      <div class="it">
+        <span class="icon-box glass round"><span class="ms fill">account_balance_wallet</span></span>
+        <div><div class="lb">提现余额(USDT)</div><div class="vl tabular">4908.85</div></div>
+      </div>
+    </section>
 
-  <div class="sec-title">账户明细</div>
-  <div class="grid">
-    <div class="card item"><div class="num">100000.00</div><div class="name">累计投资(USD)</div></div>
-    <div class="card item"><div class="num">100000.00</div><div class="name">在投投资(USD)</div></div>
-    <div class="card item"><div class="num">100000.00</div><div class="name">正在提现(USD)</div></div>
-    <a class="card item" href="frame_084.html"><div class="num">100000.00</div><div class="name">综合提现(USD)</div></a>
-    <div class="card item"><div class="num">100000.00</div><div class="name">待收分红(USD)</div></div>
-    <div class="card item"><div class="num">100000.00</div><div class="name">已收分红(USD)</div></div>
-    <div class="card item"><div class="num">100000.00</div><div class="name">可用积分</div></div>
-    <div class="card item"><div class="num">100000.00</div><div class="name">已用积分</div></div>
-    <a class="card item" href="frame_083.html"><div class="num">100000.00</div><div class="name">综合充值(USD)</div></a>
-    <div class="card item"><div class="num">100000.00</div><div class="name">累计收益(USD)</div></div>
-    <div class="card item"><div class="num">100000.00</div><div class="name">余额宝余额(USD)</div></div>
-    <a class="card item" href="frame_082.html"><div class="num">100000.00</div><div class="name">余额宝收益(USD)</div></a>
-    <a class="card item wide" href="frame_081.html"><div class="num">100000.00</div><div class="name">奖励与收益到投资余额(USD)<span class="ms">chevron_right</span></div></a>
-    <a class="card item wide" href="frame_080.html"><div class="num">100000.00</div><div class="name">奖励与收益到提现资余额(USD)<span class="ms">chevron_right</span></div></a>
+    <h2 class="sec-title">账户明细</h2>
+    <section class="acc-grid">
+      <div class="card acc-card"><div class="n">100000.00</div><div class="t">累计投资(USD)</div></div>
+      <div class="card acc-card"><div class="n">100000.00</div><div class="t">在投投资(USD)</div></div>
+      <div class="card acc-card"><div class="n">100000.00</div><div class="t">正在提现(USD)</div></div>
+      <a class="card acc-card" href="frame_084.html"><div class="n">100000.00</div><div class="t">综合提现(USD)</div></a>
+      <div class="card acc-card"><div class="n">100000.00</div><div class="t">待收分红(USD)</div></div>
+      <div class="card acc-card"><div class="n">100000.00</div><div class="t">已收分红(USD)</div></div>
+      <a class="card acc-card" href="frame_184.html"><div class="n">100000.00</div><div class="t">可用积分</div></a>
+      <a class="card acc-card" href="frame_184.html"><div class="n">100000.00</div><div class="t">已用积分</div></a>
+      <a class="card acc-card" href="frame_083.html"><div class="n">100000.00</div><div class="t">综合充值(USD)</div></a>
+      <div class="card acc-card"><div class="n">100000.00</div><div class="t">累计收益(USD)</div></div>
+      <a class="card acc-card" href="frame_108.html"><div class="n">100000.00</div><div class="t">余额宝余额(USD)</div></a>
+      <a class="card acc-card" href="frame_082.html"><div class="n">100000.00</div><div class="t">余额宝收益(USD)</div></a>
+    </section>
+
+    <a class="card acc-wide" href="frame_081.html">
+      <div class="n t-title text-gold tabular" style="font-weight:700;font-size:18px">100000.00</div>
+      <div class="t"><span>奖励与收益到投资余额(USD)</span><span class="ms">chevron_right</span></div>
+    </a>
+    <a class="card acc-wide" href="frame_080.html">
+      <div class="n t-title text-gold tabular" style="font-weight:700;font-size:18px">100000.00</div>
+      <div class="t"><span>奖励与收益到提现资余额(USD)</span><span class="ms">chevron_right</span></div>
+    </a>
+
+    <p class="tip">温馨提示：具体投资数据请点击右上角的「投资记录」查看！</p>
   </div>
-  <div class="tip">温馨提示：具体投资数据请点击右上角的「投资记录」查看！</div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

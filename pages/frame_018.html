@@ -1,42 +1,169 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>018 搜索结果页（暂无数据空状态）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 844px; }
-  .searchbar { position: absolute; left: 0; right: 0; top: 44px; height: 50px; }
-  .searchbar .back-btn { position: absolute; left: 11px; top: 9px; }
-  .searchbar .box { position: absolute; left: 63px; width: 309px; height: 50px; border-radius: var(--radius-full);
-                    background: var(--surface); border: 1px solid var(--border-card); display: flex; align-items: center; padding: 0 12px 0 17px; gap: 10px; }
-  .searchbar input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 400 15px/1 var(--font-body); color: var(--text-primary); }
-  .searchbar .clear { color: var(--text-muted); display: inline-flex; margin-right: 22px; }
-  .searchbar .clear .ms { font-size: 20px; }
-  .searchbar .go { color: var(--text-primary); display: inline-flex; }
-  .searchbar .go .ms { font-size: 24px; }
-  .empty-art { position: absolute; left: 147px; top: 318px; width: 92px; height: 105px; }
-  .empty-text { position: absolute; left: 0; right: 0; top: 453px; margin: 0; text-align: center; font: 500 14px/20px var(--font-body); color: var(--text-secondary); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>018 搜索结果页（暂无数据空状态）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .search-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-bar);
+      padding-bottom: 12px;
+    }
+    .search-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 16px 0;
+    }
+    .search-box {
+      flex: 1;
+      height: 40px;
+      border-radius: var(--radius-full);
+      background: var(--bg-page-secondary);
+      border: 1px solid var(--border-outline);
+      display: flex;
+      align-items: center;
+      padding: 0 10px 0 16px;
+      gap: 6px;
+    }
+    .search-box:focus-within {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+    .clear-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .clear-btn:hover {
+      color: var(--text-secondary);
+      background: var(--border);
+    }
+    .search-submit {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .empty-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px 120px;
+      text-align: center;
+    }
+    .empty-emblem {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: var(--radius-xl);
+      background: var(--surface-tinted);
+      border: 1px solid var(--border-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-card);
+    }
+    .empty-doc {
+      width: 68px;
+      height: 80px;
+      border-radius: var(--radius-md);
+      background: var(--gradient-primary-card);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .empty-doc .ms {
+      font-size: 40px;
+      color: var(--on-primary-90);
+    }
+    .spark-top, .spark-btm {
+      position: absolute;
+      color: var(--text-gold-on-white);
+      font-size: 16px;
+    }
+    .spark-top {
+      top: 10px;
+      right: 10px;
+    }
+    .spark-btm {
+      bottom: 10px;
+      left: 10px;
+      font-size: 14px;
+    }
+    .empty-text {
+      margin-top: 20px;
+      font: 500 14px/20px var(--font-body);
+      color: var(--text-secondary);
+      letter-spacing: 0.4px;
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+<body data-page-id="018" data-family="master_02">
+  <div class="phone-shell">
+    <header class="search-header">
+      <div class="status-bar">
+        <span class="tabular">9:41</span>
+        <span class="icons">
+          <span class="ms">signal_cellular_alt</span>
+          <span class="ms">wifi</span>
+          <span class="ms">battery_full</span>
+        </span>
+      </div>
+      <div class="search-nav">
+        <button type="button" class="back-btn plain" data-back="frame_017.html" aria-label="返回">
+          <span class="ms">chevron_left</span>
+        </button>
+        <div class="search-box">
+          <input id="search-input" type="text" value="你好" aria-label="搜索关键词">
+          <button type="button" class="clear-btn" data-clear-input="search-input" data-href="frame_017.html" aria-label="清除关键词">
+            <span class="ms" style="font-size:17px">close</span>
+          </button>
+          <a class="search-submit" href="frame_019.html" aria-label="搜索">
+            <span class="ms">search</span>
+          </a>
+        </div>
+      </div>
+    </header>
 
-  <div class="searchbar">
-    <a class="back-btn plain" href="frame_017.html" data-back="frame_017.html" aria-label="返回"><span class="ms">chevron_left</span></a>
-    <label class="box">
-      <input type="search" value="你好">
-      <a class="clear" href="frame_017.html" aria-label="清除"><span class="ms">close</span></a>
-      <a class="go" href="frame_019.html" aria-label="搜索"><span class="ms">search</span></a>
-    </label>
+    <main class="empty-stage">
+      <div class="empty-emblem" aria-hidden="true">
+        <span class="ms fill spark-top">auto_awesome</span>
+        <div class="empty-doc">
+          <span class="ms">description</span>
+        </div>
+        <span class="ms fill spark-btm">auto_awesome</span>
+      </div>
+      <div class="empty-text">暂无数据</div>
+    </main>
   </div>
-
-  <img class="img empty-art" src="../assets/f018_empty.png" alt="空状态插画">
-  <p class="empty-text">暂无数据</p>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

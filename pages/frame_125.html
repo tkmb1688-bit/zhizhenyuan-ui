@@ -1,72 +1,102 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>125 股权质押（发起质押表单页）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { min-height: 844px; background: var(--bg-page); }
-  .head { height: 146px; background: var(--gradient-primary-card); }
-  .navbar .title { color: var(--on-primary); }
-  .navbar .back-btn { background: var(--surface-glass-20); }
-  .navbar .right { right: 13px; }
-  .info-btn { display: inline-block; height: 34px; padding: 0 14px; border: 1px solid var(--on-primary-25); border-radius: var(--radius-full); background: var(--accent); color: var(--on-accent); font: 600 14px/32px var(--font-body); }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>125 股权质押（发起质押表单页）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .pledge-hero { padding-bottom: 48px; }
+    .nav-pill {
+      height: 28px; padding: 0 12px; border-radius: var(--radius-full);
+      background: var(--surface-glass-20); border: 1px solid var(--on-primary-25);
+      color: var(--on-primary); font: 600 12px/1 var(--font-body);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .pledge-wrap { padding: 0 16px 28px; position: relative; z-index: 2; }
+    .pledge-card { margin-top: -32px; padding: 18px 16px; }
+    .pledge-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pledge-title { font: 700 16px/22px var(--font-display); color: var(--text-primary); }
+    .pledge-ratio { font: 500 12px/18px var(--font-mono); color: var(--text-secondary); }
+    .pledge-input-box {
+      height: 48px; padding: 0 14px;
+      border-radius: var(--radius-md); background: var(--bg-page-secondary);
+      border: 1px solid var(--border-outline);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .pledge-input-box:focus-within { border-color: var(--primary); background: var(--surface); }
+    .pledge-input-box input {
+      flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+      font: 600 18px/24px var(--font-display); color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .pledge-input-box input::placeholder { font-weight: 400; color: var(--text-muted); }
+    .pledge-unit { font: 600 15px/20px var(--font-body); color: var(--text-primary); flex-shrink: 0; }
+    .pledge-range {
+      margin-top: 10px; font: 400 12px/18px var(--font-mono); color: var(--text-secondary);
+    }
 
-  .panel { position: relative; margin-top: -42px; padding: 0 17px 36px; }
-  .pledge-card { padding: 16px 14px 14px; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
-  .pledge-card .hd { display: flex; align-items: center; justify-content: space-between; }
-  .pledge-card .hd b { font: 600 16px/22px var(--font-display); color: var(--text-primary); }
-  .pledge-card .hd span { font: 400 12px/18px var(--font-body); color: var(--text-secondary); }
-  .pledge-card .inp-box { margin-top: 12px; height: 52px; padding: 0 14px; border-radius: var(--radius-md); background: var(--bg-page-secondary); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-  .pledge-card .inp-box input { flex: 1; min-width: 0; border: 0; background: transparent; font: 500 18px/24px var(--font-body); color: var(--text-primary); padding: 0; }
-  .pledge-card .inp-box input::placeholder { color: var(--text-muted); font-weight: 400; }
-  .pledge-card .inp-box input:focus { outline: none; }
-  .pledge-card .inp-box em { font-style: normal; font: 500 15px/20px var(--font-body); color: var(--text-primary); margin-left: 8px; }
-  .pledge-card .range { margin-top: 10px; font: 400 12px/16px var(--font-body); color: var(--text-muted); }
-
-  .actions { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
-  .actions a { display: block; height: 46px; line-height: 46px; text-align: center; font: 600 16px/46px var(--font-body); }
-  .actions .btn-outline { line-height: 44px; }
-
-  .rules { margin-top: 22px; padding: 16px 14px; border-radius: var(--radius-md); font: 400 13px/22px var(--font-body); color: var(--text-secondary); }
-</style>
+    .pledge-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .pledge-rules {
+      margin-top: 22px; padding: 16px;
+      border-radius: var(--radius-lg); background: var(--surface-card);
+      border: 1px solid var(--border-card);
+      font: 400 13px/23px var(--font-body); color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="head">
-    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <div class="navbar">
-      <div class="left"><a class="back-btn" href="frame_124.html" data-back="frame_124.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-      <div class="title">股权质押</div>
-      <div class="right"><a class="info-btn" href="frame_126.html">说明</a></div>
-    </div>
-  </div>
-
-  <section class="panel">
-    <div class="card pledge-card">
-      <div class="hd">
-        <b>质押数量</b>
-        <span>稀释比例 0.005</span>
+<body data-page-id="125" data-family="master_08">
+  <div class="phone-shell">
+    <header class="hero-navy pledge-hero">
+      <div class="status-bar on-dark">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
       </div>
-      <label class="inp-box">
-        <input type="text" placeholder="请输入质押数量">
-        <em>个</em>
-      </label>
-      <div class="range">质押范围 1000-50000 USDT</div>
-    </div>
+      <div class="nav-bar on-dark">
+        <div class="nav-left">
+          <button type="button" class="back-btn glass" data-back="frame_124.html" aria-label="返回">
+            <span class="ms">chevron_left</span>
+          </button>
+        </div>
+        <h1 class="nav-title">股权质押</h1>
+        <div class="nav-right">
+          <a class="nav-pill" href="frame_133.html">说明</a>
+        </div>
+      </div>
+    </header>
 
-    <div class="actions">
-      <a class="btn-primary" href="frame_170.html">单次质押</a>
-      <a class="btn-outline" href="frame_126.html">全部质押</a>
-    </div>
+    <main class="page-body pledge-wrap">
+      <!-- 质押输入卡片 -->
+      <section class="card card-lg pledge-card">
+        <div class="pledge-head">
+          <span class="pledge-title">质押数量</span>
+          <span class="pledge-ratio tabular">稀释比例 0.005</span>
+        </div>
+        <div class="pledge-input-box">
+          <input type="text" inputmode="decimal" placeholder="请输入质押数量" aria-label="质押数量">
+          <span class="pledge-unit">个</span>
+        </div>
+        <div class="pledge-range tabular">质押范围 1000-50000 USDT</div>
+      </section>
 
-    <div class="card rules">
-      注意:质押股权才会产生收益!质押周期为365天，单次最低质押数量100股 质押规则:质押的股权数量乘以股价再乘以质押比例。例如:质押100股，质押比例为 0.005，股价为1 USDT，则每天收益为 100USDTx0.005x1USDT=0.5 USDT 收益规则:从质押的时间点算起，第一笔分红会立即到账，之后每24小时为一个分红周期!
-    </div>
-  </section>
-</div>
-<script src="../interaction.js"></script>
+      <!-- 操作按钮组 -->
+      <div class="pledge-actions">
+        <a class="btn-primary btn-block" href="frame_126.html">单次质押</a>
+        <a class="btn-outline btn-block" href="frame_126.html">全部质押</a>
+      </div>
+
+      <!-- 底部规则说明框（100% 逐字还原原图） -->
+      <section class="pledge-rules" aria-label="质押说明">
+        注意:质押股权才会产生收益!质押周期为365天，单次最低质押数量100股 质押规则:质押的股权数量乘以股价再乘以质押比例。例如:质押100股，质押比例为 0.005，股价为1 USDT，则每天收益为 100USDTx0.005x1USDT=0.5 USDT 收益规则:从质押的时间点算起，第一笔分红会立即到账，之后每24小时为一个分红周期!
+      </section>
+    </main>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

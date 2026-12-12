@@ -1,54 +1,59 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>134 计算器（空表单）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { min-height: 844px; }
-  .head { position: relative; height: 122px; background: linear-gradient(to bottom, var(--primary-start), var(--primary) 70%, var(--bg-page)); }
-  .head .illus { position: absolute; left: 225px; top: 29px; width: 160px; height: 112px; }
-  .head .statusbar, .head .navbar { position: relative; z-index: 1; }
-  .navbar .title { color: var(--on-primary); }
-  .navbar .back-btn { background: var(--surface-glass-20); }
-  .form { position: relative; z-index: 2; padding: 0 17px; }
-  .field .lb { padding-left: 12px; height: 22px; font: 500 13px/22px var(--font-body); color: var(--text-primary); }
-  .field + .field { margin-top: 15px; }
-  .box { height: 57px; display: flex; align-items: center; padding: 0 20px 0 17px; border-radius: var(--radius-full); }
-  .box input { flex: 1; min-width: 0; border: 0; background: transparent; font: 400 14px/20px var(--font-body); color: var(--text-primary); padding: 0; }
-  .box input.lg { font-size: 15px; }
-  .box input::placeholder { color: var(--text-muted); }
-  .box input:focus { outline: none; }
-  .box .unit { font: 500 14px/1 var(--font-body); color: var(--text-primary); }
-  .box .ms { font-size: 18px; color: var(--text-primary); }
-  .box.select { width: 100%; cursor: pointer; }
-  .box.select span:first-child { flex: 1; text-align: left; font: 400 15px/20px var(--font-body); color: var(--text-muted); }
-  .go { display: block; margin: 28px 17px 0; height: 48px; text-align: center; font: 600 15px/48px var(--font-body); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>134 计算器（投资收益计算器）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+
+    .hdr-deco { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 16px 0; position: relative; z-index: 1; }
+    .hdr-deco .coupon-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: var(--radius-md);
+      background: var(--color-accent); color: var(--on-accent); font: 700 16px/20px var(--font-display); box-shadow: var(--shadow-sm);
+    }
+    .page-pad { padding: 0 16px; }
+    .sec-gap { height: 24px; flex-shrink: 0; }
+
+    .hero-calc { padding-bottom: 18px; }
+    .calc-form { margin: 20px 24px 0; display: flex; flex-direction: column; gap: 14px; font-variant-numeric: tabular-nums; }
+    .calc-form .field-pill { box-shadow: var(--shadow-xs); }
+    .calc-form label.lb, .calc-form .lb { display: block; margin-bottom: 6px; font: 600 14px/20px var(--font-body); color: var(--text-primary); }
+    .calc-form input { font-variant-numeric: tabular-nums; }
+    .calc-form .unit { font: 500 14px/20px var(--font-body); color: var(--text-secondary); }
+    .calc-form .sel { width: 100%; text-align: left; color: var(--text-secondary); font-size: 14px; display: flex; align-items: center; justify-content: space-between; }
+    .calc-form .sel .ms { color: var(--text-secondary); }
+
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="head">
-    <img class="illus" src="../assets/f134_illus.png" alt="插画">
-    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <div class="navbar">
-      <span class="left"><a class="back-btn" href="frame_109.html" data-back="frame_109.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
-      <span class="title">计算器</span>
-    </div>
+<body data-page-id="134" data-family="master_09">
+  <div class="phone-shell">
+    <header class="hero-navy hero-calc">
+      <div class="status-bar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+      <div class="nav-bar on-dark"><div class="nav-left"><a class="back-btn glass" href="frame_124.html" data-back="frame_124.html" aria-label="返回"><span class="ms">chevron_left</span></a></div><div class="nav-title">计算器</div><div class="nav-right"></div></div>
+      <div class="hdr-deco">
+        <span class="icon-box glass round"><span class="ms">account_balance_wallet</span></span>
+        <span class="icon-box glass round"><span class="ms">calculate</span></span>
+        <span class="icon-box glass round"><span class="ms">bar_chart</span></span>
+      </div>
+    </header>
+    <form class="calc-form tabular" onsubmit="return false">
+      <div><label class="lb" for="amt">投资金额</label>
+        <div class="field-pill"><input id="amt" type="number" inputmode="decimal" placeholder="请输入投资金额"></div></div>
+      <div><span class="lb">投资模式</span>
+        <div class="field-pill"><button type="button" class="sel" data-toggle><span>请选择投资模式</span><span class="ms">chevron_right</span></button></div></div>
+      <div><label class="lb" for="rate">投资利率</label>
+        <div class="field-pill"><input id="rate" type="number" inputmode="decimal" placeholder="请输入投资利率"><span class="unit">%</span></div></div>
+      <div><label class="lb" for="days">投资时间</label>
+        <div class="field-pill"><input id="days" type="number" inputmode="numeric" placeholder="请输入天数"><span class="unit">天</span></div></div>
+      <div><label class="lb" for="times">投资周期</label>
+        <div class="field-pill"><input id="times" type="number" inputmode="numeric" placeholder="请输入投资周期"><span class="unit">次</span></div></div>
+      <a class="btn-primary btn-block" href="frame_135.html" style="height:48px;margin-top:10px">开始计算</a>
+    </form>
+    <div class="sec-gap"></div>
   </div>
-
-  <div class="form">
-    <div class="field"><div class="lb">投资金额</div><label class="box input"><input class="lg" type="text" placeholder="请输入投资金额"></label></div>
-    <div class="field"><div class="lb">投资模式</div><button type="button" class="box input select"><span>请选择投资模式</span><span class="ms">chevron_right</span></button></div>
-    <div class="field"><div class="lb">投资利率</div><label class="box input"><input type="text" placeholder="请输入投资利率"><span class="unit">%</span></label></div>
-    <div class="field"><div class="lb">投资时间</div><label class="box input"><input type="text" placeholder="请输入天数"><span class="unit">天</span></label></div>
-    <div class="field"><div class="lb">投资周期</div><label class="box input"><input type="text" placeholder="请输入投资周期"><span class="unit">次</span></label></div>
-  </div>
-
-  <a class="btn-primary go" href="frame_135.html">开始计算</a>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

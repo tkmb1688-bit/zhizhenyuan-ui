@@ -1,47 +1,62 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>106 提现申请已提交结果页</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 844px; }
-  .navbar { justify-content: flex-start; }
-  .icon { display: block; width: 100px; height: 104px; margin: 30px auto 0; }
-  h1 { margin: 22px 0 0; text-align: center; font: 600 18px/26px var(--font-display); color: var(--text-primary); }
-  .sub { margin-top: 6px; text-align: center; font: 400 14px/20px var(--font-body); color: var(--text-secondary); }
-  .detail { margin: 18px 33px 0; padding: 8px 16px 16px; border-radius: var(--radius-lg); }
-  .detail .r { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--divider-soft); font: 400 13px/16px var(--font-body); }
-  .detail .r span:first-child { color: var(--text-secondary); flex: none; }
-  .detail .r span:last-child { color: var(--text-primary); text-align: right; word-break: break-all; }
-  .back-big { display: block; margin: 17px 33px 0; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>106 提现申请已提交（结果页）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .rs-hero { padding: 0 16px 26px; text-align: center; }
+    .rs-icon {
+      width: 88px; height: 88px; margin: 14px auto 0; border-radius: var(--radius-full);
+      background: var(--surface-glass-20); border: 1px solid var(--on-primary-25);
+      display: flex; align-items: center; justify-content: center; color: var(--text-inverse);
+      box-shadow: var(--shadow-card);
+    }
+    .rs-icon .ms { font-size: 48px; }
+    .rs-title { margin: 14px 0 0; font: 700 20px/28px var(--font-display); }
+    .rs-sub { margin-top: 6px; font-size: 14px; color: var(--on-primary-80); }
+    .rs-body { flex: 1; padding: 16px; }
+    .rs-card { padding: 4px 16px; }
+    .rs-card .kv-row { padding: 13px 0; align-items: flex-start; }
+    .rs-card .kv-row .k { color: var(--text-secondary); flex-shrink: 0; }
+    .rs-card .kv-row .v { word-break: break-all; max-width: 230px; }
+    .rs-act { margin-top: 20px; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <div class="left"><a class="back-btn" href="frame_105.html" data-back="frame_105.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+<body data-page-id="106" data-family="master_07">
+  <div class="phone-shell">
+    <header class="hero-navy rs-hero">
+      <div class="status-bar on-dark" style="padding-left:10px;padding-right:6px">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+      <div class="nav-bar on-dark" style="padding:0">
+        <div class="nav-left"><a class="back-btn glass" href="frame_105.html" data-back="frame_105.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+      </div>
+      <div class="rs-icon"><span class="ms fill">task_alt</span></div>
+      <h1 class="rs-title">提现申请已提交</h1>
+      <div class="rs-sub">1-3个工作日到账</div>
+    </header>
+
+    <main class="rs-body">
+      <section class="card card-lg rs-card">
+        <div class="kv-row"><span class="k">提现方式</span><span class="v">银行卡</span></div>
+        <div class="kv-row"><span class="k">提现账号</span><span class="v tabular">4tgdsgdfsgvdsfbdfbsngndhfmnsdnhfnhdfmndf</span></div>
+        <div class="kv-row"><span class="k">提现金额</span><span class="v tabular">129 USDT</span></div>
+        <div class="kv-row"><span class="k">实际到账</span><span class="v tabular">129 USDT</span></div>
+        <div class="kv-row"><span class="k">手续费</span><span class="v tabular">129 USDT</span></div>
+        <div class="kv-row"><span class="k">发起时间</span><span class="v tabular">2024-7-30 12:34</span></div>
+        <div class="kv-row"><span class="k">订单编号</span><span class="v tabular">TH388919999999000000</span></div>
+      </section>
+      <div class="rs-act">
+        <a class="btn-primary btn-block" href="frame_105.html" data-back="frame_105.html">返回</a>
+      </div>
+    </main>
+    <div class="home-indicator"></div>
   </div>
-
-  <img class="icon" src="../assets/f106_success.png" alt="提交成功">
-  <h1>提现申请已提交</h1>
-  <div class="sub">1-3个工作日到账</div>
-
-  <div class="card detail">
-    <div class="r"><span>提现方式</span><span>银行卡</span></div>
-    <div class="r"><span>提现账号</span><span>4tgdsgdfsgvdsfbdfbsngndhfmnsdnhfnhdfmndf</span></div>
-    <div class="r"><span>提现金额</span><span>129 USDT</span></div>
-    <div class="r"><span>实际到账</span><span>129 USDT</span></div>
-    <div class="r"><span>手续费</span><span>129 USDT</span></div>
-    <div class="r"><span>发起时间</span><span>2024-7-30 12:34</span></div>
-    <div class="r"><span>订单编号</span><span>TH388919999999000000</span></div>
-  </div>
-
-  <a class="btn-primary back-big" href="frame_105.html">返回</a>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

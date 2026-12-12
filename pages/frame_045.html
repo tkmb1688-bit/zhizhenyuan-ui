@@ -1,67 +1,169 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>045 知识学堂（分类问答列表页）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 845px; min-height: 0; }
-  .head { position: relative; }
-  .head .statusbar { position: relative; z-index: 2; height: 40px; background: var(--surface); }
-  .head .banner { display: block; width: 390px; height: 117px; object-fit: cover; }
-  .navbar { position: absolute; left: 0; right: 0; top: 44px; height: 42px; z-index: 3; }
-  .navbar .title { color: var(--on-primary); }
-  .tabs-wrap { padding: 17px 0 0 16px; display: flex; gap: 10px; overflow: hidden; }
-  .pill { flex: none; min-width: 54px; height: 31px; padding: 0 14px; border-radius: var(--radius-full);
-          border: 1px solid var(--border-control); background: var(--surface); color: var(--text-secondary);
-          font: 500 14px/29px var(--font-body); text-align: center; }
-  .pill.is-active { background: var(--gradient-primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
-  .qa-list { padding: 17px 16px 0; display: flex; flex-direction: column; gap: 14.5px; }
-  .qa { display: flex; flex-direction: column; justify-content: space-between; padding: 14px 16px 12px; height: 107px; }
-  .qa .q { font: 500 15px/21px var(--font-body); color: var(--text-primary); }
-  .qa .ft { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--divider-soft); }
-  .qa .more { font: 500 13px/16px var(--font-body); color: var(--primary); }
-  .qa .ms { font-size: 18px; color: var(--text-secondary); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>045 知识学堂（分类问答列表页）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .acad-hero { padding-bottom: 22px; }
+    .acad-stage {
+      margin: 8px 16px 0;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-glass-12);
+      border: 1px solid var(--on-primary-25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .acad-prop {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      background: var(--surface-glass-15);
+      border: 1px solid var(--on-primary-25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--on-primary-90);
+      font-size: 10px;
+    }
+    .acad-prop .ms { font-size: 24px; color: var(--on-primary); }
+    .acad-center {
+      flex: 1;
+      height: 76px;
+      border-radius: var(--radius-md);
+      background: var(--surface-glass-20);
+      border: 1px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      position: relative;
+    }
+    .acad-center .ms { font-size: 36px; color: var(--accent); }
+    .acad-center span.lbl {
+      font: 600 11px/14px var(--font-body);
+      color: var(--on-primary);
+    }
+    .tab-bar-wrap {
+      padding: 14px 16px 6px;
+    }
+    .qa-list {
+      padding: 8px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .qa-card {
+      padding: 16px 15px 13px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-variant-numeric: tabular-nums;
+      transition: transform var(--ease-fast), box-shadow var(--ease-fast);
+    }
+    .qa-card:active { transform: scale(0.99); }
+    .qa-title {
+      font: 600 15px/22px var(--font-body);
+      color: var(--text-primary);
+    }
+    .qa-foot {
+      padding-top: 11px;
+      border-top: 1px dashed var(--border-base);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .qa-more {
+      font: 600 13px/18px var(--font-body);
+      color: var(--primary);
+    }
+    .qa-arrow {
+      font-size: 18px;
+      color: var(--text-secondary);
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="head">
-    <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <img class="banner" src="../assets/f045_banner.png" alt="知识学堂头图">
-    <div class="navbar">
-      <div class="left"><a class="back-btn" href="frame_037.html" data-back="frame_037.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-      <div class="title">知识学堂</div>
+<body data-page-id="045" data-family="master_03">
+  <div class="phone-shell">
+    <header class="hero-navy acad-hero">
+      <div class="status-bar on-dark">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+      <div class="nav-bar on-dark">
+        <div class="nav-left">
+          <a class="back-btn glass" href="frame_037.html" data-back="frame_037.html" aria-label="返回">
+            <span class="ms">chevron_left</span>
+          </a>
+        </div>
+        <h1 class="nav-title">知识学堂</h1>
+      </div>
+      <div class="acad-stage" aria-hidden="true">
+        <div class="acad-prop">
+          <span class="ms">public</span>
+          <span>百科</span>
+        </div>
+        <div class="acad-center">
+          <span class="ms fill">school</span>
+          <span class="lbl">学习中心</span>
+        </div>
+        <div class="acad-prop">
+          <span class="ms">headphones</span>
+          <span>音频</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="tab-bar-wrap">
+      <div class="pill-tabs" data-tabs>
+        <button type="button" data-tab class="is-active">Tab</button>
+        <button type="button" data-tab>Tab</button>
+        <button type="button" data-tab>Tab</button>
+        <button type="button" data-tab>Tab</button>
+        <button type="button" data-tab>Tab</button>
+        <button type="button" data-tab>Tab</button>
+        <button type="button" data-tab>Tab</button>
+      </div>
     </div>
-  </div>
 
-  <div class="tabs-wrap" data-tabs>
-    <button type="button" class="pill is-active" data-tab>Tab</button>
-    <button type="button" class="pill" data-tab>Tab</button>
-    <button type="button" class="pill" data-tab>Tab</button>
-    <button type="button" class="pill" data-tab>Tab</button>
-    <button type="button" class="pill" data-tab>Tab</button>
-    <button type="button" class="pill" data-tab>Tab</button>
-    <button type="button" class="pill" data-tab>Tab</button>
-  </div>
+    <main class="qa-list">
+      <a class="card qa-card" href="frame_046.html">
+        <div class="qa-title">安卓系统手机如何下载交易所？手机如何下载交易所？</div>
+        <div class="qa-foot">
+          <span class="qa-more">查看详情</span>
+          <span class="ms qa-arrow">arrow_forward</span>
+        </div>
+      </a>
+      <a class="card qa-card" href="frame_046.html">
+        <div class="qa-title">安卓系统手机如何下载交易所？手机如何下载交易所？</div>
+        <div class="qa-foot">
+          <span class="qa-more">查看详情</span>
+          <span class="ms qa-arrow">arrow_forward</span>
+        </div>
+      </a>
+      <a class="card qa-card" href="frame_046.html">
+        <div class="qa-title">安卓系统手机如何下载交易所？手机如何下载交易所？</div>
+        <div class="qa-foot">
+          <span class="qa-more">查看详情</span>
+          <span class="ms qa-arrow">arrow_forward</span>
+        </div>
+      </a>
+    </main>
 
-  <div class="qa-list">
-    <a class="qa card" href="frame_046.html">
-      <div class="q">安卓系统手机如何下载交易所? 手机如何下载交易所?</div>
-      <div class="ft"><span class="more">查看详情</span><span class="ms">arrow_forward</span></div>
-    </a>
-    <a class="qa card" href="frame_046.html">
-      <div class="q">安卓系统手机如何下载交易所? 手机如何下载交易所?</div>
-      <div class="ft"><span class="more">查看详情</span><span class="ms">arrow_forward</span></div>
-    </a>
-    <a class="qa card" href="frame_046.html">
-      <div class="q">安卓系统手机如何下载交易所? 手机如何下载交易所?</div>
-      <div class="ft"><span class="more">查看详情</span><span class="ms">arrow_forward</span></div>
-    </a>
+    <div style="margin-top:auto" class="home-indicator"></div>
   </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

@@ -1,36 +1,41 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>114 余额宝-转出成功页</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .st { margin-top: 63px; display: flex; justify-content: center; align-items: center; gap: 8px; font: 400 16px/22px var(--font-body); color: var(--text-primary); }
-  .st .ms { font-size: 22px; color: var(--text-primary); }
-  .amt { margin-top: 8px; text-align: center; font: 700 28px/36px var(--font-display); color: var(--text-primary); }
-  .tip { margin: 45px 17px 0; height: 116px; padding: 16px 17px; background: var(--surface-tinted); border-radius: var(--radius-md); font: 400 14px/20.5px var(--font-body); color: var(--text-primary); }
-  .tip p { margin: 0; }
-  .done { display: block; margin: 26px auto 0; width: 208px; height: 49px; font: 600 15px/47px var(--font-body); text-align: center; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>114 余额宝-转出成功页</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .ok-hero { padding-bottom: 32px; text-align: center; }
+    .ok-title { margin-top: 28px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 500 16px/24px var(--font-body); color: var(--on-primary-90); }
+    .ok-title .ms { font-size: 24px; color: var(--accent); }
+    .ok-amt { margin-top: 8px; font: 700 30px/38px var(--font-display); letter-spacing: -0.25px; font-variant-numeric: tabular-nums; position: relative; z-index: 1; }
+    .ok-tips { margin: 24px 16px 0; padding: 14px 16px; border-radius: var(--radius-lg); font: 400 14px/26px var(--font-body); font-variant-numeric: tabular-nums; }
+    .ok-done { margin: 20px auto 24px; width: 250px; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+<body data-page-id="114" data-family="master_07">
+  <div class="phone-shell">
+    <header class="hero-navy ok-hero">
+      <div class="status-bar on-dark" style="padding-left:10px;padding-right:6px">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+      <div class="ok-title"><span class="ms">check_circle</span><span>转出成功</span></div>
+      <div class="ok-amt">4,573.08 USDT</div>
+    </header>
 
-  <div class="st"><span class="ms">check_circle</span>转出成功</div>
-  <div class="amt">4,573.08 USDT</div>
+    <section class="card-tinted ok-tips">
+      <div>这里是提示：</div>
+      <div>2026.12.01 开始计算收益</div>
+      <div>2026.12.01 到账</div>
+      <div>2026.12.01 开始计算收益</div>
+    </section>
 
-  <div class="tip">
-    <p>这里是提示：</p>
-    <p>2026.12.01 开始计算收益</p>
-    <p>2026.12.01 到账</p>
-    <p>2026.12.01 开始计算收益</p>
+    <a class="btn-outline ok-done" href="frame_108.html">完成</a>
   </div>
-
-  <a class="btn-outline done" href="frame_108.html">完成</a>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

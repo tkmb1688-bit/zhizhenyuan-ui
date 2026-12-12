@@ -1,79 +1,230 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>217 团长等级详情（新锐团长态）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 845px; min-height: 0; }
-  .phone::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 330px; background: linear-gradient(to bottom, var(--surface-tinted), var(--bg-page)); }
-  .statusbar { position: relative; margin-top: 4px; }
-  .abs { position: absolute; }
-  .back-btn { left: 15px; top: 52px; width: 33px; height: 33px; }
-  .lv-title { left: 0; right: 0; top: 92px; text-align: center; font: 700 19px/24px var(--font-display); color: var(--text-primary); }
-  .lv-tag { left: 50%; top: 121px; transform: translateX(-50%); height: 18px; padding: 0 8px; border-radius: var(--radius-sm); font: 500 11px/16px var(--font-body);
-            background: var(--bg-page-secondary); border: 1px solid var(--border); white-space: nowrap; }
-  .lv-tag.done { color: var(--text-secondary); }
-  .lv-tag.lock { color: var(--text-muted); }
-  .badge { left: 124px; top: 150px; width: 143px; height: 145px; border-radius: var(--radius-full); }
-  .arrow { top: 205px; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; color: var(--accent); }
-  .arrow .ms { font-size: 26px; }
-  .arrow.l { left: 25px; } .arrow.r { left: 340px; }
-  .cur { left: 12px; top: 313px; width: 366px; height: 152px; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
-  .cur .ln { position: absolute; left: 13px; right: 13px; top: 15px; height: 24px; display: flex; justify-content: space-between; align-items: center; font: 400 14px/20px var(--font-body); color: var(--on-primary-90); }
-  .cur .ln b { display: inline-flex; align-items: center; gap: 6px; font: 600 17px/24px var(--font-display); color: var(--on-primary); }
-  .cur .ln b img { width: 25px; height: 25px; }
-  .cur .tip { position: absolute; left: 12px; right: 13px; top: 48px; height: 45px; border-radius: var(--radius); background: var(--surface-glass-15);
-              padding: 6px 9px; font: 400 12px/16px var(--font-body); color: var(--on-primary-80); }
-  .cur .btns { position: absolute; left: 12px; right: 13px; top: 106px; display: flex; gap: 8px; }
-  .cur .btns > * { flex: 1; height: 33px; border-radius: var(--radius-full); background: var(--surface-glass-20); border: 1px solid var(--on-primary-70);
-                   color: var(--on-primary); text-align: center; font: 500 15px/31px var(--font-body); }
-  .sec { left: 0; right: 0; top: 486px; height: 24px; display: flex; justify-content: center; align-items: center; gap: 8px; font: 600 18px/24px var(--font-display); color: var(--text-primary); }
-  .sec img { width: 17px; height: 22px; }
-  .ev { left: 17px; width: 356px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
-  .ev .t { position: absolute; left: 16px; right: 16px; top: 17px; display: flex; justify-content: space-between; align-items: center; }
-  .ev .t h3 { margin: 0; font: 600 16px/22px var(--font-display); color: var(--text-primary); }
-  .ev .t span { font: 400 14px/20px var(--font-body); color: var(--text-secondary); word-spacing: 4px; }
-  .ev .bar { position: absolute; left: 17px; right: 16px; top: 52px; height: 5px; border-radius: var(--radius-full); background: var(--bg-page-secondary); overflow: hidden; }
-  .ev .bar i { display: block; height: 100%; border-radius: var(--radius-full); background: var(--gradient-primary); }
-  .ev .st { position: absolute; left: 17px; top: 71px; font: 400 12px/18px var(--font-body); color: var(--text-muted); }
-  .ev .st b { margin-left: 8px; font: 600 13px/18px var(--font-body); color: var(--text-primary); }
-  .ev .pct { position: absolute; right: 17px; top: 76px; font: 700 24px/28px var(--font-display); color: var(--text-price); }
-  .ev .ok { position: absolute; right: 16px; top: 73px; width: 63px; height: 33px; border-radius: var(--radius-full); text-align: center; font: 500 15px/33px var(--font-body); }
-  .ev .note { position: absolute; left: 22px; top: 121px; font: 400 12px/18px var(--font-body); color: var(--text-muted); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>217 团长等级-新锐团长</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .ll-hero { padding: 0 16px 24px; }
+    .ll-head { text-align: center; margin-top: 2px; }
+    .ll-head h1 { margin: 0; font: 700 22px/30px var(--font-display); color: var(--on-primary); }
+    .ll-status-pill {
+      display: inline-block; margin-top: 6px; padding: 3px 12px;
+      border-radius: var(--radius-full); background: var(--accent);
+      color: var(--on-accent); font: 600 11px/16px var(--font-body);
+    }
+    .ll-carousel {
+      margin-top: 14px; display: flex; align-items: center;
+      justify-content: space-between; padding: 0 12px;
+    }
+    .hero-navy .ll-arrow {
+      width: 34px; height: 34px; border-radius: var(--radius-full);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-inverse); background: var(--surface-glass-15);
+      border: 1px solid var(--on-primary-25); transition: transform var(--ease-fast);
+    }
+    .ll-arrow:active { transform: scale(0.92); }
+    .ll-emblem {
+      width: 100px; height: 100px; border-radius: var(--radius-full);
+      background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--info-soft) 35%, transparent), var(--surface-glass-12));
+      border: 2.5px solid var(--info-soft);
+      box-shadow: 0 0 0 6px var(--surface-glass-12), var(--shadow-card);
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .ll-emblem-inner {
+      width: 72px; height: 72px; border-radius: var(--radius-full);
+      background: color-mix(in srgb, var(--info) 30%, var(--surface-glass-20));
+      border: 1.5px solid var(--on-primary-25);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--on-primary);
+    }
+    .ll-emblem-inner .ms { font-size: 40px; }
+    .ll-emblem-gem {
+      position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%) rotate(45deg);
+      width: 10px; height: 10px; background: var(--info-soft); border: 1.5px solid var(--primary);
+    }
+    .ll-dots {
+      margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .ll-dots a {
+      width: 6px; height: 6px; border-radius: var(--radius-full);
+      background: var(--on-primary-25); transition: width var(--ease-fast);
+    }
+    .ll-dots a.is-active { width: 18px; background: var(--accent); }
+    .ll-current-card {
+      margin-top: 16px; padding: 16px; border-radius: var(--radius-lg);
+      background: var(--surface); color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .ll-current-row { display: flex; align-items: center; justify-content: space-between; }
+    .ll-current-val {
+      display: inline-flex; align-items: center; gap: 6px;
+      font: 700 16px/22px var(--font-display); color: var(--primary);
+    }
+    .ll-current-val .ms { font-size: 19px; color: var(--accent); }
+    .ll-tip {
+      margin-top: 10px; padding: 10px 12px; border-radius: var(--radius-md);
+      background: var(--bg-page-secondary); border: 1px solid var(--border-base);
+      color: var(--text-secondary); font: 400 11px/18px var(--font-body);
+    }
+    .ll-actions {
+      margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .ll-actions a {
+      height: 32px; border-radius: var(--radius-full);
+      background: var(--surface-tinted);
+      border: 1px solid var(--color-primary);
+      color: var(--color-primary);
+      font: 600 12px/1 var(--font-body);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ll-sec-title {
+      margin: 20px 16px 12px; display: flex; align-items: center;
+      justify-content: center; gap: 8px;
+    }
+    .ll-sec-title h2 { margin: 0; font: 700 16px/24px var(--font-display); color: var(--text-primary); }
+    .ll-sec-title .ms { font-size: 18px; color: var(--accent); }
+    .ll-eval-list { padding: 0 16px 24px; display: flex; flex-direction: column; gap: 12px; }
+    .ll-eval-card { padding: 16px; border-radius: var(--radius-lg); }
+    .ll-eval-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ll-eval-name { font: 600 16px/22px var(--font-display); color: var(--text-primary); }
+    .ll-eval-target { font: 500 12px/18px var(--font-body); color: var(--text-secondary); }
+    .ll-bar-track {
+      margin-top: 12px; height: 8px; border-radius: var(--radius-full);
+      background: var(--bg-page-secondary); overflow: hidden;
+    }
+    .ll-bar-fill { height: 100%; border-radius: var(--radius-full); background: var(--gradient-primary); }
+    .ll-eval-foot {
+      margin-top: 12px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+    }
+    .ll-eval-meta {
+      display: flex; flex-direction: column; gap: 3px;
+      font: 400 12px/18px var(--font-body); color: var(--text-secondary);
+    }
+    .ll-eval-meta strong { color: var(--text-primary); font-weight: 700; margin-left: 4px; }
+    .ll-pct { font: 700 22px/26px var(--font-display); color: var(--primary); }
+    .ll-done-pill {
+      padding: 4px 13px; border-radius: var(--radius-full);
+      background: var(--surface-tinted); color: var(--color-primary);
+      border: 1px solid var(--color-primary);
+      font: 600 12px/16px var(--font-body);
+    }
+    .ll-eval-note { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border-base); font: 400 11px/16px var(--font-body); color: var(--text-secondary); }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <a class="abs back-btn" href="frame_116.html" data-back="frame_116.html" aria-label="返回"><span class="ms">chevron_left</span></a>
-  <div class="abs lv-title">新锐团长</div>
-  <span class="abs lv-tag done">已达成</span>
-  <img class="abs badge" src="../assets/f217_badge.png" alt="新锐团长徽章">
-  <a class="abs arrow l" href="frame_216.html" aria-label="上一级"><span class="ms">chevron_left</span></a>
-  <a class="abs arrow r" href="frame_218.html" aria-label="下一级"><span class="ms">chevron_right</span></a>
-  <section class="abs cur card-hero">
-    <div class="ln"><span>您的当前等级</span><b><img src="data:image/png;base64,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" alt="">中坚团长</b></div>
-    <div class="tip">提示：如果各项数据都显示已达标，等级却没更新，请点击下方「我的团队」即可更新等级状态</div>
-    <div class="btns"><a href="frame_116.html">我的团队</a><button type="button">规则说明</button><a href="frame_222.html">查看奖励</a></div>
-  </section>
-  <h2 class="abs sec"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAaCAYAAAC3g3x9AAADXElEQVR42p1VS28bVRT+zvXYicePePL0OHHzaFo1LaWREIVKSIgKqSBYsgwSUhesu6lAopK96KaoEuq2C2DVn1F1U4R4BaEmIjTFOMTjiVOPM7brzOPOZeHB6djjpnA2ls4cf/c75/vuPYSZt9EN8n8FAkF+XohgTvTV+cGOip7DPC6GgAGAFCwMUHv5A0IZBqgCxAhCux8bkUclohchB1tjwTZ8ip6H+dNLn63d+NZau3rVyS/kBYTofqYX05ZCDxQCh+3DtZMrr2BueQU1bRe6XotazZYDwfpEEce13GUxIsfvGbqGkWgUp8+dx8SEYoPzQfWHztA/iBiDJMsoPbj75aP1dTT3dUxOTUOOywOOApEPTGEtC4BFsHhySVx+9zLWPv8az9ptbPz8A1JjY/CEABgN1wUEiOcBiQDOYVsWZrIqTp1ZwVz+BH5b/wW1Wg0uWCFo8jBbCbAebX/QVX2Pvn/4HTotE6urqzhz9hwaDRPlx4+LYGzQ4H1jiCC5cKQYETzXhc3dZceyX83lcpgYV6BVNJR3doqebeMIlELFjCAxH8h9+MXN2U5p+xvbtvFXqQTX9SBJMWjV6qfthnF7gOUAYHIhkGuX/jTfe/8DXHz9DSSSGezpe9jYeISdcjnDHUcE7BJinb677CEWl683Gge3Llx4DdPqArLqCchyGk2zxZ9s/06C8+6Ihrw4EaQWA/ofNJ4+rNeNQjQ2iumZOWSUSUxN5aBkFBiGUajXa8UeYEgEZ+hfu2bLLGrV6ida5e+M8BiU8Syyah6JRBJadbdgGk+LwwCl0OeOc+iV8qJRr+GPrU2uqrMsn19CMqUgOzMLXa/AabcQJtCAKP/6iyIScuq8WDl7kdTZZciJDLgHNM0GoqNy1div/hR+aXorIAgYjSdw6dIV8dY7HyGjZOFyDse20Hlmwqhr2Nr8EVvbv361+2Tz2vEMiSA8D4f24ceubY2nxrJIKwriiRGk0mmMT+agzp2Hkp58s9M5KBiN/aLwOADyZ9hvASIIj0OvlJavXLs9fe/OdT2dnkB6bAqynAIRA0DodEw0TQPC83r/C285bCkRQyQWQyQSJRD1xHQdy/Fcp+dN6WVWY9ciAty2wGEJAE54zRDb/K/wybDQO9l7hf/7Hv0HkVRgLpErZJ0AAAAASUVORK5CYII=" alt="">升级评估<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAaCAYAAAC3g3x9AAADVklEQVR42pVVS0wTQRj+Znb20YK82oIPKlUEAgpakPjAR6JBoxENMRoTE4+aaKIHPXgznvSs8eDRxBPGi4kardEgahQFaZUY8VEKKgYjLRWw3XZ3PLCUbrsF/C+7OzP7zf9/8833E5Rtx2wQANx4JdNPztOmifnbIpglWCaQFdjMhhlradronDtbTnOeBU6x0OAc4BxMlrCtbWcjFej0JqnsyDyAmSXpGjy1VefbDx/kNZV1PRUrPByUZmVPzRwiN4ciQ2lJyaWW3W2oXrseBQV5WbSbAckc5WoaNuxpbaqsqUGJ04VYNIyx32EgmUj7j2cAcqNMQiwPI+R/f9vpKkUsGsHn/gDsDsdhIkoQRNGUDM3NHzFlTigdmpqYwOf3fgx+CaK6wtNx/OQJ3ryhmTNJTlGUWzYkLWNKce7ezX0vup6jt7sbDevWYX97OyqrqhGPx6ElE/8hG84BQnB29fZoJBxRl5W74W30QhJFvOvrQ3Ty7xmeTKaoYnOerEk6gNPlkhrq6yBQAS+6nuHJ4058HwpdSV8nIN+zIFFvPXKszmGTTzEm4nX3awSDgxCoACop9ZN/xjug6wAhIGZzyB1UFOF2V/CGtV6srFwFp8OBaDSKR74H8Pt7ia6qACEZJWeahMEfAJSWLh5tat6MRm8TlixdCsYY3vb24NevUeiqmpIDy+kCM3zqOsrcK6Zad+2zNa7fhKKiYiSTCfj9Afh89zHy4xuZ5ZtbAZpvyLKq2utbNu+weZu2QZZtGBgYQKDvFQKBHvz4HiJaImHIazoXZumFM8VLMuyycpxzguddPgwPB/FzZBhr9h7yDN/pCEHXMi4BAbM0BcNMmaxAUfKR0ATk2QuxvMIOh8ONYKdvkEkSScamZsG4ybG5icMbXzsXXTt6OVq7pgWuMjfy8oshKwooEaCqMdjsD1HgLN/46vGtl9N4PO1IU7LhAAiWlK/im1oOoLZ+CwpLiiEaW2o6MD42jg/vnuJN932EQp8IT6hZZsIy/VBUlAtDg/0XI+FRw4AI4rFJhMdGMDERgSjLp0PBj1e5lsx2JnOGxoDAIEoyrgTv5h8DVAAo9OxVE/EYwPV5LwDJ2UZN3gXrjmfRYtncrW1G5PO0h7SxBXY9Pn8jM+IfPo4+61E4gy8AAAAASUVORK5CYII=" alt=""></h2>
-  <section class="abs ev" style="top:527px;height:125px">
-    <div class="t"><h3>个人累计投资</h3><span>达到 44445 USDT</span></div>
-    <div class="bar"><i style="width:60%"></i></div>
-    <div class="st">当前统计(人)：<b>4000</b><br>升级差距(人)：<b>800</b></div>
-    <div class="pct">62%</div>
-  </section>
-  <section class="abs ev" style="top:661px;height:156px">
-    <div class="t"><h3>一级投资人数</h3><span>达到 44445 人</span></div>
-    <div class="bar"><i style="width:100%"></i></div>
-    <div class="st">当前统计(人)：<b>4000</b><br>升级差距(人)：<b>0</b></div>
-    <span class="ok btn-primary">已达成</span>
-    <div class="note">•&nbsp; 统计人数包含VIP1人数</div>
-  </section>
-</div>
-<script src="../interaction.js"></script>
+<body data-page-id="217" data-family="master_15">
+  <div class="phone-shell">
+    <header class="hero-navy ll-hero">
+      <div class="status-bar on-dark" style="padding-left:6px;padding-right:4px">
+        <span>9:41</span>
+        <span class="icons">
+          <span class="ms">signal_cellular_alt</span>
+          <span class="ms">wifi</span>
+          <span class="ms">battery_full</span>
+        </span>
+      </div>
+      <div class="nav-bar on-dark" style="padding-left:0;padding-right:0">
+        <div class="nav-left">
+          <button type="button" class="back-btn glass" data-back="frame_074.html" aria-label="返回">
+            <span class="ms">chevron_left</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ll-head">
+        <h1>新锐团长</h1>
+        <span class="ll-status-pill">已达成</span>
+      </div>
+
+      <div class="ll-carousel">
+        <a class="ll-arrow" href="frame_216.html" aria-label="上一等级">
+          <span class="ms">chevron_left</span>
+        </a>
+        <div class="ll-emblem" aria-label="新锐团长徽章">
+          <div class="ll-emblem-inner">
+            <span class="ms fill">bolt</span>
+          </div>
+          <span class="ll-emblem-gem"></span>
+        </div>
+        <a class="ll-arrow" href="frame_218.html" aria-label="下一等级">
+          <span class="ms">chevron_right</span>
+        </a>
+      </div>
+
+      <nav class="ll-dots" aria-label="团长等级切换">
+        <a href="frame_216.html" title="无团长身份"></a>
+        <a class="is-active" href="frame_217.html" title="新锐团长"></a>
+        <a href="frame_218.html" title="精进团长"></a>
+        <a href="frame_219.html" title="中坚团长"></a>
+        <a href="frame_220.html" title="卓越团长"></a>
+        <a href="frame_221.html" title="凌云团长"></a>
+      </nav>
+
+      <section class="ll-current-card">
+        <div class="ll-current-row">
+          <span class="t-body text-secondary">您的当前等级</span>
+          <span class="ll-current-val">
+            <span class="ms fill">military_tech</span>
+            <span>中坚团长</span>
+          </span>
+        </div>
+        <div class="ll-tip">提示：如果各项数据都显示已达标，等级却没更新，请点击下方「我的团队」即可更新等级状态</div>
+        <div class="ll-actions">
+          <a href="frame_116.html">我的团队</a>
+          <a href="frame_222.html">规则说明</a>
+          <a href="frame_222.html">查看奖励</a>
+        </div>
+      </section>
+    </header>
+
+    <main class="page-body">
+      <div class="ll-sec-title">
+        <span class="ms fill">auto_awesome</span>
+        <h2>升级评估</h2>
+        <span class="ms fill">auto_awesome</span>
+      </div>
+
+      <div class="ll-eval-list">
+        <section class="card ll-eval-card">
+          <div class="ll-eval-top">
+            <span class="ll-eval-name">个人累计投资</span>
+            <span class="ll-eval-target tabular">达到 44445 USDT</span>
+          </div>
+          <div class="ll-bar-track">
+            <div class="ll-bar-fill" style="width:62%"></div>
+          </div>
+          <div class="ll-eval-foot">
+            <div class="ll-eval-meta tabular">
+              <span>当前统计(人):<strong>4000</strong></span>
+              <span>升级差距(人):<strong>800</strong></span>
+            </div>
+            <span class="ll-pct tabular">62%</span>
+          </div>
+        </section>
+
+        <section class="card ll-eval-card">
+          <div class="ll-eval-top">
+            <span class="ll-eval-name">一级投资人数</span>
+            <span class="ll-eval-target tabular">达到 44445 人</span>
+          </div>
+          <div class="ll-bar-track">
+            <div class="ll-bar-fill" style="width:100%"></div>
+          </div>
+          <div class="ll-eval-foot" style="align-items:center">
+            <div class="ll-eval-meta tabular">
+              <span>当前统计(人):<strong>4000</strong></span>
+              <span>升级差距(人):<strong>0</strong></span>
+            </div>
+            <span class="ll-done-pill">已达成</span>
+          </div>
+          <div class="ll-eval-note">• 统计人数包含VIP1人数</div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

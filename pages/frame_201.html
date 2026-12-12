@@ -1,87 +1,560 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>201 下载 IM APP 二维码分享弹窗</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 844px; min-height: 0; }
-  .statusbar { position: relative; z-index: 2; }
-  .banner { position: absolute; left: 0; top: 42px; width: 390px; height: 396px; }
-  .phone > .back-btn { position: absolute; left: 17px; top: 52px; z-index: 3; }
-  .box { position: absolute; left: 17px; right: 17px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 0 12px 0 13px; }
-  .box .lb { font: 500 14px/20px var(--font-body); color: var(--text-secondary); }
-  .box .link { font: 400 14px/17.7px var(--font-body); color: var(--text-primary); white-space: nowrap; }
-  .box .cp { position: absolute; right: 12px; width: 61px; height: 33px; border-radius: var(--radius-full); background: var(--surface-tinted); color: var(--text-secondary);
-             display: inline-flex; align-items: center; justify-content: center; gap: 3px; font: 500 12px/1 var(--font-body); }
-  .box .cp .ms { font-size: 15px; }
-  .b1 { position: absolute; left: 17px; right: 17px; height: 48px; font: 600 15px/48px var(--font-body); text-align: center; }
-  .b2 { position: absolute; left: 17px; right: 17px; height: 49px; font: 600 15px/47px var(--font-body); text-align: center; color: var(--text-primary); border-color: var(--border-control); }
-
-  .overlay { display: block; }
-  .poster { position: absolute; left: 44px; top: 82px; width: 302px; height: 500px; background: var(--gradient-primary-card); color: var(--on-primary); border-radius: var(--radius); box-shadow: var(--shadow-pop); }
-  .poster .st { position: absolute; left: 0; right: 0; top: 24px; text-align: center; font: 400 14px/20px var(--font-body); color: var(--on-primary-80); }
-  .ticket { position: absolute; left: 26px; top: 75px; width: 250px; height: 334px; background: var(--surface); border-radius: var(--radius-lg); }
-  .ticket .qr { position: absolute; left: 15px; top: 15px; width: 220px; height: 220px; object-fit: contain; }
-  .ticket .cut { position: absolute; top: 246px; width: 18px; height: 18px; border-radius: var(--radius-full); background: var(--primary); }
-  .ticket .cut.l { left: -9px; }
-  .ticket .cut.r { right: -9px; }
-  .ticket .dash { position: absolute; left: 22px; right: 22px; top: 254px; border-top: 3px dashed var(--text-primary); }
-  .ticket .tagline { position: absolute; left: 0; right: 0; top: 270px; text-align: center; font: 600 18px/24px var(--font-display); font-style: italic; color: var(--primary); }
-  .poster .foot { position: absolute; left: 14px; right: 14px; top: 428px; font: 400 10.5px/15px var(--font-body); color: var(--on-primary-80); }
-
-  .tips { position: absolute; left: 17px; right: 17px; top: 604px; font: 400 12px/17px var(--font-body); color: var(--on-primary-90); }
-  .tips p { margin: 0; }
-  .actions { position: absolute; left: 17px; right: 17px; top: 751px; display: flex; gap: 10px; }
-  .actions .close { flex: 1; height: 49px; border-radius: var(--radius-full); border: 1px solid var(--on-primary-70); background: color-mix(in srgb, var(--text-primary) 65%, transparent);
-                    color: var(--on-primary); font: 500 15px/47px var(--font-body); text-align: center; }
-  .actions .save { flex: 1; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
-  .overlay > .home-indicator { position: absolute; left: 0; right: 0; bottom: 0; }
-  .overlay > .home-indicator::after { background: var(--on-primary-70); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>201 下载 IM APP 二维码分享弹窗</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .promo-hero {
+      padding: 0 16px 28px;
+    }
+    .promo-nav {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .promo-title-block {
+      text-align: center;
+      margin-top: 2px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-navy .promo-title-l1 {
+      font: 700 28px/36px var(--font-display);
+      color: var(--text-inverse);
+      letter-spacing: 0.5px;
+      font-style: italic;
+    }
+    .hero-navy .promo-title-l2 {
+      font: 700 28px/36px var(--font-display);
+      color: var(--color-accent);
+      letter-spacing: 0.5px;
+      font-style: italic;
+    }
+    .promo-visual {
+      margin-top: 14px;
+      padding: 16px 14px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-glass-12);
+      border: 1px solid var(--on-primary-25);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+    .visual-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .visual-chip {
+      padding: 4px 8px;
+      border-radius: var(--radius-full);
+      background: var(--surface-glass-15);
+      border: 1px solid var(--on-primary-25);
+      color: var(--on-primary-90);
+      font: 500 11px/14px var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .visual-chip .ms { font-size: 14px; color: var(--color-accent); }
+    .mini-phone {
+      width: 112px;
+      padding: 10px 8px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-card);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+      border: 2px solid var(--on-primary-25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-phone-notch {
+      width: 34px;
+      height: 4px;
+      border-radius: var(--radius-full);
+      background: var(--border-control);
+    }
+    .mini-phone-brand {
+      font: 700 13px/18px var(--font-display);
+      color: var(--color-primary);
+    }
+    .mini-phone-cta {
+      width: 100%;
+      height: 24px;
+      border-radius: var(--radius-full);
+      background: var(--gradient-primary);
+      color: var(--text-inverse);
+      font: 600 10px/1 var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .mini-phone-cta .ms { font-size: 12px; }
+    .im-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+    }
+    .im-tile {
+      height: 28px;
+      border-radius: var(--radius-xs);
+      background: var(--surface-tinted);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .im-tile .ms { font-size: 16px; }
+    .im-tile::after {
+      content: "";
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      width: 5px;
+      height: 5px;
+      border-radius: var(--radius-full);
+      background: var(--color-success);
+    }
+    .im-bubble {
+      width: 100%;
+      padding: 5px 8px;
+      border-radius: var(--radius);
+      background: var(--surface-glass-20);
+      border: 1px solid var(--on-primary-25);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-inverse);
+    }
+    .im-bubble .ms { font-size: 14px; color: var(--color-accent); }
+    .im-wave {
+      flex: 1;
+      height: 4px;
+      border-radius: var(--radius-full);
+      background: var(--on-primary-70);
+    }
+    .promo-content {
+      padding: 0 16px 28px;
+      margin-top: -16px;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .device-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .device-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .os-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .os-badge.android {
+      background: var(--color-success);
+      color: var(--on-success);
+    }
+    .os-badge.ios {
+      background: var(--text-primary);
+      color: var(--text-inverse);
+    }
+    .os-badge .ms { font-size: 24px; }
+    .device-meta { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; }
+    .device-name {
+      font: 700 15px/20px var(--font-display);
+      color: var(--text-primary);
+    }
+    .device-sub {
+      margin-top: 3px;
+      font: 400 12px/16px var(--font-body);
+      color: var(--text-secondary);
+    }
+    .faq-pill {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-outline);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font: 500 12px/1 var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .info-card {
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .info-label {
+      font: 500 12px/16px var(--font-body);
+      color: var(--text-secondary);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--border-base);
+    }
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .invite-code-val {
+      font: 600 16px/22px var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      letter-spacing: 0.3px;
+    }
+    .invite-url-val {
+      flex: 1;
+      min-width: 0;
+      font: 500 12px/19px var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+    .copy-pill {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      background: var(--surface-tinted);
+      border: 1px solid color-mix(in srgb, var(--color-primary) 28%, transparent);
+      color: var(--color-primary);
+      font: 600 12px/1 var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .copy-pill .ms { font-size: 15px; }
+    .promo-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .copy-toast {
+      position: fixed;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 108px;
+      padding: 16px 12px;
+      border-radius: var(--radius-md);
+      background: var(--color-primary);
+      color: var(--text-inverse);
+      box-shadow: var(--shadow-pop);
+      border: 1px solid var(--on-primary-25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      z-index: 70;
+    }
+    .copy-toast .ms { font-size: 26px; }
+    .copy-toast span:last-child { font: 500 13px/16px var(--font-body); }
+    .copy-toast[hidden] { display: none; }
+    .modal-bg-clip {
+      display: block;
+      max-height: 100vh;
+      overflow: hidden;
+    }
+    .poster-overlay {
+      align-items: center;
+      overflow-y: auto;
+      padding: 14px 18px 8px;
+      backdrop-filter: blur(2px);
+    }
+    .poster-modal {
+      width: 100%;
+      max-width: 354px;
+      margin: auto 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .poster-card {
+      padding: 16px 16px 12px;
+      border-radius: var(--radius-lg);
+      background: var(--gradient-primary-card);
+      color: var(--text-inverse);
+      box-shadow: var(--shadow-pop);
+      border: 1px solid var(--on-primary-25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .card-hero .poster-brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: var(--surface-glass-20);
+      border: 1px solid var(--on-primary-25);
+      color: var(--color-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .card-hero .poster-brand-icon .ms { font-size: 22px; }
+    .poster-h1 {
+      margin: 0;
+      font: 700 17px/22px var(--font-display);
+      color: var(--text-inverse);
+    }
+    .poster-sub {
+      margin-top: 4px;
+      font: 400 12px/16px var(--font-body);
+      color: var(--on-primary-80);
+    }
+    .poster-sub-top {
+      margin: 0 0 12px;
+      font: 500 13px/18px var(--font-body);
+      color: var(--on-primary-80);
+    }
+    .ticket-card {
+      width: 100%;
+      margin-top: 12px;
+      background: var(--surface-card);
+      color: var(--text-primary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .ticket-card.is-compact { margin-top: 0; }
+    .ticket-top {
+      padding: 14px 14px 10px;
+      display: flex;
+      justify-content: center;
+    }
+    .ticket-qr {
+      width: 188px;
+      height: 188px;
+      object-fit: contain;
+      display: block;
+    }
+    .ticket-cut {
+      position: relative;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+    }
+    .ticket-cut::before,
+    .ticket-cut::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 20px;
+      height: 20px;
+      border-radius: var(--radius-full);
+      background: var(--color-primary);
+      transform: translateY(-50%);
+    }
+    .ticket-cut::before { left: -10px; }
+    .ticket-cut::after { right: -10px; }
+    .ticket-dash {
+      width: 100%;
+      border-top: 2px dashed var(--border-control);
+    }
+    .ticket-bottom {
+      padding: 4px 16px 12px;
+      text-align: center;
+    }
+    .ticket-code-label {
+      font: 500 12px/16px var(--font-body);
+      color: var(--text-secondary);
+    }
+    .ticket-code-val {
+      margin-top: 2px;
+      font: 700 21px/26px var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--color-primary);
+      letter-spacing: 0.5px;
+    }
+    .ticket-im-title {
+      font: 700 18px/24px var(--font-display);
+      font-style: italic;
+      color: var(--color-primary);
+    }
+    .poster-inner-note {
+      margin-top: 10px;
+      font: 400 11px/16px var(--font-body);
+      color: var(--on-primary-80);
+      text-align: left;
+    }
+    .poster-outer-notes {
+      background: var(--surface-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 11px 14px;
+      color: var(--text-secondary);
+      font: 400 12px/18px var(--font-body);
+      box-shadow: var(--shadow-sm);
+    }
+    .poster-outer-notes p { margin: 0; }
+    .poster-outer-notes p + p { margin-top: 5px; }
+    .poster-btns-197 {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .poster-btns-201 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 2px;
+    }
+    .poster-modal .home-indicator {
+      height: 16px;
+      padding-bottom: 2px;
+    }
+    .save-toast {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      background: var(--color-primary);
+      color: var(--text-inverse);
+      font: 500 13px/18px var(--font-body);
+      box-shadow: var(--shadow-pop);
+      z-index: 90;
+    }
+    .save-toast[hidden] { display: none; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <img class="banner" src="../assets/f192_banner.png" alt="邀请好友 加入智臻源">
-  <a class="back-btn" href="frame_198.html" data-back="frame_198.html" aria-label="返回"><span class="ms">chevron_left</span></a>
-
-  <section class="box" style="top: 384.2px; height: 140px; padding-top: 12px;">
-    <div class="lb">Android 安卓手机用户下载链接</div>
-    <div class="link" style="margin-top: 7px;">https://www.bsmkweb.cc/activity /<br>referral-entry/CPA?ref<br>=CPA_00TINMPH3Keb.cc/activity /<br>referral-entry/CPAref = CPA_<br>00TINMPH3K</div>
-    <button type="button" class="cp" style="top: 67px" data-copy="https://www.bsmkweb.cc/activity /referral-entry/CPA?ref=CPA_00TINMPH3Keb.cc/activity /referral-entry/CPAref = CPA_00TINMPH3K"><span class="ms">content_copy</span>复制</button>
-  </section>
-
-  <button type="button" class="btn-primary b1" style="top: 551.7px">打开下载链接</button>
-  <a class="btn-outline b2" style="top: 610px" href="frame_201.html">生成下载分享图</a>
-
-  <div class="overlay" data-modal>
-    <div class="poster" role="dialog" aria-label="下载 IM APP 分享图">
-      <div class="st">请使用安卓手机扫描下载</div>
-      <div class="ticket">
-        <img class="qr" src="data:image/png;base64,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" alt="二维码">
-        <span class="cut l"></span><span class="cut r"></span>
-        <div class="dash"></div>
-        <div class="tagline">下载 IM APP<br>与会员实时交流</div>
+<body data-page-id="201" data-family="master_13">
+  <div class="phone-shell">
+    <!-- 底层页面：Android 下载链接详情页（199，锁屏裁切防止长尾露出） -->
+    <div class="modal-bg-clip" aria-hidden="true">
+    <header class="hero-navy promo-hero">
+      <div class="status-bar on-dark" style="padding-left:10px;padding-right:6px">
+        <span class="tabular">9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
       </div>
-      <div class="foot">如果网络波动导致二维码扫码识别或APP访问出现问题，可通过其它渠道联系您的推荐人或者上级帮忙反馈给在线客服，我们的工作人员会及时处理。</div>
+      <div class="promo-nav">
+        <a class="back-btn glass" href="frame_198.html" data-back="frame_198.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+      </div>
+      <div class="promo-title-block">
+        <div class="promo-title-l1">邀请好友</div>
+        <div class="promo-title-l2">加入智臻源</div>
+      </div>
+      <div class="promo-visual" aria-label="邀请好友主题视觉">
+        <div class="visual-side">
+          <span class="icon-box lg glass"><span class="ms fill">smart_toy</span></span>
+          <span class="visual-chip"><span class="ms">hub</span>智能互联</span>
+        </div>
+        <div class="mini-phone">
+          <span class="mini-phone-notch"></span>
+          <span class="icon-box sm navy"><span class="ms fill">diamond</span></span>
+          <span class="mini-phone-brand">智臻源</span>
+          <span class="mini-phone-cta"><span class="ms">download</span>立即下载</span>
+        </div>
+        <div class="visual-side">
+          <span class="icon-box lg glass"><span class="ms fill">group_add</span></span>
+          <span class="visual-chip"><span class="ms">verified</span>好友同行</span>
+        </div>
+      </div>
+    </header>
+      <main class="page-body promo-content">
+        <section class="card card-lg info-card">
+          <div class="info-label">Android 安卓手机用户下载链接</div>
+          <div class="info-row">
+            <div class="invite-url-val tabular">https://www.bsmkweb.cc/activity /<br>referral-entry/CPA?ref<br>=CPA_00TINMPH3Keb.cc/activity /<br>referral-entry/CPAref = CPA_<br>00TINMPH3K</div>
+            <span class="copy-pill"><span class="ms">content_copy</span><span>复制</span></span>
+          </div>
+        </section>
+        <div class="promo-actions">
+          <span class="btn-outline btn-block">打开下载链接</span>
+          <span class="btn-outline btn-block">生成下载分享图</span>
+        </div>
+      </main>
     </div>
 
-    <div class="tips">
-      <p>尊敬的会员您好！如果网络波动导致二维码扫码识别或APP访问出现问题，可通过其它渠道联系您的推荐人或者上级帮忙反馈给在线客服，我们的工作人员会及时处理。</p>
-      <p>并且请留意上方的二维码更新编号，如果更新编号与之前图片的更新编号不同，请删除之前的图片再来本页面重新保存进行推广（部分机型保存二维码时需要先获取存储权限并且重启APP才能保存成功）</p>
-    </div>
+    <!-- 二维码下载海报浮层弹窗 -->
+    <div class="overlay poster-overlay" data-modal>
+      <div class="modal poster-modal" role="dialog" aria-modal="true" aria-label="下载 IM APP 二维码分享弹窗">
+        <section class="card-hero poster-card">
+          <div class="poster-sub-top">请使用安卓手机扫描下载</div>
 
-    <div class="actions">
-      <a class="close" href="frame_199.html" data-close="frame_199.html">关闭</a>
-      <button type="button" class="btn-primary save" data-toast="已保存">保存邀请图</button>
-    </div>
+          <div class="ticket-card is-compact">
+            <div class="ticket-top">
+              <img class="ticket-qr" src="../assets/crops/f201_qr.png" alt="下载 IM APP 二维码">
+            </div>
+            <div class="ticket-cut" aria-hidden="true"><span class="ticket-dash"></span></div>
+            <div class="ticket-bottom">
+              <div class="ticket-im-title">下载 IM APP<br>与会员实时交流</div>
+            </div>
+          </div>
 
-    <div class="home-indicator"></div>
+          <div class="poster-inner-note">如果网络波动导致二维码扫码识别或APP访问出现问题，可通过其它渠道联系您的推荐人或者上级帮忙反馈给在线客服，我们的工作人员会及时处理。</div>
+        </section>
+
+        <section class="poster-outer-notes">
+          <p>尊敬的会员您好！如果网络波动导致二维码扫码识别或APP访问出现问题，可通过其它渠道联系您的推荐人或者上级帮忙反馈给在线客服，我们的工作人员会及时处理。</p>
+          <p>并且请留意上方的二维码更新编号，如果更新编号与之前图片的更新编号不同，请删除之前的图片再来本页面重新保存进行推广（部分机型保存二维码时需要先获取存储权限并且重启APP才能保存成功）</p>
+        </section>
+
+        <div class="poster-btns-201">
+          <a class="btn-outline" href="frame_199.html" data-close="frame_199.html">关闭</a>
+          <button type="button" class="btn-primary" id="btnSavePoster">保存邀请图</button>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+    <div class="save-toast" id="saveToast" hidden>邀请图已保存至相册</div>
   </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById("btnSavePoster");
+      var toast = document.getElementById("saveToast");
+      if (btn && toast) {
+        btn.addEventListener("click", function () {
+          toast.hidden = false;
+          setTimeout(function () { toast.hidden = true; }, 1800);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -1,81 +1,177 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>222 团队等级奖励详情页（一级团长）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 844px; min-height: 0; }
-  .phone::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 300px; background: linear-gradient(to bottom, var(--surface-tinted), var(--bg-page)); }
-  .statusbar, .navbar { position: relative; }
-  .navbar { height: 44px; margin-top: -1px; }
-  .navbar .title { font-size: 16px; }
-  .navbar .left { left: 15px; }
-  .navbar .back-btn { width: 33px; height: 33px; }
-  .lv { position: absolute; left: 0; right: 0; top: 110px; display: flex; justify-content: center; align-items: center; gap: 9px; font: 600 18px/24px var(--font-display); color: var(--text-primary); }
-  .lv img { width: 22px; height: 23px; }
-  .box { position: absolute; left: 17px; width: 356px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
-  .box h3 { position: absolute; left: 12px; margin: 0; font: 600 16px/22px var(--font-display); color: var(--text-primary); }
-  .in { position: absolute; left: 12px; width: 332px; background: var(--bg-page-secondary); border-radius: var(--radius-md); }
-  .kv { position: absolute; left: 13px; right: 12px; display: flex; justify-content: space-between; align-items: center; height: 24px; font: 400 14px/20px var(--font-body); color: var(--text-secondary); }
-  .kv.line { border-bottom: 1px solid var(--border); height: 28px; padding-top: 4px; }
-  .kv b { font: 500 18px/24px var(--font-body); color: var(--warning); font-variant-numeric: tabular-nums; }
-  .rw { position: absolute; left: 13px; right: 12px; font: 400 14px/20px var(--font-body); color: var(--text-secondary); white-space: nowrap; }
-  .rw em { font-style: normal; color: var(--primary); }
-  .rw.small { font-size: 11.5px; line-height: 15px; white-space: normal; }
-  .foot { position: absolute; left: 12px; top: 400px; font: 400 12px/16px var(--font-body); color: var(--text-secondary); }
-  .pt { position: absolute; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; }
-  .pt h4 { margin: 0; font: 600 16px/22px var(--font-display); color: var(--text-primary); }
-  .pt span { font: 400 13px/20px var(--font-body); color: var(--text-secondary); }
-  .pt span b { margin-left: 8px; font: 500 16px/22px var(--font-body); color: var(--text-primary); }
-  .in2 { height: 52px; }
-  .in2 .r { position: absolute; left: 9px; right: 9px; display: flex; justify-content: space-between; font: 400 14px/20px var(--font-body); color: var(--text-secondary); }
-  .in2 .r b { font: 500 15px/20px var(--font-body); color: var(--text-primary); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>222 团队等级奖励</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .tr-hero { padding-bottom: 22px; }
+    .tr-rank-badge {
+      margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .tr-rank-icon {
+      width: 28px; height: 28px; border-radius: var(--radius-full);
+      background: var(--gradient-accent); color: var(--on-accent);
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-xs);
+    }
+    .tr-rank-icon .ms { font-size: 18px; }
+    .tr-rank-name { font: 700 18px/26px var(--font-display); color: var(--on-primary); }
+    .tr-body { padding: 16px 16px 36px; display: flex; flex-direction: column; gap: 14px; }
+    .tr-card { padding: 16px; border-radius: var(--radius-lg); }
+    .tr-subhead {
+      margin: 0 0 10px; font: 700 15px/22px var(--font-display);
+      color: var(--primary); display: flex; align-items: center; gap: 6px;
+    }
+    .tr-subhead::before {
+      content: ""; width: 3px; height: 14px; border-radius: var(--radius-full);
+      background: var(--accent);
+    }
+    .tr-inner {
+      background: var(--bg-page-secondary); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 4px 14px;
+    }
+    .tr-inner + .tr-subhead { margin-top: 16px; }
+    .tr-kv {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 0; border-bottom: 1px dashed var(--border-base);
+      font-size: 13px;
+    }
+    .tr-kv:last-child { border-bottom: 0; }
+    .tr-kv .k { color: var(--text-secondary); }
+    .tr-kv .v-accent { font: 700 15px/20px var(--font-mono); color: var(--text-gold-on-white); }
+    .tr-kv .v-plain { font: 700 14px/20px var(--font-mono); color: var(--text-primary); }
+    .tr-reward-box {
+      background: var(--bg-page-secondary); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .tr-reward-line {
+      font: 400 13px/20px var(--font-body); color: var(--text-secondary);
+    }
+    .tr-reward-line .em {
+      font: 700 14px/20px var(--font-mono); color: var(--primary); margin-left: 4px;
+    }
+    .tr-reward-line .em-hi {
+      font: 700 14px/20px var(--font-mono); color: var(--text-gold-on-white); margin-left: 4px;
+    }
+    .tr-reward-note {
+      font: 400 11px/19px var(--font-body); color: var(--text-secondary);
+      padding: 8px 10px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--border-base);
+    }
+    .tr-reward-last { padding-top: 4px; border-top: 1px dashed var(--border-outline); }
+    .tr-schedule {
+      margin-top: 12px; display: flex; align-items: center; gap: 6px;
+      font: 500 12px/18px var(--font-mono); color: var(--text-secondary);
+    }
+    .tr-schedule .ms { font-size: 15px; color: var(--accent); }
+    .tr-prog-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tr-prog-head + .tr-inner { margin-bottom: 16px; }
+    .tr-prog-head:nth-of-type(2) { padding-top: 14px; border-top: 1px dashed var(--border-base); }
+    .tr-prog-head:last-of-type + .tr-inner { margin-bottom: 0; }
+    .tr-prog-title { font: 700 15px/22px var(--font-display); color: var(--text-primary); }
+    .tr-prog-stat { font: 500 12px/18px var(--font-body); color: var(--text-secondary); }
+    .tr-prog-stat strong {
+      font: 700 14px/18px var(--font-mono); color: var(--primary); margin-left: 4px;
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <div class="left"><a class="back-btn" href="frame_219.html" data-back="frame_219.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-    <div class="title">团队等级奖励</div>
+<body data-page-id="222" data-family="master_15">
+  <div class="phone-shell">
+    <header class="hero-navy tr-hero">
+      <div class="status-bar on-dark">
+        <span>9:41</span>
+        <span class="icons">
+          <span class="ms">signal_cellular_alt</span>
+          <span class="ms">wifi</span>
+          <span class="ms">battery_full</span>
+        </span>
+      </div>
+      <div class="nav-bar on-dark">
+        <div class="nav-left">
+          <button type="button" class="back-btn glass" data-back="frame_216.html" aria-label="返回">
+            <span class="ms">chevron_left</span>
+          </button>
+        </div>
+        <div class="nav-title">团队等级奖励</div>
+      </div>
+      <div class="tr-rank-badge">
+        <span class="tr-rank-icon"><span class="ms fill">person</span></span>
+        <span class="tr-rank-name">一级团长</span>
+      </div>
+    </header>
+
+    <main class="page-body tr-body">
+      <section class="card tr-card">
+        <h2 class="tr-subhead">升级条件</h2>
+        <div class="tr-inner">
+          <div class="tr-kv">
+            <span class="k">一级投资人数(人)</span>
+            <span class="v-accent tabular">29</span>
+          </div>
+          <div class="tr-kv">
+            <span class="k">团队投资金额(USD)</span>
+            <span class="v-accent tabular">22009</span>
+          </div>
+        </div>
+
+        <h2 class="tr-subhead">奖励制度</h2>
+        <div class="tr-reward-box">
+          <div class="tr-reward-line">升级后一次性奖励 <span class="em tabular">0 USD</span></div>
+          <div class="tr-reward-line">团队每笔投资收益金额的 <span class="em-hi tabular">8%</span></div>
+          <div class="tr-reward-line">奖励团队总投资金额的 <span class="em tabular">0%</span></div>
+          <div class="tr-reward-line">奖励团队当月总投资金额的 <span class="em tabular">0%</span></div>
+          <div class="tr-reward-line">奖励团队当月实际投资金额的 <span class="em tabular">0%</span></div>
+          <div class="tr-reward-note">团队当月总投资金额减去团队当月总提现金额等于团队当月实际投资金额</div>
+          <div class="tr-reward-line tr-reward-last">每月可领取扶持资金 <span class="em tabular">0 USD</span></div>
+        </div>
+
+        <div class="tr-schedule tabular">
+          <span class="ms">schedule</span>
+          <span>每月18日 22:00:00 发放奖励</span>
+        </div>
+      </section>
+
+      <section class="card tr-card">
+        <div class="tr-prog-head">
+          <span class="tr-prog-title">个人累计投资</span>
+          <span class="tr-prog-stat tabular">当前统计<strong>289USD</strong></span>
+        </div>
+        <div class="tr-inner">
+          <div class="tr-kv">
+            <span class="k">升级要求(USD)</span>
+            <span class="v-plain tabular">99289</span>
+          </div>
+          <div class="tr-kv">
+            <span class="k">升级差距(USD)</span>
+            <span class="v-plain tabular">29</span>
+          </div>
+        </div>
+
+        <div class="tr-prog-head">
+          <span class="tr-prog-title">一级投资人数</span>
+          <span class="tr-prog-stat tabular">当前统计<strong>289人</strong></span>
+        </div>
+        <div class="tr-inner">
+          <div class="tr-kv">
+            <span class="k">升级要求(人)</span>
+            <span class="v-plain tabular">99</span>
+          </div>
+          <div class="tr-kv">
+            <span class="k">升级差距(人)</span>
+            <span class="v-plain tabular">29</span>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
-  <div class="lv"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAcCAYAAAB/E6/TAAAEj0lEQVR42qWWW29UVRTHf2ufM/cZppVL2lIwIEHwRklRiQSiCVFjoiESTfRFv4AJfhFffBQT44tRY1ASE0kIiQEMPlAgUCRiLLTFQmFoS2c6M+eylw/nzH1aYtzJyclZZ6/r/q//2pIZeQkQAMQYEIfupZgemTEm2t+xBOK9ItJ8izG4/I+lqj0yEW0GHgUZfbmCovGPSE+b0TRkinYZEzrN0WNYVRGJBKqKq6oQRxFFqG0GQZG+Bvu5kg7tzsyN6lqlid4JF159Kjx2cLSqBzdX9Z1n7HuOieJfS789kFXPyCoYgbee9j/avbn21ZH9WdYXB1BVKtXad+MTS5y4vO6biVnnQ8dE2a+1HDc/Ep9J/IigCNYqx4+UduSLeubdVwoU85lmWZIJlyc3GhJafr5STxZnF80pkRhpIs1iN89apBO3Ud0VVSWTUE5MJm+O70hRyOU6aq9APpfl5Z0pNmfKn7rO40rYAD1tIIg1MglldJNQzDn9j1iVfNqwfdjyyaHkuG2gswmoVtCqiokgqKAWsAgWNIw3sGakIkLShcBXt9VTFiEEbPNRtf3AEHWVH8JSRan5q3uqepaZB8IPV73fHSNdFvqWrksowopnmJzPz/1T8rDW9oDWD3xu3fO4fLdAxXs86kz/3lGMKLML4cjpKwGz98s4bbwmIjyqeFyaUs4ey250nQhIa5Y5PTTeXnRUhWIGXt9V1fcPpNi1tYAxTl/lMAy4MV3h+99CTt0sSNkzNGDeQWOYyJG2lWRsNDj5wX59+/DeAqlUupWmtKhI22QA1WqNXydX+PJ8wd64Jw4YjIkaXhGUmL1Vo9THRu0vHx/UN17bM4jjuh1clUi4ZJ/YgoihUprG97xm1JlMmsNjDrnUsvn8TMFem1MTNW+LMx03P4JVZUNenaPj/teH9xbIplMdmaBKMp2jsPUQTno93tItAt+PHMV7HOMwmAcTlGUon5u4elf/dA1NtokzEnZuqH32wrY0GwaLeL7fzMR1XfKbtpEa2kdy0x5Qy4CTojZ/iUrpdjMzBQrZNM9uqfPzdXvSasT9PaSacsI51d5hJiI42Y0kBnZicsOglsR6H1tfpLo400mcjksh6zDICtBJW24DBWkTlKqeJQzDlhNjCIKA0t8XSN29ysCON9HQY2nqNPWVKtI2zgXwfY/5pYD7YT7izbhVFMWICI4Rzs0OfHH2us/M/KOYl7r6KwwIlqcJynewoe1LR/eXapz7wzL9UMU1Lb6Txq3DCJQ9w/GTk6lTFyuUFssdBCvG4Ps+D29fZGHmcgSERgNrNPrvLVT49nyNn67l3eW6wemiguYZOQKZkRe9TMLK5PQjPXqgxtj2LOlUsnO2dF1M6p7PlakqP16wnJkqyIovPU4AJDO8r8eQVUgY2D0kE88Nr+zdNSoMDbok3WhPPVDmFiw354SJO7nlvx4469qr2c0MiGk56g2hNZ8lpiYQGqjVuKTSJ9ue7MXg6qpMqD0Kj1v99jeua//9AqltbRizgsaAWC1oUXDbu7cxsCTmpwbqNO78JqHSfg9cPavGbxX4Fy10HioiQExRAAAAAElFTkSuQmCC" alt="">一级团长</div>
-
-  <section class="box" style="top:156px;height:427px">
-    <h3 style="top:11px">升级条件</h3>
-    <div class="in" style="top:45px;height:82px">
-      <div class="kv line" style="top:8px"><span>一级投资人数(人)</span><b>29</b></div>
-      <div class="kv line" style="top:37px"><span>团队投资金额(USD)</span><b>22009</b></div>
-    </div>
-    <h3 style="top:138px">奖励制度</h3>
-    <div class="in" style="top:172px;height:221px">
-      <div class="rw" style="top:12px">升级后一次性奖励 <em>0 USD</em></div>
-      <div class="rw" style="top:40px">团队每笔投资收益金额的 <em>8%</em></div>
-      <div class="rw" style="top:67px">奖励团队总投资金额的 <em>0%</em></div>
-      <div class="rw" style="top:93px">奖励团队当月总投资金额的 <em>0%</em></div>
-      <div class="rw" style="top:120px">奖励团队当月实际投资金额的 <em>0%</em></div>
-      <div class="rw small" style="top:146px">团队当月总投资金额减去团队当月总提现金额等于团队当月实际投资金额</div>
-      <div class="rw" style="top:189px">每月可领取扶持资金&nbsp; <em>0 USD</em></div>
-    </div>
-    <div class="foot">每月18日 22:00:00 发放奖励</div>
-  </section>
-
-  <section class="box" style="top:601px;height:203px">
-    <div class="pt" style="top:13px"><h4>个人累计投资</h4><span>当前统计<b>289USD</b></span></div>
-    <div class="in in2" style="top:43px">
-      <div class="r" style="top:4px"><span>升级要求(USD)</span><b>99289</b></div>
-      <div class="r" style="top:28px"><span>升级差距(USD)</span><b>29</b></div>
-    </div>
-    <div class="pt" style="top:108px"><h4>一级投资人数</h4><span>当前统计<b>289人</b></span></div>
-    <div class="in in2" style="top:139px">
-      <div class="r" style="top:4px"><span>升级要求(人)</span><b>99</b></div>
-      <div class="r" style="top:28px"><span>升级差距(人)</span><b>29</b></div>
-    </div>
-  </section>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

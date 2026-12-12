@@ -1,70 +1,58 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>173 在线升级（升级进行中 25%）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 845px; display: flex; flex-direction: column; }
-  .main { flex: 1; padding: 0 25px; }
-  .cloud { display: block; width: 128px; height: 93px; margin: 33px auto 0; }
-  .ver { margin-top: 21px; text-align: center; font: 600 17px/22px var(--font-display); color: var(--text-primary); }
-  .cur { margin-top: 4px; text-align: center; font: 400 14px/20px var(--font-body); color: var(--text-muted); }
-  .b1 { display: block; margin-top: 15px; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
-  .b2 { display: block; margin-top: 10px; height: 49px; font: 600 15px/47px var(--font-body); text-align: center; }
-  .dl { display: flex; align-items: center; justify-content: center; gap: 12px; height: 54px; border-radius: var(--radius-full); background: var(--gradient-accent-soft); color: var(--text-primary); font: 600 16px/1 var(--font-body); box-shadow: var(--shadow-sm); }
-  .dl img { width: 27px; height: 27px; }
-  .dl + .dl { margin-top: 8px; }
-  .dl.first { margin-top: 15px; }
-  .ring { position: relative; width: 133px; height: 133px; margin: 31px auto 0; }
-  .ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
-     background: conic-gradient(var(--c1) 0 90deg, var(--c2) 90deg 360deg);
-     -webkit-mask: radial-gradient(circle, transparent 57px, var(--text-primary) 58px), repeating-conic-gradient(from -2deg, var(--text-primary) 0 5deg, transparent 5deg 10deg);
-     -webkit-mask-composite: source-in;
-     mask: radial-gradient(circle, transparent 57px, var(--text-primary) 58px), repeating-conic-gradient(from -2deg, var(--text-primary) 0 5deg, transparent 5deg 10deg);
-     mask-composite: intersect; }
-  .ring.p25 { --c1: var(--border-control); --c2: var(--primary); }
-  .ring.p100 { --c1: var(--border-control); --c2: var(--border-control); }
-  .ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 500 31px/1 var(--font-display); color: var(--text-primary); }
-  .vchip { margin-top: 37px; display: flex; justify-content: center; align-items: center; gap: 7px; }
-  .vchip span { font: 500 12px/20px var(--font-body); padding: 0 6px; border-radius: var(--radius); }
-  .vchip .from { background: var(--bg-page-secondary); color: var(--text-secondary); }
-  .vchip .to { background: var(--primary); color: var(--on-primary); }
-  .vchip .ms { font-size: 22px; color: var(--text-primary); }
-  .doing { margin-top: 13px; text-align: center; font: 600 17px/24px var(--font-display); color: var(--text-primary); }
-  .ok { margin-top: 40px; display: flex; justify-content: center; align-items: center; gap: 6px; font: 600 17px/24px var(--font-display); color: var(--success); }
-  .ok .ms { font-size: 24px; }
-  .tips { margin-top: 26px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 11px 12px 12px; box-shadow: var(--shadow-sm); }
-  .tips p { margin: 0 0 6px; font: 400 13.5px/19px var(--font-body); color: var(--text-secondary); }
-  .tips p:last-child { margin-bottom: 0; }
-  .bar { background: var(--surface); border-top: 1px solid var(--border-bar); padding: 9px 17px 0; }
-  .bar .done { display: block; width: 100%; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
-  .bar .home-indicator { height: 44px; padding-bottom: 9px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>173 在线升级（升级中 25% · 完成按钮禁用）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .pg-main { flex: 1; display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
+    .home-pad { padding-bottom: 24px; }
+
+    .ver-wrap { padding: 0 24px; display: flex; flex-direction: column; align-items: center; }
+    .cloud-orb { width: 96px; height: 96px; border-radius: var(--radius-full); background: var(--surface-tinted); border: 1px solid var(--border-base); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); color: var(--color-primary); }
+    .cloud-orb .ms { font-size: 52px; }
+    .ver-new { margin-top: 16px; font: 600 22px/30px var(--font-display); letter-spacing: -0.2px; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .ver-cur { margin-top: 4px; font: 400 14px/21px var(--font-body); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .notice-card { width: 100%; padding: 14px 14px; font: 400 12px/20px var(--font-body); color: var(--text-secondary); border-radius: var(--radius-lg); }
+    .notice-card div + div { margin-top: 8px; }
+
+    .ring { width: 168px; height: 168px; position: relative; margin: 18px auto 0; }
+    .ring i { position: absolute; left: 50%; top: 50%; width: 4px; height: 12px; margin: -6px 0 0 -2px; border-radius: var(--radius-full); background: var(--border-control); transform: rotate(calc(var(--n) * 10deg)) translateY(-76px); }
+    .ring i.on { background: var(--color-primary-start); }
+    .ring .pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 32px/40px var(--font-display); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .ver-pair { margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 500 12px/16px var(--font-mono); font-variant-numeric: tabular-nums; }
+    .ver-pair .a { padding: 4px 12px; border-radius: var(--radius-full); background: var(--surface-tinted); border: 1px solid var(--color-primary); color: var(--color-primary); }
+    .ver-pair .b { padding: 4px 12px; border-radius: var(--radius-full); background: var(--color-accent); border: 1px solid var(--color-accent); color: var(--on-accent); font-weight: 600; }
+    .ver-pair .ms { font-size: 20px; color: var(--text-secondary); }
+    .up-state { margin-top: 16px; text-align: center; font: 600 16px/24px var(--font-display); color: var(--text-primary); }
+    .up-ok { margin-top: 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 16px 6px 8px; border-radius: var(--radius-full); background: var(--surface-card); border: 1px solid var(--border-card); font: 600 16px/24px var(--font-display); color: var(--color-primary); box-shadow: var(--shadow-xs); }
+    .up-ok .icon-box.round, .dl-btn .icon-box.round { width: 26px; height: 26px; border-radius: var(--radius-full); }
+    .up-ok .icon-box.round .ms, .dl-btn .icon-box.round .ms { font-size: 16px; }
+    .dl-btn { width: 100%; height: 44px; margin-top: 12px; border-radius: var(--radius-full); background: var(--surface-card); border: 1px solid var(--border-card); color: var(--text-primary); display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 15px/1 var(--font-body); box-shadow: var(--shadow-xs); transition: background var(--ease-fast), transform var(--ease-fast); }
+    .dl-btn:hover { background: var(--surface-tinted); border-color: var(--color-primary); }
+    .dl-btn:active { transform: scale(0.99); }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <div class="title">在线升级</div>
+<body data-page-id="173" data-family="master_11">
+  <!-- 173：进度 25%，原图外圈刻度画反（27 格亮），保留原图视觉；完成按钮禁用 -->
+  <div class="phone-shell">
+    <div class="status-bar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+    <div class="nav-bar"><div class="nav-left"><span style="width:32px"></span></div><h1 class="nav-title" style="margin:0">在线升级</h1><div class="nav-right"><span style="width:32px"></span></div></div>
+    <main class="pg-main ver-wrap has-sticky-cta" style="padding-top:20px">
+      <div class="ring" data-href="frame_174.html" style="cursor:pointer"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9" class="on"></i><i style="--n:10" class="on"></i><i style="--n:11" class="on"></i><i style="--n:12" class="on"></i><i style="--n:13" class="on"></i><i style="--n:14" class="on"></i><i style="--n:15" class="on"></i><i style="--n:16" class="on"></i><i style="--n:17" class="on"></i><i style="--n:18" class="on"></i><i style="--n:19" class="on"></i><i style="--n:20" class="on"></i><i style="--n:21" class="on"></i><i style="--n:22" class="on"></i><i style="--n:23" class="on"></i><i style="--n:24" class="on"></i><i style="--n:25" class="on"></i><i style="--n:26" class="on"></i><i style="--n:27" class="on"></i><i style="--n:28" class="on"></i><i style="--n:29" class="on"></i><i style="--n:30" class="on"></i><i style="--n:31" class="on"></i><i style="--n:32" class="on"></i><i style="--n:33" class="on"></i><i style="--n:34" class="on"></i><i style="--n:35" class="on"></i><div class="pct">25%</div></div>
+      <div class="ver-pair"><span class="a">1.0.2</span><span class="ms">arrow_right_alt</span><span class="b">1.0.5</span></div>
+      <div class="up-state">正在升级中，请勿退出...</div>
+      <div class="card notice-card" style="margin-top:20px">
+        <div>尊敬的会员您好!</div>
+        <div>如果网络波动导致二维码扫码识别或APP访问出现问题，可通过其它渠道联系您的推荐人或者上级帮忙反馈给在线客</div>
+        <div>服，我们的工作人员会及时处理，并且请留意上方的二维码更新编号，如果更新编号与之前图片的更新编号不同，请删除之前的图片再来本页面重新保存进行推广!(部分机型点击右上角保存二维码需要先获取存储权限并且重启APP才能保存成功)</div>
+      </div>
+    </main>
+    <div class="sticky-cta"><button type="button" class="btn-primary btn-block is-disabled" disabled>完成</button><div class="home-indicator"></div></div>
   </div>
-  <div class="main">
-    <div class="ring p25"><b>25%</b></div>
-    <div class="vchip"><span class="from">1.0.2</span><span class="ms">arrow_forward</span><span class="to">1.0.5</span></div>
-    <div class="doing">正在升级中，请勿退出...</div>
-    <section class="tips">
-      <p>尊敬的会员您好!</p>
-      <p>如果网络波动导致二维码扫码识别或APP访问出现问题，可通过其它渠道联系您的推荐人或者上级帮忙反馈给在线客</p>
-      <p>服，我们的工作人员会及时处理，并且请留意上方的二维码更新编号，如果更新编号与之前图片的更新编号不同，请删除之前的图片再来本页面重新保存进行推广!(部分机型点击右上角保存二维码需要先获取存储权限并且重启APP才能保存成功)</p>
-    </section>
-  </div>
-  <div class="bar">
-    <button type="button" class="btn-primary done is-disabled" disabled>完成</button>
-    <div class="home-indicator"></div>
-  </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

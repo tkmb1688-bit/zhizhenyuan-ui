@@ -1,74 +1,96 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>126 股权合约（质押合约列表页）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { min-height: 844px; background: var(--bg-page); }
-  .head { height: 146px; background: var(--gradient-primary-card); }
-  .navbar .title { color: var(--on-primary); }
-  .navbar .back-btn { background: var(--surface-glass-20); }
-
-  .panel { position: relative; margin-top: -42px; padding: 0 17px 36px; display: flex; flex-direction: column; gap: 14px; }
-  .ccard { padding: 16px 14px 14px; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
-  .ccard .cid { font: 600 16px/22px var(--font-display); color: var(--text-primary); padding-bottom: 8px; }
-  .ccard .row { display: flex; justify-content: space-between; align-items: center; height: 34px; border-bottom: 1px solid var(--divider-soft); font: 400 13px/18px var(--font-body); }
-  .ccard .row span { color: var(--text-secondary); }
-  .ccard .row b { font-weight: 500; color: var(--text-primary); font-variant-numeric: tabular-nums; }
-  .ccard .row.last { border-bottom: 0; }
-  .ccard .ops { margin-top: 12px; display: flex; gap: 12px; }
-  .ccard .ops a { flex: 1; height: 38px; text-align: center; font: 600 14px/38px var(--font-body); }
-  .ccard .ops .btn-outline { line-height: 36px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>126 股权合约（质押合约列表页）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .ct-hero { padding-bottom: 44px; }
+    .ct-list {
+      margin-top: -28px; padding: 0 16px 28px;
+      display: flex; flex-direction: column; gap: 14px;
+      position: relative; z-index: 2;
+    }
+    .ct-card { padding: 16px; }
+    .ct-title {
+      font: 700 15px/22px var(--font-display); color: var(--text-primary);
+      padding-bottom: 10px; border-bottom: 1px dashed var(--border-base);
+    }
+    .ct-rows { padding: 2px 0 8px; }
+    .ct-rows .kv-row { padding: 9px 0; }
+    .ct-rows .v { font-family: var(--font-mono); font-weight: 500; }
+    .ct-rows .v.is-qty { color: var(--text-gold-on-white); font-weight: 600; }
+    .ct-actions {
+      margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .ct-actions .btn-outline,
+    .ct-actions .btn-primary { height: 38px; font-size: 13px; padding: 0 12px; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="head">
-    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <div class="navbar">
-      <div class="left"><a class="back-btn" href="frame_124.html" data-back="frame_124.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-      <div class="title">股权合约</div>
-    </div>
+<body data-page-id="126" data-family="master_08">
+  <div class="phone-shell">
+    <header class="hero-navy ct-hero">
+      <div class="status-bar on-dark">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+      <div class="nav-bar on-dark">
+        <div class="nav-left">
+          <button type="button" class="back-btn glass" data-back="frame_124.html" aria-label="返回">
+            <span class="ms">chevron_left</span>
+          </button>
+        </div>
+        <h1 class="nav-title">股权合约</h1>
+      </div>
+    </header>
+
+    <main class="page-body ct-list">
+      <!-- 合约卡片 1 -->
+      <article class="card card-lg ct-card">
+        <div class="ct-title tabular">股权质押ID: 66799</div>
+        <div class="ct-rows">
+          <div class="kv-row"><span class="k">质押股权</span><span class="v is-qty tabular">10000个</span></div>
+          <div class="kv-row"><span class="k">质押时间</span><span class="v tabular">2024-10-10 15:44:02</span></div>
+          <div class="kv-row"><span class="k">签约时间</span><span class="v tabular">2024-10-10 15:44:02</span></div>
+        </div>
+        <div class="ct-actions">
+          <a class="btn-outline" href="frame_170.html">赎回合同</a>
+          <a class="btn-primary" href="frame_131.html">查看合同</a>
+        </div>
+      </article>
+
+      <!-- 合约卡片 2 -->
+      <article class="card card-lg ct-card">
+        <div class="ct-title tabular">股权质押ID: 66799</div>
+        <div class="ct-rows">
+          <div class="kv-row"><span class="k">质押股权</span><span class="v is-qty tabular">10000个</span></div>
+          <div class="kv-row"><span class="k">质押时间</span><span class="v tabular">2024-10-10 15:44:02</span></div>
+          <div class="kv-row"><span class="k">签约时间</span><span class="v tabular">2024-10-10 15:44:02</span></div>
+        </div>
+        <div class="ct-actions">
+          <a class="btn-outline" href="frame_170.html">赎回合同</a>
+          <a class="btn-primary" href="frame_131.html">查看合同</a>
+        </div>
+      </article>
+
+      <!-- 合约卡片 3 -->
+      <article class="card card-lg ct-card">
+        <div class="ct-title tabular">股权质押ID: 66799</div>
+        <div class="ct-rows">
+          <div class="kv-row"><span class="k">质押股权</span><span class="v is-qty tabular">10000个</span></div>
+          <div class="kv-row"><span class="k">质押时间</span><span class="v tabular">2024-10-10 15:44:02</span></div>
+          <div class="kv-row"><span class="k">签约时间</span><span class="v tabular">2024-10-10 15:44:02</span></div>
+        </div>
+        <div class="ct-actions">
+          <a class="btn-outline" href="frame_170.html">赎回合同</a>
+          <a class="btn-primary" href="frame_131.html">查看合同</a>
+        </div>
+      </article>
+    </main>
   </div>
-
-  <section class="panel">
-    <article class="card ccard">
-      <div class="cid">股权质押ID: 66799</div>
-      <div class="row"><span>质押股权</span><b>10000个</b></div>
-      <div class="row"><span>质押时间</span><b>2024-10-10 15:44:02</b></div>
-      <div class="row last"><span>签约时间</span><b>2024-10-10 15:44:02</b></div>
-      <div class="ops">
-        <a class="btn-outline" href="frame_170.html">赎回合同</a>
-        <a class="btn-primary" href="frame_131.html">查看合同</a>
-      </div>
-    </article>
-
-    <article class="card ccard">
-      <div class="cid">股权质押ID: 66799</div>
-      <div class="row"><span>质押股权</span><b>10000个</b></div>
-      <div class="row"><span>质押时间</span><b>2024-10-10 15:44:02</b></div>
-      <div class="row last"><span>签约时间</span><b>2024-10-10 15:44:02</b></div>
-      <div class="ops">
-        <a class="btn-outline" href="frame_170.html">赎回合同</a>
-        <a class="btn-primary" href="frame_131.html">查看合同</a>
-      </div>
-    </article>
-
-    <article class="card ccard">
-      <div class="cid">股权质押ID: 66799</div>
-      <div class="row"><span>质押股权</span><b>10000个</b></div>
-      <div class="row"><span>质押时间</span><b>2024-10-10 15:44:02</b></div>
-      <div class="row last"><span>签约时间</span><b>2024-10-10 15:44:02</b></div>
-      <div class="ops">
-        <a class="btn-outline" href="frame_170.html">赎回合同</a>
-        <a class="btn-primary" href="frame_131.html">查看合同</a>
-      </div>
-    </article>
-  </section>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

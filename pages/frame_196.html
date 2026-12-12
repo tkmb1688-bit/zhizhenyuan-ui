@@ -1,36 +1,100 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>196 邀请好友 — 底部表单拆件稿（无头图残件）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 844px; }
-  .abs { position: absolute; }
-  .lb { left: 17px; font: 500 14px/20px var(--font-body); color: var(--text-secondary); }
-  .code { left: 17px; font: 500 16px/22px var(--font-body); color: var(--text-primary); }
-  .link { left: 17px; font: 400 14px/17.7px var(--font-body); color: var(--text-primary); white-space: nowrap; }
-  .cp { right: 25px; height: 22px; display: inline-flex; align-items: center; gap: 4px; font: 500 12px/1 var(--font-body); color: var(--text-primary); }
-  .cp .ms { font-size: 16px; }
-  .b1 { left: 17px; right: 17px; height: 48px; font: 600 15px/48px var(--font-body); text-align: center; }
-  .b2 { left: 17px; right: 17px; height: 48px; font: 600 15px/46px var(--font-body); text-align: center; color: var(--text-primary); border-color: var(--border-control); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>196 邀请好友 — 底部表单拆件稿（无头图残件）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .frag-shell {
+      justify-content: center;
+      padding: 36px 24px;
+    }
+    .frag-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .frag-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed var(--border-base);
+    }
+    .frag-label {
+      font: 500 13px/18px var(--font-body);
+      color: var(--text-secondary);
+    }
+    .frag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .frag-code {
+      font: 600 16px/22px var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+    .frag-url {
+      flex: 1;
+      min-width: 0;
+      font: 500 13px/20px var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+    .frag-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--color-primary);
+      font: 500 13px/18px var(--font-body);
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      flex-shrink: 0;
+    }
+    .frag-copy .ms { font-size: 16px; }
+    .frag-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="abs lb" style="top: 219px">我的邀请码</div>
-  <div class="abs code" style="top: 250px">fg5rfEDFfg</div>
-  <button type="button" class="abs cp" style="top: 250px" data-copy="fg5rfEDFfg" data-href="frame_194.html"><span class="ms">content_copy</span>复制</button>
+<body data-page-id="196" data-family="master_13">
+  <div class="phone-shell frag-shell">
+    <main class="frag-wrap" aria-label="邀请好友底部表单拆件">
+      <section class="frag-block">
+        <div class="frag-label">我的邀请码</div>
+        <div class="frag-row">
+          <div class="frag-code tabular">fg5rfEDFfg</div>
+          <button type="button" class="frag-copy" data-copy="fg5rfEDFfg" data-href="frame_194.html">
+            <span class="ms">content_copy</span><span>复制</span>
+          </button>
+        </div>
+      </section>
 
-  <div class="abs lb" style="top: 302.5px">Android 安卓手机用户 下载链接</div>
-  <div class="abs link" style="top: 326px">https://www.bsmkweb.cc/activity /<br>referral-entry/CPA?ref<br>=CPA_00TINMPH3Keb.cc/activity /<br>referral-entry/CPAref = CPA_<br>00TINMPH3K</div>
-  <button type="button" class="abs cp" style="top: 360px" data-copy="https://www.bsmkweb.cc/activity /referral-entry/CPA?ref=CPA_00TINMPH3Keb.cc/activity /referral-entry/CPAref = CPA_00TINMPH3K" data-href="frame_194.html"><span class="ms">content_copy</span>复制</button>
+      <section class="frag-block">
+        <div class="frag-label">Android 安卓手机用户 下载链接</div>
+        <div class="frag-row">
+          <div class="frag-url tabular">https://www.bsmkweb.cc/activity /<br>referral-entry/CPA?ref<br>=CPA_00TINMPH3Keb.cc/activity /<br>referral-entry/CPAref = CPA_<br>00TINMPH3K</div>
+          <button type="button" class="frag-copy" data-copy="https://www.bsmkweb.cc/activity / referral-entry/CPA?ref =CPA_00TINMPH3Keb.cc/activity / referral-entry/CPAref = CPA_ 00TINMPH3K" data-href="frame_194.html">
+            <span class="ms">content_copy</span><span>复制</span>
+          </button>
+        </div>
+      </section>
 
-  <button type="button" class="abs btn-primary b1" style="top: 440.8px" data-copy="https://www.bsmkweb.cc/activity /referral-entry/CPA?ref=CPA_00TINMPH3Keb.cc/activity /referral-entry/CPAref = CPA_00TINMPH3K fg5rfEDFfg" data-href="frame_194.html">一键复制「链接+邀请码」</button>
-  <a class="abs btn-outline b2" style="top: 499.2px" href="frame_197.html">生成邀请图</a>
-</div>
-<script src="../interaction.js"></script>
+      <div class="frag-btns">
+        <button type="button" class="btn-primary btn-block" data-copy="下载链接: https://www.bsmkweb.cc/activity / referral-entry/CPA?ref =CPA_00TINMPH3Keb.cc/activity / referral-entry/CPAref = CPA_ 00TINMPH3K 邀请码: fg5rfEDFfg" data-href="frame_194.html">一键复制「链接+邀请码」</button>
+        <a class="btn-outline btn-block" href="frame_197.html">生成邀请图</a>
+      </div>
+    </main>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

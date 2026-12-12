@@ -1,113 +1,329 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>147 查看合同</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { min-height: 845px; padding-bottom: 28px; }
-  .navbar .back-btn { background: var(--surface); color: var(--text-primary); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-  .content { padding: 14px 17px 0; }
-  .doc-title { margin: 0; text-align: center; font: 700 20px/28px var(--font-display); color: var(--text-primary); }
-  .doc-id { margin: 6px 0 0; text-align: center; font: 400 13px/18px var(--font-body); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-  .meta { margin-top: 22px; font: 400 13.5px/21px var(--font-body); color: var(--text-secondary); }
-  .meta-row { display: flex; align-items: baseline; margin-bottom: 8px; }
-  .meta-row .k { width: 88px; flex: none; color: var(--text-primary); font-weight: 500; }
-  .meta-row .v { flex: 1; color: var(--text-primary); font-weight: 500; }
-  .hr { margin: 14px 0; border-top: 1px solid var(--divider-soft); }
-  .parties { display: flex; flex-direction: column; gap: 8px; font: 400 13.5px/20px var(--font-body); }
-  .parties .p-row { display: flex; align-items: baseline; }
-  .parties .k { width: 88px; flex: none; color: var(--text-primary); }
-  .parties .v { flex: 1; color: var(--text-primary); font-weight: 500; font-variant-numeric: tabular-nums; }
-  .para { margin: 0; font: 400 13.5px/21px var(--font-body); color: var(--text-primary); text-align: justify; }
-  .sec-title { margin: 20px 0 10px; font: 600 15px/22px var(--font-display); color: var(--text-primary); }
-  .tbl { margin-top: 12px; padding: 2px 14px 14px; border-radius: var(--radius-md); }
-  .tbl-row { height: 42px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--divider-soft); font: 400 13px/18px var(--font-body); }
-  .tbl-row .k { color: var(--text-secondary); }
-  .tbl-row .v { color: var(--text-primary); font-weight: 500; font-variant-numeric: tabular-nums; }
-  .tbl-note { margin-top: 10px; font: 400 12.5px/19px var(--font-body); color: var(--primary); }
-  .clause { margin: 0 0 12px; font: 400 13.5px/21px var(--font-body); color: var(--text-primary); text-align: justify; }
-  .sign-parties { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font: 400 13.5px/22px var(--font-body); color: var(--text-primary); }
-  .sign-parties > div { flex: 1; }
-  .sign-parties .date { margin-top: 2px; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
-  .sign-label { margin: 16px 0 10px; font: 600 14.5px/20px var(--font-display); color: var(--text-primary); }
-  .sign-box { display: flex; align-items: center; justify-content: center; height: 132px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); font: 500 15px/1 var(--font-body); color: var(--primary); }
-  .submit { display: block; margin-top: 22px; height: 48px; text-align: center; font: 600 15px/48px var(--font-body); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>147 查看合同</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .contract-body {
+      padding: 10px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .contract-header {
+      text-align: center;
+      padding: 6px 0 4px;
+    }
+    .contract-header h2 {
+      margin: 0;
+      font: 700 22px/30px var(--font-display);
+      color: var(--text-primary);
+    }
+    .contract-id {
+      margin-top: 6px;
+      font: 500 13px/20px var(--font-mono);
+      color: var(--text-secondary);
+    }
+    .meta-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 0 12px;
+      border-bottom: 1px dashed var(--border-base);
+    }
+    .meta-line {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 14px;
+      line-height: 22px;
+    }
+    .meta-line .k {
+      width: 78px;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+    }
+    .meta-line .v {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+    .sign-note {
+      margin: 2px 0 0;
+      font-size: 13px;
+      line-height: 20px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+    .party-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 4px 0 14px;
+      border-bottom: 1px dashed var(--border-base);
+    }
+    .party-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .party-group + .party-group {
+      margin-top: 6px;
+    }
+    .clause-p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-primary);
+    }
+    .clause-h {
+      margin: 6px 0 0;
+      font: 700 16px/24px var(--font-display);
+      color: var(--text-primary);
+    }
+    .param-card {
+      padding: 6px 16px 14px;
+      border-radius: var(--radius-lg);
+    }
+    .param-card .kv-row {
+      padding: 12px 0;
+    }
+    .param-card .kv-row .k {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .param-card .kv-row .v {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .param-card .kv-row .v.is-amt {
+      color: var(--text-gold-on-white);
+    }
+    .special-note {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-base);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--color-error);
+    }
+    .clause-num-break {
+      display: block;
+      font-weight: 600;
+    }
+    .sign-parties {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px dashed var(--border-base);
+      border-bottom: 1px dashed var(--border-base);
+    }
+    .sign-party-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .sign-party-col .dt {
+      font: 500 13px/20px var(--font-mono);
+      color: var(--text-secondary);
+    }
+    .sign-section-label {
+      font: 700 15px/22px var(--font-display);
+      color: var(--text-primary);
+    }
+    .sign-pad-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 148px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-card);
+      border: 1.5px dashed var(--border-control);
+      position: relative;
+      overflow: hidden;
+    }
+    .sign-pad-placeholder {
+      font: 600 15px/22px var(--font-body);
+      color: var(--primary);
+    }
+    .sign-preview-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+    .sign-pad-link.has-sign .sign-pad-placeholder {
+      display: none;
+    }
+    .sign-pad-link.has-sign .sign-preview-canvas {
+      display: block;
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <span class="left"><a class="back-btn" href="frame_145.html" data-back="frame_145.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
-    <span class="title">查看合同</span>
+<body data-page-id="147" data-family="master_10">
+  <div class="phone-shell">
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+    </div>
+
+    <div class="nav-bar">
+      <div class="nav-left">
+        <button type="button" class="back-btn light" data-back="frame_145.html" aria-label="返回">
+          <span class="ms">chevron_left</span>
+        </button>
+      </div>
+      <h1 class="nav-title">查看合同</h1>
+      <div class="nav-right"></div>
+    </div>
+
+    <main class="contract-body">
+      <div class="contract-header">
+        <h2>项目投资协议</h2>
+        <div class="contract-id tabular">投资合同ID：202484328429308</div>
+      </div>
+
+      <section class="meta-block">
+        <div class="meta-line">
+          <span class="k">项目名称：</span>
+          <span class="v">AI机器人</span>
+        </div>
+        <p class="sign-note">本投资协议（“本协议”）由以下双方，于2023年10月07日签订</p>
+      </section>
+
+      <section class="party-block">
+        <div class="party-group">
+          <div class="meta-line">
+            <span class="k">甲方：</span>
+            <span class="v">AAAAAAA</span>
+          </div>
+          <div class="meta-line">
+            <span class="k">身份证号：</span>
+            <span class="v tabular">34567***86357</span>
+          </div>
+        </div>
+        <div class="party-group">
+          <div class="meta-line">
+            <span class="k">乙方：</span>
+            <span class="v">BBBBBBBBB</span>
+          </div>
+          <div class="meta-line">
+            <span class="k">身份证号：</span>
+            <span class="v tabular">34567***6357</span>
+          </div>
+        </div>
+      </section>
+
+      <p class="clause-p">乙方通过由甲方运营管理的Aker ASA(以下简称Aker)平台进行其公司运营操作的产品项目投资意愿、双方根据平等、自愿的原则，达成本协议如下</p>
+
+      <h3 class="clause-h">一、收益金额、期限、返款方式</h3>
+      <p class="clause-p">1.甲方同意通过Aker平台接收乙方的投资金额，乙方同意通过Aker平台向甲方投资资金、利息、收益模式等如下：</p>
+
+      <section class="card param-card">
+        <div class="kv-row">
+          <span class="k">平台用户名</span>
+          <span class="v tabular">188****000</span>
+        </div>
+        <div class="kv-row">
+          <span class="k">投资金额</span>
+          <span class="v is-amt tabular">199.43 USD</span>
+        </div>
+        <div class="kv-row">
+          <span class="k">投资期限</span>
+          <span class="v">3天</span>
+        </div>
+        <div class="kv-row">
+          <span class="k">基础利息</span>
+          <span class="v is-amt tabular">11.97 USD</span>
+        </div>
+        <div class="kv-row">
+          <span class="k">VIP 1收益</span>
+          <span class="v is-amt tabular">199.43 USD</span>
+        </div>
+        <div class="kv-row">
+          <span class="k">到期应收利息</span>
+          <span class="v is-amt tabular">199.43 USD</span>
+        </div>
+        <div class="kv-row">
+          <span class="k">到期应收本金</span>
+          <span class="v is-amt tabular">199.43 USD</span>
+        </div>
+        <div class="kv-row">
+          <span class="k">项目到期时间</span>
+          <span class="v tabular">2024-04-04 21:28:28</span>
+        </div>
+        <div class="kv-row">
+          <span class="k">是否全额投保</span>
+          <span class="v">已投保</span>
+        </div>
+        <p class="special-note">特殊说明:如果对产品有特殊说明，可在发布产品时单独编辑说明(留空则不显示)此说明同步显示在合同内!</p>
+      </section>
+
+      <h3 class="clause-h">二、投资流程</h3>
+      <p class="clause-p">2.1 本协议成立:甲方首先在Aker网站上发布相关的投资产品项目收益，乙方按照Aker的规则，通过在Aker网站上投资相关的产品项目收益，按钮确认投资时，本协议下所约定的关系即成立，本协议的签署关系同时成立。</p>
+      <p class="clause-p">
+        <span class="clause-num-break">2.2</span>
+        投资资金冻结:乙方点击“立即投资”按钮即视为其已经向甲方发出不可撤销的授权指令，授权甲方全权处理和操作本次的投资金额(“乙方在Aker的账户”)中的冻结金额等同于本协议投资的本金数额的资金。上述冻结在本协议生效时或本协议确定失效时(项目周期结束)解除。
+      </p>
+
+      <section class="sign-parties">
+        <div class="sign-party-col">
+          <span>甲方：来了哦</span>
+          <span class="dt tabular">2020年09月30日</span>
+        </div>
+        <div class="sign-party-col">
+          <span>乙方：去了哦</span>
+          <span class="dt tabular">2020年09月30日</span>
+        </div>
+      </section>
+
+      <div class="sign-section-label">签名：</div>
+      <a class="sign-pad-link" id="sign-pad-box" href="frame_148.html">
+        <span class="sign-pad-placeholder">点击签名</span>
+        <canvas class="sign-preview-canvas" id="sign-preview" width="354" height="148"></canvas>
+      </a>
+
+      <a class="btn-primary btn-block" href="frame_145.html" style="margin-top:6px">确认提交</a>
+    </main>
   </div>
-
-  <main class="content">
-    <h1 class="doc-title">项目投资协议</h1>
-    <p class="doc-id">投资合同ID：202484328429308</p>
-
-    <div class="meta">
-      <div class="meta-row"><span class="k">项目名称：</span><span class="v">AI机器人</span></div>
-      <div>本投资协议（“本协议”）由以下双方，于2023年10月07日签订</div>
-    </div>
-
-    <div class="hr"></div>
-
-    <div class="parties">
-      <div class="p-row"><span class="k">甲方：</span><span class="v">AAAAAAA</span></div>
-      <div class="p-row"><span class="k">身份证号：</span><span class="v">34567***86357</span></div>
-      <div class="p-row"><span class="k">乙方：</span><span class="v">BBBBBBBBB</span></div>
-      <div class="p-row"><span class="k">身份证号：</span><span class="v">34567***6357</span></div>
-    </div>
-
-    <div class="hr"></div>
-
-    <p class="para">乙方通过由甲方运营管理的Aker ASA(以下简称Aker)平台进行其公司运营操作的产品项目投资意愿、双方根据平等、自愿的原则，达成协议如下</p>
-
-    <h2 class="sec-title">一、收益金额、期限、返款方式</h2>
-    <p class="para">1.甲方同意通过Aker平台接收乙方的投资金额，乙方同意通过Aker平台向甲方投资资金、利息、收益模式等如下：</p>
-
-    <div class="card tbl">
-      <div class="tbl-row"><span class="k">平台用户名</span><span class="v">188****000</span></div>
-      <div class="tbl-row"><span class="k">投资金额</span><span class="v">199.43 USD</span></div>
-      <div class="tbl-row"><span class="k">投资期限</span><span class="v">3天</span></div>
-      <div class="tbl-row"><span class="k">基础利息</span><span class="v">11.97 USD</span></div>
-      <div class="tbl-row"><span class="k">VIP 1收益</span><span class="v">199.43 USD</span></div>
-      <div class="tbl-row"><span class="k">到期应收利息</span><span class="v">199.43 USD</span></div>
-      <div class="tbl-row"><span class="k">到期应收本金</span><span class="v">199.43 USD</span></div>
-      <div class="tbl-row"><span class="k">项目到期时间</span><span class="v">2024-04-04 21:28:28</span></div>
-      <div class="tbl-row"><span class="k">是否全额投保</span><span class="v">已投保</span></div>
-      <div class="tbl-note">特殊说明:如果对产品有特殊说明，可在发布产品时单独编辑说明(留空则不显示)此说明同步显示在合同内!</div>
-    </div>
-
-    <h2 class="sec-title">二、投资流程</h2>
-    <p class="clause">2.1 本协议成立:甲方首先在Aker网站上发布相关的投资产品项目收益，乙方按照Aker的规则，通过在Aker网站上投资相关的产品项目收益，按钮确认投资时，本协议下所约定的关系即成立，本协议的签署关系同时成立。</p>
-    <p class="clause">2.2<br>投资资金冻结:乙方点击“立即投资”按钮即视为其已经向甲方发出不可撤销的授权指令，授权甲方全权处理和操作本次的投资金额(“乙方在Aker的账户”)中的冻结金额等同于本协议投资的本金数额的资金。上述冻结在本协议生效时或本协议确定失效时(项目周期结束)解除。</p>
-
-    <div class="hr"></div>
-
-    <div class="sign-parties">
-      <div>
-        <div>甲方：来了哦</div>
-        <div class="date">2020年09月30日</div>
-      </div>
-      <div>
-        <div>乙方：去了哦</div>
-        <div class="date">2020年09月30日</div>
-      </div>
-    </div>
-
-    <div class="hr"></div>
-
-    <div class="sign-label">签名：</div>
-    <a class="sign-box" href="frame_148.html">点击签名</a>
-
-    <a class="btn-primary submit" href="frame_145.html">确认提交</a>
-  </main>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
+  <script>
+    (function () {
+      try {
+        var raw = sessionStorage.getItem("contract_sign_strokes");
+        if (!raw) return;
+        var strokes = JSON.parse(raw);
+        if (!Array.isArray(strokes) || !strokes.length) return;
+        var box = document.getElementById("sign-pad-box");
+        var cvs = document.getElementById("sign-preview");
+        if (!box || !cvs) return;
+        box.classList.add("has-sign");
+        var ctx = cvs.getContext("2d");
+        var ink = getComputedStyle(document.documentElement).getPropertyValue("--text-primary").trim();
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        strokes.forEach(function (pts) {
+          if (!pts || pts.length < 2) return;
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0] * cvs.width, pts[0][1] * cvs.height);
+          for (var i = 1; i < pts.length; i++) {
+            ctx.lineTo(pts[i][0] * cvs.width, pts[i][1] * cvs.height);
+          }
+          ctx.stroke();
+        });
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>

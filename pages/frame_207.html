@@ -1,86 +1,229 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>207 会员等级详情（一星会员态）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 853px; min-height: 0; }
-  .stage { position: absolute; left: 0; right: 0; top: -73px; height: 926px; }
-  .stage::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 560px;
-    background: linear-gradient(to bottom, var(--surface-tinted), var(--bg-page)); }
-  .stage .statusbar { position: absolute; left: 0; right: 0; top: 0; }
-  .stage .back-btn { position: absolute; left: 14px; top: 53px; width: 33px; height: 33px; }
-  .lv-title { position: absolute; left: 0; right: 0; top: 92px; text-align: center; font: 700 19px/24px var(--font-display); color: var(--text-primary); }
-  .lv-tag { position: absolute; left: 50%; top: 122px; transform: translateX(-50%); height: 18px; padding: 0 8px; border-radius: var(--radius-sm);
-            font: 500 11px/18px var(--font-body); white-space: nowrap; }
-  .lv-tag.done { background: var(--bg-page-secondary); color: var(--text-secondary); border: 1px solid var(--border); line-height: 16px; }
-  .lv-tag.cur { background: var(--primary); color: var(--on-primary); }
-  .lv-tag.lock { background: var(--bg-page-secondary); color: var(--text-muted); border: 1px solid var(--border); line-height: 16px; }
-  .crown { position: absolute; left: 126px; top: 155px; width: 138px; height: 133px; border-radius: var(--radius-lg); }
-  .arrow { position: absolute; top: 224px; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; color: var(--primary); }
-  .arrow .ms { font-size: 26px; }
-  .arrow.l { left: 24px; } .arrow.r { left: 338px; }
-  .sum { position: absolute; left: 12px; top: 313px; width: 366px; height: 220px; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
-  .sum .ln { position: absolute; left: 17px; right: 17px; display: flex; justify-content: space-between; align-items: center; font: 400 14px/20px var(--font-body); color: var(--on-primary-90); }
-  .sum .ln b { font: 500 15px/20px var(--font-body); color: var(--on-primary); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 6px; }
-  .sum .ln b img { width: 23px; height: 25px; }
-  .sum .sub { position: absolute; right: 17px; font: 400 12px/16px var(--font-body); color: var(--on-primary-70); }
-  .sum .dv { position: absolute; left: 17px; right: 17px; height: 0; border-top: 1px solid var(--on-primary-25); }
-  .sum .btns { position: absolute; left: 17px; right: 17px; top: 171px; display: flex; gap: 9px; }
-  .sum .btns a { flex: 1; height: 33px; border-radius: var(--radius-full); background: var(--surface-glass-20); border: 1px solid var(--on-primary-70);
-                 color: var(--on-primary); text-align: center; font: 500 15px/31px var(--font-body); }
-  .down { position: absolute; left: 50%; top: 538px; transform: translateX(-50%); color: var(--primary); z-index: 2; }
-  .down .ms { font-size: 22px; }
-  .panel { position: absolute; left: 0; right: 0; top: 547px; height: 379px; background: var(--surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-top: 1px solid var(--border-card); }
-  .panel .hd { position: absolute; left: 26px; right: 25px; display: flex; justify-content: space-between; align-items: center; }
-  .panel .hd h2 { margin: 0; font: 600 17px/24px var(--font-display); color: var(--text-primary); }
-  .panel .hd span { font: 400 12px/18px var(--font-body); color: var(--text-secondary); }
-  .item { position: absolute; left: 12px; width: 366px; height: 34px; border: 1px solid var(--border-card); border-radius: var(--radius); background: var(--surface-muted);
-           display: flex; align-items: center; padding-right: 8px; }
-  .item .no { width: 26px; height: 30px; margin-left: 2px; border-radius: var(--radius-sm); background: var(--surface-tinted); color: var(--error);
-              font: 500 15px/30px var(--font-body); text-align: center; flex: none; }
-  .item .k { margin-left: 4px; font: 400 15px/20px var(--font-body); color: var(--text-primary); display: inline-flex; align-items: center; gap: 4px; }
-  .item .v { margin-left: auto; font: 500 15px/20px var(--font-body); color: var(--primary); display: inline-flex; align-items: center; gap: 10px; }
-  .item .q { display: inline-flex; color: var(--text-muted); }
-  .item .q .ms { font-size: 16px; }
-  .item .v .q { color: var(--primary); }
-  .all { position: absolute; left: 12px; width: 366px; top: 305px; height: 48px; font: 600 16px/48px var(--font-body); text-align: center; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>207 一星会员</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .vip-hero { padding: 0 16px 20px; }
+    .vip-hero .status-bar { padding-left: 6px; padding-right: 6px; }
+    .vip-hero .nav-bar { padding: 0; height: 40px; }
+    .vip-head { text-align: center; margin-top: 2px; position: relative; z-index: 1; }
+    .vip-head h1 { margin: 0; font: 700 22px/30px var(--font-display); color: var(--on-primary); }
+    .vip-status-pill {
+      display: inline-flex; align-items: center; margin-top: 5px; padding: 2px 12px;
+      border-radius: var(--radius-full); background: var(--surface-glass-15);
+      border: 1px solid var(--on-primary-25); font-size: 11px; font-weight: 500; color: var(--on-primary-90);
+    }
+    .vip-carousel { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; position: relative; z-index: 1; }
+    .carousel-arrow {
+      width: 34px; height: 34px; border-radius: var(--radius-full); background: var(--surface-glass-12);
+      border: 1px solid var(--on-primary-15); color: var(--on-primary-90);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .crown-stage {
+      width: 118px; height: 118px; border-radius: var(--radius-xl);
+      background: radial-gradient(circle, var(--surface-glass-30) 0%, var(--surface-glass-12) 62%, transparent 100%);
+      border: 1px solid var(--on-primary-25); display: flex; align-items: center; justify-content: center;
+      padding: 12px; box-shadow: var(--shadow-card);
+    }
+    .crown-stage img { width: 92px; height: 92px; object-fit: contain; }
+    .tier-strip { margin-top: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 2px 0; position: relative; z-index: 1; }
+    .tier-chip {
+      padding: 4px 4px; border-radius: var(--radius-full);
+      background: var(--surface-glass-12); border: 1px solid var(--on-primary-15);
+      color: var(--on-primary-80); font-size: 11px; line-height: 16px; font-weight: 500; text-align: center; white-space: nowrap;
+    }
+    .tier-chip.is-active { background: var(--surface-gold-soft); border: 1px solid var(--surface-gold-soft); color: var(--text-on-gold-soft); font-weight: 600; }
+    .summary-card { margin-top: 14px; padding: 15px 16px; color: var(--text-primary); position: relative; z-index: 1; }
+    .sum-row-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 11px; border-bottom: 1px dashed var(--border-base); }
+    .sum-cur-val { display: inline-flex; align-items: center; gap: 6px; font: 700 15px/20px var(--font-display); color: var(--color-primary); }
+    .sum-cur-val img { width: 20px; height: 20px; object-fit: contain; }
+    .sum-metric { padding: 10px 0; border-bottom: 1px dashed var(--border-base); }
+    .sum-metric.no-border { border-bottom: 0; padding-bottom: 6px; }
+    .sum-metric-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .sum-metric-val { font: 700 15px/20px var(--font-mono); color: var(--text-primary); }
+    .sum-progress-track { margin-top: 6px; height: 5px; border-radius: var(--radius-full); background: var(--surface-tinted); overflow: hidden; }
+    .sum-progress-fill { height: 100%; border-radius: var(--radius-full); background: var(--gradient-primary); }
+    .sum-progress-fill.p-invest { width: 52%; }
+    .sum-progress-fill.p-total { width: 88%; }
+    .sum-metric-sub { margin-top: 4px; text-align: right; font: 400 11px/15px var(--font-mono); color: var(--text-secondary); }
+    .sum-actions { margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .sum-actions a {
+      height: 32px; border-radius: var(--radius-full); background: var(--surface-tinted); border: 1px solid var(--color-primary);
+      color: var(--color-primary); font: 600 12px/1 var(--font-body); display: inline-flex; align-items: center; justify-content: center;
+    }
+    .down-caret { text-align: center; margin: 6px 0 2px; color: var(--primary); opacity: 0.45; line-height: 1; }
+    .down-caret .ms { font-size: 20px; }
+    .vip-section { padding: 8px 16px 0; }
+    .vip-sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .vip-sec-head h2 { margin: 0; font: 600 16px/22px var(--font-display); color: var(--text-primary); }
+    .vip-sec-head span { font-size: 12px; color: var(--text-secondary); }
+    .vip-item-list { display: flex; flex-direction: column; gap: 8px; }
+    .vip-item { padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .vip-item-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .vip-idx {
+      width: 20px; height: 20px; border-radius: var(--radius-xs); background: var(--accent-soft);
+      color: var(--on-accent-soft); font: 700 11px/1 var(--font-mono); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .vip-item-r { display: inline-flex; align-items: center; gap: 4px; font: 600 13px/18px var(--font-mono); color: var(--color-primary); flex-shrink: 0; }
+    .vip-item-r.is-rate { color: var(--text-gold-on-white); font-weight: 700; }
+    .vip-footer { position: sticky; bottom: 0; margin-top: auto; width: 100%; background: var(--surface-card); border-top: 1px solid var(--border-bar); padding: 12px 16px 18px; z-index: 40; }
+    .help-trigger { color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center; }
+    .help-trigger .ms { font-size: 15px; }
+  </style>
 </head>
-<body>
-<div class="phone">
- <div class="stage">
-  <a class="back-btn" href="frame_071.html" data-back="frame_071.html" aria-label="返回"><span class="ms">chevron_left</span></a>
-  <div class="lv-title">一星会员</div>
-  <span class="lv-tag done">已达成</span>
-  <img class="crown" src="../assets/f207_crown.png" alt="一星会员徽章">
-  <a class="arrow l" href="frame_206.html" aria-label="上一级"><span class="ms">chevron_left</span></a>
-  <a class="arrow r" href="frame_208.html" aria-label="下一级"><span class="ms">chevron_right</span></a>
-  <section class="sum card-hero">
-   <div class="ln" style="top:21px"><span>您的当前等级</span><b><img src="data:image/png;base64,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" alt="">四级会员</b></div>
-   <div class="dv" style="top:46px"></div>
-   <div class="ln" style="top:54px"><span>在投金额</span><b>1892 USD</b></div>
-   <div class="sub" style="top:78px">距离升级还需投资 1780 USD</div>
-   <div class="dv" style="top:102px"></div>
-   <div class="ln" style="top:111px"><span>累积投资</span><b>500000 USD</b></div>
-   <div class="sub" style="top:134px">距离升级还需投资 1780 USD</div>
-   <div class="btns"><a href="frame_115.html">投资记录</a><a href="frame_214.html">升级机制</a><a href="frame_116.html">我的团队</a></div>
-  </section>
-  <span class="down"><span class="ms">keyboard_arrow_down</span></span>
-  <section class="panel">
-   <div class="hd" style="top:27px"><h2>当前会员权益</h2><span>奖励到提现余额</span></div>
-   <div class="item" style="top:65px"><span class="no">1</span><span class="k">叠加利率<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">0.05%</span></div>
-   <div class="item" style="top:107px"><span class="no">2</span><span class="k">转盘抽奖<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span><span class="v">3次</span></div>
-   <div class="hd" style="top:165px"><h2>升级条件</h2><span>全部满足才可升级</span></div>
-   <div class="item" style="top:205px"><span class="no">1</span><span class="k">条件一</span><span class="v">累积投资达到30000 $</span></div>
-   <div class="item" style="top:246px"><span class="no">2</span><span class="k">条件二</span><span class="v">直推VIP会员 N 人<button type="button" class="q" aria-label="说明"><span class="ms">help</span></button></span></div>
-   <a class="btn-primary all" href="frame_214.html">查看全部等级制度</a>
-  </section>
- </div>
-</div>
-<script src="../interaction.js"></script>
+<body data-page-id="207" data-family="master_14">
+  <div class="phone-shell">
+    <header class="hero-navy vip-hero">
+      <div class="status-bar on-dark">
+        <span>9:41</span>
+        <span class="icons">
+          <span class="ms">signal_cellular_alt</span>
+          <span class="ms">wifi</span>
+          <span class="ms">battery_full</span>
+        </span>
+      </div>
+
+      <div class="nav-bar on-dark">
+        <div class="nav-left">
+          <button type="button" class="back-btn glass" data-back="frame_071.html" aria-label="返回">
+            <span class="ms">chevron_left</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="vip-head">
+        <h1>一星会员</h1>
+        <span class="vip-status-pill">已达成</span>
+      </div>
+
+      <div class="vip-carousel">
+        <a class="carousel-arrow" href="frame_206.html" aria-label="上一等级：普通会员">
+          <span class="ms">chevron_left</span>
+        </a>
+        <div class="crown-stage">
+          <img src="../assets/crops/f215_crown_1_on.png" alt="一星会员徽章">
+        </div>
+        <a class="carousel-arrow" href="frame_208.html" aria-label="下一等级：二星会员">
+          <span class="ms">chevron_right</span>
+        </a>
+      </div>
+
+      <nav class="tier-strip" aria-label="会员等级切换">
+        <a class="tier-chip" href="frame_206.html">普通会员</a>
+        <a class="tier-chip is-active" href="frame_207.html">一星会员</a>
+        <a class="tier-chip" href="frame_208.html">二星会员</a>
+        <a class="tier-chip" href="frame_209.html">三星会员</a>
+        <a class="tier-chip" href="frame_210.html">四星会员</a>
+        <a class="tier-chip" href="frame_211.html">五星会员</a>
+        <a class="tier-chip" href="frame_212.html">六星会员</a>
+        <a class="tier-chip" href="frame_213.html">七星会员</a>
+      </nav>
+
+      <section class="card card-lg summary-card">
+        <div class="sum-row-top">
+          <span class="text-secondary">您的当前等级</span>
+          <span class="sum-cur-val">
+            <img src="../assets/crops/f215_crown_4_on.png" alt="四级会员徽章">
+            <span>四级会员</span>
+          </span>
+        </div>
+
+        <div class="sum-metric">
+          <div class="sum-metric-line">
+            <span class="text-secondary">在投金额</span>
+            <span class="sum-metric-val tabular">1892 USD</span>
+          </div>
+          <div class="sum-progress-track"><div class="sum-progress-fill p-invest"></div></div>
+          <div class="sum-metric-sub tabular">距离升级还需投资 1780 USD</div>
+        </div>
+
+        <div class="sum-metric no-border">
+          <div class="sum-metric-line">
+            <span class="text-secondary">累积投资</span>
+            <span class="sum-metric-val tabular">500000 USD</span>
+          </div>
+          <div class="sum-progress-track"><div class="sum-progress-fill p-total"></div></div>
+          <div class="sum-metric-sub tabular">距离升级还需投资 1780 USD</div>
+        </div>
+
+        <div class="sum-actions">
+          <a href="frame_115.html">投资记录</a>
+          <a href="frame_214.html">升级机制</a>
+          <a href="frame_116.html">我的团队</a>
+        </div>
+      </section>
+    </header>
+
+    <div class="down-caret" aria-hidden="true">
+      <span class="ms">keyboard_arrow_down</span>
+    </div>
+
+    <section class="vip-section">
+      <div class="vip-sec-head">
+        <h2>当前会员权益</h2>
+        <span>奖励到提现余额</span>
+      </div>
+      <div class="vip-item-list">
+        <div class="card vip-item">
+          <div class="vip-item-l">
+            <span class="vip-idx">1</span>
+            <span>叠加利率</span>
+            <a class="help-trigger" href="frame_214.html" aria-label="叠加利率说明">
+              <span class="ms">help</span>
+            </a>
+          </div>
+          <span class="vip-item-r is-rate tabular">0.05%</span>
+        </div>
+        <div class="card vip-item">
+          <div class="vip-item-l">
+            <span class="vip-idx">2</span>
+            <span>转盘抽奖</span>
+            <a class="help-trigger" href="frame_214.html" aria-label="转盘抽奖说明">
+              <span class="ms">help</span>
+            </a>
+          </div>
+          <a class="vip-item-r tabular" href="frame_223.html">3次</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="vip-section" style="margin-top:10px;padding-bottom:20px">
+      <div class="vip-sec-head">
+        <h2>升级条件</h2>
+        <span>全部满足才可升级</span>
+      </div>
+      <div class="vip-item-list">
+        <div class="card vip-item">
+          <div class="vip-item-l">
+            <span class="vip-idx">1</span>
+            <span>条件一</span>
+          </div>
+          <span class="vip-item-r tabular">累积投资达到30000 $</span>
+        </div>
+        <div class="card vip-item">
+          <div class="vip-item-l">
+            <span class="vip-idx">2</span>
+            <span>条件二</span>
+          </div>
+          <span class="vip-item-r">
+            <span>直推VIP会员 N 人</span>
+            <a class="help-trigger" href="frame_214.html" aria-label="直推VIP会员说明">
+              <span class="ms" style="color:var(--primary)">help</span>
+            </a>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <div class="vip-footer">
+      <a class="btn-primary btn-block" href="frame_214.html">查看全部等级制度</a>
+    </div>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

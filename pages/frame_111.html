@@ -1,41 +1,46 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>111 余额宝-转入页</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .box { margin: 20px 17px 0; height: 135px; padding: 12px 12px 0; border-radius: var(--radius-md); }
-  .box .top { display: flex; justify-content: space-between; align-items: center; height: 22px; }
-  .box .top b { font: 600 16px/22px var(--font-body); color: var(--text-primary); }
-  .box .top span { font: 400 13px/18px var(--font-body); color: var(--text-secondary); }
-  .box .in { margin-top: 10px; height: 50px; border-radius: var(--radius); background: var(--bg-page-secondary); display: flex; align-items: center; padding: 0 13px; }
-  .box .in input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0; font: 500 22px/30px var(--font-body); color: var(--text-primary); }
-  .box .in input::placeholder { color: var(--text-muted); }
-  .box .in input:focus { outline: none; }
-  .box .in span { font: 500 15px/20px var(--font-body); color: var(--text-primary); }
-  .box .lim { margin-top: 10px; font: 400 12px/16px var(--font-body); color: var(--text-muted); }
-  .go { display: block; margin: 25px auto 0; width: 208px; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>111 余额宝-转入页</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .xfer-hero { padding-bottom: 56px; }
+    .xfer-card { margin: -40px 16px 0; padding: 16px; position: relative; z-index: 2; }
+    .xfer-top { display: flex; align-items: center; justify-content: space-between; }
+    .xfer-top .ttl { font: 600 16px/24px var(--font-display); color: var(--text-primary); }
+    .xfer-top .bal { font: 400 12px/16px var(--font-body); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .xfer-field { margin-top: 12px; height: 48px; background: var(--bg-page); }
+    .xfer-field input { font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .xfer-field .unit { font: 600 14px/1 var(--font-body); color: var(--text-primary); }
+    .xfer-hint { margin-top: 10px; font: 400 12px/16px var(--font-body); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .xfer-cta { margin: 22px auto 24px; width: 250px; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <div class="left"><a class="back-btn" href="frame_108.html" data-back="frame_108.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-    <div class="title">转入</div>
-  </div>
+<body data-page-id="111" data-family="master_07">
+  <div class="phone-shell">
+    <header class="hero-navy xfer-hero">
+      <div class="status-bar on-dark" style="padding-left:10px;padding-right:6px">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+      <div class="nav-bar on-dark">
+        <div class="nav-left"><a class="back-btn glass" href="frame_108.html" data-back="frame_108.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+        <div class="nav-title">转入</div>
+      </div>
+    </header>
 
-  <div class="card box">
-    <div class="top"><b>转入金额</b><span>认购余额 2345 USDT</span></div>
-    <label class="in"><input type="text" inputmode="decimal" placeholder="20 起"><span>USDT</span></label>
-    <div class="lim">限投金额 20-50000 USDT</div>
-  </div>
+    <section class="card card-lg xfer-card">
+      <div class="xfer-top"><span class="ttl">转入金额</span><span class="bal">认购余额 2345 USDT</span></div>
+      <div class="field-box xfer-field"><input type="text" inputmode="decimal" placeholder="20 起" aria-label="转入金额"><span class="unit">USDT</span></div>
+      <div class="xfer-hint">限投金额 20-50000 USDT</div>
+    </section>
 
-  <a class="btn-primary go" href="frame_112.html">确认转入</a>
-</div>
-<script src="../interaction.js"></script>
+    <a class="btn-primary xfer-cta" href="frame_112.html">确认转入</a>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

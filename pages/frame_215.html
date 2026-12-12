@@ -1,37 +1,127 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>215 会员等级 3D 皇冠徽章组件集</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 1488px; min-height: 0; }
-  .set { position: absolute; left: 66px; top: 36px; width: 260px; height: 1081px; border: 1px dashed var(--primary); border-radius: var(--radius-sm); }
-  .badge { position: absolute; width: 82px; height: 81px; border-radius: var(--radius-md); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>215 会员等级 3D 皇冠徽章组件集</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .comp-wrap {
+      padding: 28px 22px 36px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .comp-set-box {
+      background: var(--surface-card);
+      border: 1.5px dashed var(--color-primary);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 18px;
+      justify-items: center;
+      align-items: center;
+    }
+    .crown-tile {
+      width: 120px;
+      height: 120px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-card);
+      background: var(--surface-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      transition: transform var(--ease-fast), border-color var(--ease-fast);
+    }
+    .crown-tile:active { transform: scale(0.97); }
+    .crown-tile.is-unlocked {
+      background: var(--surface-tinted);
+      border-color: var(--border-card);
+    }
+    .crown-tile.is-locked {
+      background: var(--bg-secondary);
+      border-color: var(--border-base);
+    }
+    .crown-tile img {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="set"></div>
-  <img class="badge" style="left:97px;top:79px" src="../assets/f215_crown1_on.png" alt="第1档徽章（点亮态）">
-  <img class="badge" style="left:227px;top:79px" src="../assets/f215_crown1_lock.png" alt="第1档徽章（锁定态）">
-  <img class="badge" style="left:97px;top:188px" src="../assets/f215_crown2_on.png" alt="第2档徽章（点亮态）">
-  <img class="badge" style="left:227px;top:188px" src="../assets/f215_crown2_lock.png" alt="第2档徽章（锁定态）">
-  <img class="badge" style="left:97px;top:304px" src="../assets/f215_crown3_on.png" alt="第3档徽章（点亮态）">
-  <img class="badge" style="left:227px;top:304px" src="../assets/f215_crown3_lock.png" alt="第3档徽章（锁定态）">
-  <img class="badge" style="left:97px;top:416px" src="../assets/f215_crown4_on.png" alt="第4档徽章（点亮态）">
-  <img class="badge" style="left:227px;top:416px" src="../assets/f215_crown4_lock.png" alt="第4档徽章（锁定态）">
-  <img class="badge" style="left:97px;top:529px" src="../assets/f215_crown5_on.png" alt="第5档徽章（点亮态）">
-  <img class="badge" style="left:227px;top:529px" src="../assets/f215_crown5_lock.png" alt="第5档徽章（锁定态）">
-  <img class="badge" style="left:97px;top:642px" src="../assets/f215_crown6_on.png" alt="第6档徽章（点亮态）">
-  <img class="badge" style="left:227px;top:642px" src="../assets/f215_crown6_lock.png" alt="第6档徽章（锁定态）">
-  <img class="badge" style="left:97px;top:754px" src="../assets/f215_crown7_on.png" alt="第7档徽章（点亮态）">
-  <img class="badge" style="left:227px;top:754px" src="../assets/f215_crown7_lock.png" alt="第7档徽章（锁定态）">
-  <img class="badge" style="left:97px;top:871px" src="../assets/f215_crown8_on.png" alt="第8档徽章（点亮态）">
-  <img class="badge" style="left:227px;top:871px" src="../assets/f215_crown8_lock.png" alt="第8档徽章（锁定态）">
-</div>
-<script src="../interaction.js"></script>
+<body data-page-id="215" data-family="master_14">
+  <div class="phone-shell">
+    <main class="comp-wrap">
+      <!-- 纯组件集画板：无状态栏、无导航栏、无附加文字，忠实还原 8 行 × 2 列 16 枚 3D 皇冠 -->
+      <section class="comp-set-box" aria-label="会员等级 3D 皇冠徽章组件集">
+        <div class="comp-grid">
+          <a class="crown-tile is-unlocked" href="frame_206.html" aria-label="普通会员皇冠">
+            <img src="../assets/crops/f215_crown_0_on.png" alt="普通会员皇冠">
+          </a>
+          <a class="crown-tile is-unlocked" href="frame_206.html" aria-label="普通会员皇冠变体">
+            <img src="../assets/crops/f215_crown_0_off.png" alt="普通会员皇冠变体">
+          </a>
+
+          <a class="crown-tile is-unlocked" href="frame_207.html" aria-label="一星会员皇冠">
+            <img src="../assets/crops/f215_crown_1_on.png" alt="一星会员皇冠">
+          </a>
+          <a class="crown-tile is-locked" href="frame_207.html" aria-label="一星会员锁定皇冠">
+            <img src="../assets/crops/f215_crown_1_off.png" alt="一星会员锁定皇冠">
+          </a>
+
+          <a class="crown-tile is-unlocked" href="frame_208.html" aria-label="二星会员皇冠">
+            <img src="../assets/crops/f215_crown_2_on.png" alt="二星会员皇冠">
+          </a>
+          <a class="crown-tile is-locked" href="frame_208.html" aria-label="二星会员锁定皇冠">
+            <img src="../assets/crops/f215_crown_2_off.png" alt="二星会员锁定皇冠">
+          </a>
+
+          <a class="crown-tile is-unlocked" href="frame_209.html" aria-label="三星会员皇冠">
+            <img src="../assets/crops/f215_crown_3_on.png" alt="三星会员皇冠">
+          </a>
+          <a class="crown-tile is-locked" href="frame_209.html" aria-label="三星会员锁定皇冠">
+            <img src="../assets/crops/f215_crown_3_off.png" alt="三星会员锁定皇冠">
+          </a>
+
+          <a class="crown-tile is-unlocked" href="frame_210.html" aria-label="四星会员皇冠">
+            <img src="../assets/crops/f215_crown_4_on.png" alt="四星会员皇冠">
+          </a>
+          <a class="crown-tile is-locked" href="frame_210.html" aria-label="四星会员锁定皇冠">
+            <img src="../assets/crops/f215_crown_4_off.png" alt="四星会员锁定皇冠">
+          </a>
+
+          <a class="crown-tile is-unlocked" href="frame_211.html" aria-label="五星会员皇冠">
+            <img src="../assets/crops/f215_crown_5_on.png" alt="五星会员皇冠">
+          </a>
+          <a class="crown-tile is-locked" href="frame_211.html" aria-label="五星会员锁定皇冠">
+            <img src="../assets/crops/f215_crown_5_off.png" alt="五星会员锁定皇冠">
+          </a>
+
+          <a class="crown-tile is-unlocked" href="frame_212.html" aria-label="六星会员皇冠">
+            <img src="../assets/crops/f215_crown_6_on.png" alt="六星会员皇冠">
+          </a>
+          <a class="crown-tile is-locked" href="frame_212.html" aria-label="六星会员锁定皇冠">
+            <img src="../assets/crops/f215_crown_6_off.png" alt="六星会员锁定皇冠">
+          </a>
+
+          <a class="crown-tile is-unlocked" href="frame_213.html" aria-label="七星会员皇冠">
+            <img src="../assets/crops/f215_crown_7_on.png" alt="七星会员皇冠">
+          </a>
+          <a class="crown-tile is-locked" href="frame_213.html" aria-label="七星会员锁定皇冠">
+            <img src="../assets/crops/f215_crown_7_off.png" alt="七星会员锁定皇冠">
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

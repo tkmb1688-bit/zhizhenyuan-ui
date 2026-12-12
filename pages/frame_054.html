@@ -1,39 +1,47 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>054 安全保障</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 846px; min-height: 0; }
-  .head { position: relative; }
-  .head .statusbar { position: relative; z-index: 2; height: 38px; background: var(--surface); }
-  .head .banner { display: block; width: 390px; height: 154px; object-fit: cover; }
-  .head .back-btn { position: absolute; left: 13px; top: 53px; z-index: 3; }
-  .article { padding: 0 25px 0 26px; color: var(--text-primary); font: 400 15px/20px var(--font-body); }
-  .article p { margin: 0; }
-  .article p + p { margin-top: 20px; }
-  .pic { margin: 17px 0 24px; height: 225px; background: var(--surface-tinted); border: 1px solid var(--border-card);
-         display: flex; align-items: center; justify-content: center; }
-  .pic .ms { font-size: 130px; color: color-mix(in srgb, var(--primary) 25%, transparent); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>054 安全保障（关于模块图文详情页）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .ab-hero { padding: 0; border-radius: 0 0 var(--radius-xl) var(--radius-xl); background: var(--surface-tinted); }
+    .ab-hero img { width: 100%; height: auto; display: block; }
+    .ab-hero::after { display: none; }
+    .ab-hero .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: linear-gradient(180deg, transparent 0%, var(--bg-page) 100%); pointer-events: none; }
+    .ab-status { position: absolute; top: 0; left: 0; right: 0; z-index: 2; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, color-mix(in srgb, var(--surface-card) 82%, transparent) 0%, transparent 100%); }
+    .ab-back { position: absolute; left: 16px; top: 52px; z-index: 2; box-shadow: var(--shadow-sm); }
+    .ab-article { margin: 8px 16px 28px; padding: 18px 16px 20px; font-variant-numeric: tabular-nums; }
+    .ab-article p { margin: 0; font: 400 15px/24px var(--font-body); color: var(--text-primary); text-align: justify; }
+    .ab-article p + .ab-ph, .ab-article .ab-ph + p { margin-top: 16px; }
+    .ab-ph { height: 180px; border-radius: var(--radius-md); background: var(--surface-tinted); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); }
+    .ab-ph .ms { font-size: 72px; }
+    .ab-gap { height: 24px; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="head">
-    <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <img class="banner" src="../assets/f054_banner.png" alt="安全保障头图">
-    <a class="back-btn" href="frame_051.html" data-back="frame_051.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+<body data-page-id="054" data-family="master_03">
+  <div class="phone-shell">
+    <!-- 安全保障：头图（含状态栏）+ 可纵向滚动图文正文，返回回到关于主页 051 -->
+    <header class="hero-navy ab-hero">
+      <img src="../assets/crops/f054_banner.png" alt="商务人士托举安全盾牌头图">
+      <div class="status-bar ab-status"><span class="tabular">9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+      <div class="fade"></div>
+      <a class="back-btn light ab-back" href="frame_051.html" data-back="frame_051.html" aria-label="返回"><span class="ms">chevron_left</span></a>
+    </header>
+
+    <main class="page-body">
+      <article class="card card-lg ab-article">
+        <p>本公司是一家专注于人工智能技术研发与行业应用落地的创新型科技企业，致力于以先进的 AI 技术推动企业数字化升级与智能化转型。公司聚焦机器学习、深度学习、自然语言处理、计算机视觉、大模型应用及智能数据分析等核心领域，持续构建自主可控的技术能力与产品体系，为不同行业客户提供高效、可靠、可持续的智能化解决方案。</p>
+        <div class="ab-ph ab-gap-top" style="margin-top:16px" aria-label="插图占位"><span class="ms">image</span></div>
+        <p style="margin-top:16px">自成立以来，公司始终坚持“技术驱动创新，智能赋能产业”的发展理念，以客户需求为导向，以场景落地为核心，围绕智慧办公、智能制造、智慧零售、智慧医疗、教育科技、数字营销等多个方向，推出了涵盖智能客服、内容生成、数据洞察、图像识别、流程自动化、知识库构建等在内的一系列 AI 产品与服务，帮助客户实现降本增效、优化决策、提升体验与业务增长。</p>
+        <div class="ab-gap"></div>
+        <p>公司拥有一支由算法工程师、产品专家、技术研发人员和行业顾问组成的专业团队，具备扎</p>
+      </article>
+    </main>
   </div>
-  <div class="article">
-    <p>本公司是一家专注于人工智能技术研发与行业应用落地的创新型科技企业，致力于以先进的 AI 技术推动企业数字化升级与智能化转型。公司聚焦机器学习、深度学习、自然语言处理、计算机视觉、大模型应用及智能数据分析等核心领域，持续构建自主可控的技术能力与产品体系，为不同行业客户提供高效、可靠、可持续的智能化解决方案。</p>
-    <div class="pic"><span class="ms fill">image</span></div>
-    <p>自成立以来，公司始终坚持“技术驱动创新，智能赋能产业”的发展理念，以客户需求为导向，以场景落地为核心，围绕智慧办公、智能制造、智慧零售、智慧医疗、教育科技、数字营销等多个方向，推出了涵盖智能客服、内容生成、数据洞察、图像识别、流程自动化、知识库构建等在内的一系列 AI 产品与服务，帮助客户实现降本增效、优化决策、提升体验与业务增长。</p>
-    <p>公司拥有一支由算法工程师、产品专家、技术研发人员和行业顾问组成的专业团队，具备扎</p>
-  </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

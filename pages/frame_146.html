@@ -1,69 +1,154 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>146 提前还款</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { min-height: 845px; background: linear-gradient(to bottom, var(--primary-start), var(--primary) 136px, var(--bg-page) 176px); }
-  .head { position: relative; height: 112px; }
-  .head .illus { position: absolute; left: 225px; top: 29px; width: 160px; height: 112px; }
-  .head .statusbar, .head .navbar { position: relative; z-index: 1; }
-  .navbar .title { color: var(--on-primary); }
-  .navbar .back-btn { background: var(--surface-glass-20); }
-  .navbar .right { right: 14px; color: var(--on-primary); }
-  .navbar .right .ms { font-size: 28px; }
-  .subhead { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 10px 17px 11px; color: var(--on-primary); }
-  .subhead .t { font: 600 14.5px/20px var(--font-display); }
-  .subhead .no { font: 400 12px/18px var(--font-body); color: var(--on-primary-90); font-variant-numeric: tabular-nums; }
-  .panel { position: relative; z-index: 1; padding: 0 17px 30px; }
-  .repay { padding: 4px 12.5px 0; border-color: var(--border-outline); }
-  .repay .ipt { height: 54px; display: flex; align-items: center; }
-  .repay .ipt input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0; font: 400 20px/28px var(--font-display); color: var(--text-primary); }
-  .repay .ipt input::placeholder { color: var(--text-muted); }
-  .repay .ipt input:focus { outline: none; }
-  .repay .ipt span { font: 500 13.5px/1 var(--font-body); color: var(--text-primary); }
-  .repay .line { border-top: 1px solid var(--divider-soft); }
-  .repay .bal { height: 42px; display: flex; align-items: center; font: 400 12.5px/18px var(--font-body); color: var(--text-secondary); }
-  .submit { display: block; margin-top: 16px; height: 49px; text-align: center; font: 600 15px/49px var(--font-body); }
-  .tips { margin-top: 16px; padding: 12px 12.5px 14px; }
-  .tips .t { font: 400 13.5px/20px var(--font-body); color: var(--text-secondary); }
-  .tips p { margin: 6px 0 0; font: 400 15px/18.75px var(--font-body); color: var(--text-secondary); text-align: justify; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>146 提前还款</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .early-hero {
+      padding-bottom: 44px;
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    }
+    .nav-doc-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      background: var(--surface-glass-20);
+      border: 1px solid var(--on-primary-25);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-doc-btn .ms { font-size: 18px; }
+    .hero-meta-row {
+      margin-top: 10px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-meta-row .sub-t {
+      font: 600 15px/20px var(--font-display);
+      color: var(--on-primary);
+    }
+    .hero-meta-row .sub-no {
+      font: 500 12px/18px var(--font-mono);
+      color: var(--on-primary-80);
+    }
+    .early-main {
+      margin-top: -28px;
+      padding: 0 16px 28px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .repay-input-card {
+      padding: 18px 16px 14px;
+      border-radius: var(--radius-lg);
+    }
+    .repay-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border-base);
+    }
+    .repay-field input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font: 700 22px/28px var(--font-display);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+    .repay-field input::placeholder {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .repay-field .unit {
+      font: 600 15px/1 var(--font-mono);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .bal-foot {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .tips-card {
+      padding: 14px 16px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+    }
+    .tips-title {
+      font: 600 13px/20px var(--font-display);
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .tips-body {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="head">
-    <img class="illus" src="../assets/f134_illus.png" alt="插画">
-    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <div class="navbar">
-      <span class="left"><a class="back-btn" href="frame_145.html" data-back="frame_145.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
-      <span class="title">提前还款</span>
-      <span class="right"><a href="frame_150.html" aria-label="还款记录"><span class="ms">description</span></a></span>
-    </div>
+<body data-page-id="146" data-family="master_10">
+  <div class="phone-shell">
+    <header class="hero-navy early-hero">
+      <div class="status-bar on-dark">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+      <div class="nav-bar on-dark">
+        <div class="nav-left">
+          <button type="button" class="back-btn glass" data-back="frame_145.html" aria-label="返回">
+            <span class="ms">chevron_left</span>
+          </button>
+        </div>
+        <h1 class="nav-title">提前还款</h1>
+        <div class="nav-right">
+          <a class="nav-doc-btn" href="frame_150.html" aria-label="还款记录">
+            <span class="ms">description</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-meta-row">
+        <span class="sub-t">提前还款</span>
+        <span class="sub-no tabular">还款编号：245842368436435</span>
+      </div>
+    </header>
+
+    <main class="early-main">
+      <section class="card repay-input-card">
+        <div class="repay-field">
+          <input id="early-amount" type="number" inputmode="decimal" placeholder="请输入金额" aria-label="请输入金额">
+          <span class="unit">USDT</span>
+        </div>
+        <div class="bal-foot tabular">投资余额：40000 USDT</div>
+      </section>
+
+      <a class="btn-primary btn-block" href="frame_150.html">立即还款</a>
+
+      <section class="tips-card">
+        <div class="tips-title">温馨提示：</div>
+        <p class="tips-body">投资项目或者认购股权套餐获得的授信额度，单次最低申请借贷额度为3000USDT，申请通过的贷款资金会直接进入投资金额。该贷款无担保无利息，还款期限为一年，借贷金额到期后会生成一个待还款金额，请务必联系客服及时还款，否则届时您的提现和转账等相关功能将暂时冻结。</p>
+      </section>
+    </main>
   </div>
-
-  <div class="subhead">
-    <span class="t">提前还款</span>
-    <span class="no">还款编号：245842368436435</span>
-  </div>
-
-  <section class="panel">
-    <div class="card repay">
-      <label class="ipt"><input type="text" placeholder="请输入金额"><span>USDT</span></label>
-      <div class="line"></div>
-      <div class="bal">投资余额：40000 USDT</div>
-    </div>
-    <a class="btn-primary submit" href="frame_170.html">立即还款</a>
-
-    <div class="card tips">
-      <div class="t">温馨提示：</div>
-      <p>投资项目或者认购股权套餐获得的授信额度，单次最低申请借贷额度为3000USDT，申请通过的贷款资金会直接进入投资金额。该贷款无担保无利息，还款期限为一年，借贷金额到期后会生成一个待还款金额，请务必联系客服及时还款，否则届时您的提现和转账等相关功能将暂时冻结。</p>
-    </div>
-  </section>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

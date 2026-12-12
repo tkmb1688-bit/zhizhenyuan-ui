@@ -1,79 +1,92 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>110 复利计算结果弹窗</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 844px; }
-  /* 底层：复利计算器页 */
-  .form { padding: 18px 17px 0; }
-  .form label { display: block; font: 500 13px/18px var(--font-body); color: var(--text-primary); }
-  .form label.l1 { padding-left: 13px; }
-  .field { position: relative; margin-top: 4px; }
-  .field .input { width: 100%; height: 50px; border-radius: var(--radius-full); padding: 0 40px 0 13px; font: 400 15px/20px var(--font-body); background: var(--surface); }
-  .field.f1 .input { height: 58px; padding-left: 17px; font-size: 17px; }
-  .field .unit { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font: 500 15px/20px var(--font-body); color: var(--text-primary); }
-  .form .gap { margin-top: 19px; }
-  .go { display: block; margin: 41px 17px 0; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; }
-  /* 弹窗 */
-  .sheet { width: 100%; height: 481px; padding: 8px 17px 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; display: flex; flex-direction: column; }
-  .sheet .lbl { text-align: center; font: 500 14px/20px var(--font-body); color: var(--text-secondary); }
-  .sheet .total { text-align: center; margin-top: 2px; font: 500 26px/34px var(--font-mono); color: var(--text-price); }
-  .tbl { margin-top: 20px; border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 0 4px 2px; }
-  .tbl .tr { display: grid; grid-template-columns: 1.2fr 0.9fr 0.9fr 0.9fr; height: 33px; align-items: center; padding: 0 8px; font: 400 13px/16px var(--font-body); color: var(--text-secondary); }
-  .tbl .tr span:not(:first-child) { text-align: right; }
-  .tbl .th { color: var(--text-primary); font-weight: 500; height: 31px; }
-  .tbl .body { background: var(--surface-tinted); border-radius: var(--radius); }
-  .tbl .body .tr { border-bottom: 1px solid var(--border-card); }
-  .tbl .body .tr:last-child { border-bottom: 0; }
-  .tbl .sum { color: var(--text-primary); font-weight: 600; }
-  .note { margin-top: 12px; text-align: center; font: 400 13px/18px var(--font-body); color: var(--text-muted); }
-  .ok { display: block; margin-top: 25px; height: 49px; font: 600 15px/49px var(--font-body); text-align: center; width: 100%; }
-  .sheet .home-indicator { margin-top: auto; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>110 复利计算结果弹窗</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    /* 底层：109 复利计算器表单（原样还原） */
+    .calc-form { padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 14px; font-variant-numeric: tabular-nums; }
+    .calc-item label { display: block; margin: 0 0 6px 4px; font: 500 13px/18px var(--font-body); color: var(--text-primary); }
+    .calc-item .field-pill { height: 48px; background: var(--surface); }
+    .calc-item .field-pill.is-focus { border-color: var(--primary); box-shadow: var(--shadow-xs); }
+    .calc-item .unit { font: 600 14px/1 var(--font-body); color: var(--text-primary); }
+    .calc-submit { margin-top: 10px; }
+    /* 顶层：计算结果底部弹窗（原图为底部半屏弹窗，遮罩压住上半屏） */
+    .res-sheet { padding: 18px 16px 8px; }
+    .res-head { text-align: center; }
+    .res-head .cap { font: 500 13px/18px var(--font-body); color: var(--text-secondary); }
+    .res-head .num { margin-top: 2px; font: 700 30px/38px var(--font-display); color: var(--text-gold-on-white); letter-spacing: -0.25px; font-variant-numeric: tabular-nums; }
+    .res-table { margin-top: 14px; border: 1px solid var(--border-card); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
+    .res-table table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .res-table th { padding: 10px 12px; font-weight: 600; color: var(--primary); background: var(--surface); text-align: right; border-bottom: 1px solid var(--border-base); }
+    .res-table td { padding: 10px 12px; text-align: right; color: var(--text-secondary); background: var(--surface-tinted); border-bottom: 1px dashed var(--border-base); }
+    .res-table th:first-child, .res-table td:first-child { text-align: left; }
+    .res-table tbody tr:last-child td { border-bottom: 0; }
+    .res-table tfoot td { padding: 10px 12px; text-align: right; font-weight: 700; color: var(--text-primary); background: var(--surface); border-top: 1px solid var(--border-base); }
+    .res-table tfoot td:first-child { text-align: left; }
+    .res-tip { margin: 12px 0 14px; text-align: center; font: 400 12px/16px var(--font-body); color: var(--text-secondary); }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <div class="left"><a class="back-btn" href="frame_108.html" data-back="frame_108.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-    <div class="title">复利计算器</div>
-  </div>
-  <div class="form">
-    <label class="l1" for="amt">投资金额</label>
-    <div class="field f1"><input class="input" id="amt" type="text" inputmode="decimal" placeholder="请输入投资金额"></div>
-    <label class="gap" for="rate">投资利率</label>
-    <div class="field"><input class="input" id="rate" type="text" inputmode="decimal" placeholder="请输入投资利率"><span class="unit">%</span></div>
-    <label class="gap" for="days">投资周期</label>
-    <div class="field"><input class="input" id="days" type="text" inputmode="numeric" placeholder="请输入投资周期"><span class="unit">天</span></div>
-  </div>
-  <a class="btn-primary go" href="frame_110.html">开始计算</a>
-
-  <div class="overlay to-bottom" data-modal>
-    <div class="sheet">
-      <div class="lbl">预计总收益</div>
-      <div class="total">6000000 USDT</div>
-      <div class="tbl">
-        <div class="tr th"><span>收款日期</span><span>收回本金</span><span>收回利息</span><span>剩余本金</span></div>
-        <div class="body">
-          <div class="tr"><span>2021.02.02</span><span>0</span><span>100.22</span><span>100000</span></div>
-          <div class="tr"><span>2021.02.02</span><span>0</span><span>100.22</span><span>100000</span></div>
-          <div class="tr"><span>2021.02.02</span><span>0</span><span>100.22</span><span>100000</span></div>
-          <div class="tr"><span>2021.02.02</span><span>0</span><span>100.22</span><span>100000</span></div>
-          <div class="tr"><span>2021.02.02</span><span>0</span><span>100.22</span><span>100000</span></div>
-          <div class="tr"><span>2021.02.02</span><span>0</span><span>100.22</span><span>100000</span></div>
-        </div>
-        <div class="tr sum"><span>合计</span><span>0</span><span>100.22</span><span>100000</span></div>
+<body data-page-id="110" data-family="master_07">
+  <div class="phone-shell">
+    <div class="status-bar" style="padding-left:10px;padding-right:6px">
+      <span>9:41</span>
+      <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+    </div>
+    <div class="nav-bar">
+      <div class="nav-left"><a class="back-btn" href="frame_108.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+      <div class="nav-title">复利计算器</div>
+    </div>
+    <main class="calc-form">
+      <div class="calc-item">
+        <label>投资金额</label>
+        <div class="field-pill is-focus"><input type="text" placeholder="请输入投资金额" tabindex="-1"></div>
       </div>
-      <div class="note">计算结果仅供参考！投资收益以真实数据为准</div>
-      <button type="button" class="btn-primary ok" data-close="frame_109.html">我知道了</button>
+      <div class="calc-item">
+        <label>投资利率</label>
+        <div class="field-pill"><input type="text" placeholder="请输入投资利率" tabindex="-1"><span class="unit">%</span></div>
+      </div>
+      <div class="calc-item">
+        <label>投资周期</label>
+        <div class="field-pill"><input type="text" placeholder="请输入投资周期" tabindex="-1"><span class="unit">天</span></div>
+      </div>
+      <a class="btn-outline btn-block calc-submit" href="frame_110.html">开始计算</a>
+    </main>
+  </div>
+
+  <div class="overlay to-bottom" data-modal id="calc-result">
+    <div class="sheet res-sheet">
+      <div class="res-head">
+        <div class="cap">预计总收益</div>
+        <div class="num">6000000 USDT</div>
+      </div>
+      <div class="res-table">
+        <table>
+          <thead>
+            <tr><th>收款日期</th><th>收回本金</th><th>收回利息</th><th>剩余本金</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2021.02.02</td><td>0</td><td>100.22</td><td>100000</td></tr>
+            <tr><td>2021.02.02</td><td>0</td><td>100.22</td><td>100000</td></tr>
+            <tr><td>2021.02.02</td><td>0</td><td>100.22</td><td>100000</td></tr>
+            <tr><td>2021.02.02</td><td>0</td><td>100.22</td><td>100000</td></tr>
+            <tr><td>2021.02.02</td><td>0</td><td>100.22</td><td>100000</td></tr>
+            <tr><td>2021.02.02</td><td>0</td><td>100.22</td><td>100000</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>合计</td><td>0</td><td>100.22</td><td>100000</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="res-tip">计算结果仅供参考！投资收益以真实数据为准</div>
+      <a class="btn-primary btn-block" href="frame_109.html">我知道了</a>
       <div class="home-indicator"></div>
     </div>
   </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

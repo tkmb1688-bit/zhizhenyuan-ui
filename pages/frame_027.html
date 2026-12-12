@@ -1,114 +1,370 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>027 积分商城订单列表（含旧版 4-Tab 底部栏）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 1170px; }
-  .banner { display: block; width: 390px; height: 150px; }
-  .filters { display: flex; gap: 8px; padding: 4px 16px 0; }
-  .filters a { width: 65px; height: 30px; line-height: 28px; text-align: center; border-radius: var(--radius-full);
-               border: 1px solid var(--border-outline); background: var(--surface); color: var(--text-primary); font-size: 14px; }
-  .filters a.is-active { background: var(--surface-tinted); border-color: var(--primary); color: var(--primary); font-weight: 600; }
-  .list { padding: 20px 16px 0; display: flex; flex-direction: column; gap: 9.5px; }
-  .order { height: 223px; overflow: hidden; }
-  .order .hd { height: 39px; padding: 0 17px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--divider-soft); }
-  .order .hd .time { font-size: 12px; color: var(--text-secondary); }
-  .order .hd .st { font-size: 14px; font-weight: 500; color: var(--text-primary); }
-  .order .hd .st.pay { color: var(--error); }
-  .order .bd { display: flex; gap: 13px; padding: 8px 17px 0; }
-  .order .bd img { width: 83px; height: 83px; border-radius: var(--radius); object-fit: cover; flex: none; }
-  .order .info { flex: 1; display: flex; flex-direction: column; }
-  .order .name { font-size: 14px; line-height: 18px; color: var(--text-primary); font-weight: 500; height: 52px; }
-  .order .row { display: flex; align-items: center; justify-content: space-between; }
-  .order .price { display: flex; align-items: center; gap: 3px; font: 500 20px/24px var(--font-mono); color: var(--text-price-list); }
-  .order .price img { width: 18px; height: 18px; }
-  .order .qty { font-size: 13px; color: var(--text-secondary); }
-  .order .sum { padding: 8px 17px 0; text-align: right; font-size: 14px; font-weight: 600; color: var(--text-primary); height: 32px; }
-  .order .sum span + span { margin-left: 18px; }
-  .order .ft { border-top: 1px solid var(--divider-soft); padding: 11px 17px 0; display: flex; justify-content: flex-end; }
-  .order .ft a { height: 25px; line-height: 23px; padding: 0 12px; font-size: 12px; font-weight: 500; text-align: center; }
-  .order .ft .btn-primary { line-height: 25px; }
-  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 88px; display: flex; padding-top: 8px; }
-  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; line-height: 16px; }
-  .tabbar .ms { font-size: 24px; font-variation-settings: "FILL" 1; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>027 积分商城订单列表（含旧版 4-Tab 底部栏）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .order-hero {
+      padding-bottom: 22px;
+    }
+    .ai-banner {
+      padding: 6px 18px 4px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+    .gear-side {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .gear-pod {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-md);
+      background: var(--surface-glass-15);
+      border: 1px solid var(--on-primary-25);
+      color: var(--on-primary-90);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gear-pod.sm {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius);
+    }
+    .gear-pod .ms { font-size: 18px; }
+    .gear-pod.sm .ms { font-size: 15px; }
+    .ai-bag-center {
+      width: 96px;
+      height: 92px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(150deg, var(--surface-glass-30) 0%, var(--surface-glass-12) 100%);
+      border: 1.5px solid var(--on-primary-25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: var(--shadow-card);
+      flex-shrink: 0;
+    }
+    .ai-bag-handle {
+      width: 36px;
+      height: 14px;
+      border: 2.5px solid var(--on-primary-80);
+      border-bottom: 0;
+      border-radius: var(--radius-full) var(--radius-full) 0 0;
+      margin-bottom: 2px;
+    }
+    .ai-bag-text {
+      font: 700 32px/34px var(--font-display);
+      letter-spacing: 1px;
+      color: var(--on-primary);
+    }
+    .ai-bag-tag {
+      position: absolute;
+      top: 10px;
+      right: -8px;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--on-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-xs);
+    }
+    .ai-bag-tag .ms { font-size: 14px; }
+    .filter-wrap {
+      padding: 14px 16px 6px;
+    }
+    .order-list {
+      padding: 8px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+    .order-head {
+      padding: 11px 14px;
+      border-bottom: 1px dashed var(--border-base);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .order-time {
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .order-state-pay {
+      color: var(--error);
+      font-weight: 600;
+    }
+    .order-state-ship {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .order-body {
+      padding: 12px 14px 10px;
+      display: flex;
+      gap: 12px;
+    }
+    .order-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--bg-page-secondary);
+      border: 1px solid var(--border);
+    }
+    .order-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .order-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .order-title {
+      font: 500 13px/19px var(--font-body);
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .order-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+    .pts-price {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font: 700 18px/20px var(--font-display);
+      color: var(--text-gold-on-white);
+      font-variant-numeric: tabular-nums;
+    }
+    .coin-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--radius-full);
+      background: var(--gradient-accent);
+      color: var(--on-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .coin-dot .ms { font-size: 13px; }
+    .order-qty {
+      font: 500 12px/16px var(--font-mono);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .order-sum {
+      padding: 0 14px 10px;
+      text-align: right;
+      font-size: 12px;
+      color: var(--text-secondary);
+      border-bottom: 1px dashed var(--border-base);
+    }
+    .order-sum strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .order-foot {
+      padding: 10px 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .btn-pay-sm {
+      height: 32px;
+      padding: 0 18px;
+      border-radius: var(--radius-full);
+      background: var(--gradient-primary);
+      color: var(--on-primary);
+      font: 600 12px/1 var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-addr-sm {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font: 500 12px/1 var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <img class="banner" src="../assets/f027_banner.png" alt="AI 购物袋数码 Banner">
+<body data-page-id="027" data-family="master_02">
+  <div class="phone-shell has-tabbar">
+    <header class="hero-navy order-hero">
+      <div class="status-bar on-dark">
+        <span>9:41</span>
+        <span class="icons">
+          <span class="ms">signal_cellular_alt</span>
+          <span class="ms">wifi</span>
+          <span class="ms">battery_full</span>
+        </span>
+      </div>
+      <div class="ai-banner" aria-label="AI 商城硬件横幅">
+        <div class="gear-side">
+          <span class="gear-pod"><span class="ms">smartphone</span></span>
+          <span class="gear-pod"><span class="ms">headphones</span></span>
+          <span class="gear-pod sm"><span class="ms">earbuds</span></span>
+        </div>
+        <div class="ai-bag-center">
+          <span class="ai-bag-handle" aria-hidden="true"></span>
+          <span class="ai-bag-text">AI</span>
+          <span class="ai-bag-tag"><span class="ms">shopping_cart</span></span>
+        </div>
+        <div class="gear-side">
+          <span class="gear-pod sm"><span class="ms">watch</span></span>
+          <span class="gear-pod"><span class="ms">speaker</span></span>
+          <span class="gear-pod"><span class="ms">smart_toy</span></span>
+        </div>
+      </div>
+    </header>
 
-  <div class="filters" data-tabs>
-    <a data-tab class="is-active">全部</a>
-    <a data-tab>待付款</a>
-    <a data-tab>待发货</a>
-    <a data-tab>待收货</a>
-    <a data-tab>已完成</a>
+    <section class="filter-wrap">
+      <div class="pill-tabs" data-tabs>
+        <button type="button" data-tab class="is-active">全部</button>
+        <button type="button" data-tab>待付款</button>
+        <button type="button" data-tab>待发货</button>
+        <button type="button" data-tab>待收货</button>
+        <button type="button" data-tab>已完成</button>
+      </div>
+    </section>
+
+    <main class="order-list">
+      <!-- 订单卡片 1：待付款 -->
+      <article class="order-card">
+        <div class="order-head">
+          <span class="order-time">下单时间: 2024.07.23 12:34:34</span>
+          <span class="order-state-pay">待付款</span>
+        </div>
+        <a class="order-body" href="frame_180.html">
+          <div class="order-thumb"><img src="../assets/crops/f027_product.png" alt="商品缩略图"></div>
+          <div class="order-info">
+            <div class="order-title">荣耀X50 智能手机5G 全球首款瑞士SGS整机五星抗跌耐摔</div>
+            <div class="order-price-row">
+              <span class="pts-price">78<span class="coin-dot"><span class="ms fill">monetization_on</span></span></span>
+              <span class="order-qty">x1</span>
+            </div>
+          </div>
+        </a>
+        <div class="order-sum">共1件&nbsp;&nbsp;合计：<strong>78积分</strong></div>
+        <div class="order-foot">
+          <a class="btn-pay-sm" href="frame_170.html">立即付款</a>
+        </div>
+      </article>
+
+      <!-- 订单卡片 2：待发货 -->
+      <article class="order-card">
+        <div class="order-head">
+          <span class="order-time">下单时间: 2024.07.23 12:34:34</span>
+          <span class="order-state-ship">待发货</span>
+        </div>
+        <a class="order-body" href="frame_180.html">
+          <div class="order-thumb"><img src="../assets/crops/f027_product.png" alt="商品缩略图"></div>
+          <div class="order-info">
+            <div class="order-title">荣耀X50 智能手机5G 全球首款瑞士SGS整机五星抗跌耐摔</div>
+            <div class="order-price-row">
+              <span class="pts-price">78<span class="coin-dot"><span class="ms fill">monetization_on</span></span></span>
+              <span class="order-qty">x1</span>
+            </div>
+          </div>
+        </a>
+        <div class="order-sum">共1件&nbsp;&nbsp;合计：<strong>78积分</strong></div>
+        <div class="order-foot">
+          <a class="btn-addr-sm" href="frame_165.html">修改收货地址</a>
+        </div>
+      </article>
+
+      <!-- 订单卡片 3：待发货 -->
+      <article class="order-card">
+        <div class="order-head">
+          <span class="order-time">下单时间: 2024.07.23 12:34:34</span>
+          <span class="order-state-ship">待发货</span>
+        </div>
+        <a class="order-body" href="frame_180.html">
+          <div class="order-thumb"><img src="../assets/crops/f027_product.png" alt="商品缩略图"></div>
+          <div class="order-info">
+            <div class="order-title">荣耀X50 智能手机5G 全球首款瑞士SGS整机五星抗跌耐摔</div>
+            <div class="order-price-row">
+              <span class="pts-price">78<span class="coin-dot"><span class="ms fill">monetization_on</span></span></span>
+              <span class="order-qty">x1</span>
+            </div>
+          </div>
+        </a>
+        <div class="order-sum">共1件&nbsp;&nbsp;合计：<strong>78积分</strong></div>
+        <div class="order-foot">
+          <a class="btn-addr-sm" href="frame_165.html">修改收货地址</a>
+        </div>
+      </article>
+
+      <!-- 订单卡片 4：待发货（拼接 p2 完整露出） -->
+      <article class="order-card">
+        <div class="order-head">
+          <span class="order-time">下单时间: 2024.07.23 12:34:34</span>
+          <span class="order-state-ship">待发货</span>
+        </div>
+        <a class="order-body" href="frame_180.html">
+          <div class="order-thumb"><img src="../assets/crops/f027_product.png" alt="商品缩略图"></div>
+          <div class="order-info">
+            <div class="order-title">荣耀X50 智能手机5G 全球首款瑞士SGS整机五星抗跌耐摔</div>
+            <div class="order-price-row">
+              <span class="pts-price">78<span class="coin-dot"><span class="ms fill">monetization_on</span></span></span>
+              <span class="order-qty">x1</span>
+            </div>
+          </div>
+        </a>
+        <div class="order-sum">共1件&nbsp;&nbsp;合计：<strong>78积分</strong></div>
+        <div class="order-foot">
+          <a class="btn-addr-sm" href="frame_165.html">修改收货地址</a>
+        </div>
+      </article>
+    </main>
+
+    <!-- 严格还原原图旧版 4-Tab 底部导航栏 -->
+    <nav class="bottom-tabbar">
+      <a href="frame_020.html"><span class="ms">home</span><span>首页</span></a>
+      <a class="is-active" href="frame_027.html"><span class="ms">receipt_long</span><span>订单</span></a>
+      <a href="frame_049.html"><span class="ms">support_agent</span><span>客服</span></a>
+      <a href="frame_074.html"><span class="ms">person</span><span>我的</span></a>
+    </nav>
   </div>
-
-  <div class="list">
-    <section class="order card">
-      <div class="hd"><span class="time">下单时间: 2024.07.23 12:34:34</span><span class="st pay">待付款</span></div>
-      <div class="bd">
-        <img src="../assets/f027_goods.png" alt="商品图">
-        <div class="info">
-          <div class="name">荣耀X50 智能手机5G 全球首款瑞士SGS整机五星抗跌耐摔</div>
-          <div class="row"><span class="price">78<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAEzElEQVR42o2VTY9cxRWGn1P3q+9tj3u6x2N7xhlnMBhHICOEg0QSEuOIKCjIUpCQWLBjgyKFFfyA/I1kjbIiiwAJCQvAcgwEOQbPwjLGH7E1tHo8PdN3pvve7q57qw6LxgmOEcpZlkpPvSq9530lXHqK7xoBRAQAVUX5/yb83wNVRUTYkyXmvkMdt3qoQ5alKOCcZ3c0Yb03YO3sHxvR8qnpnfv3CPqmYvVKkoQ8sLJPn3xslV//fJUfn3iA5p4E6hrU08stn1zs8rdzNzh34Tpf3NwUO60QI98OVq/EScSPHjmsrzx/jF/87Ac0W00oB1TDHrYsAYiyFkE2T3+c8v4nG/z+jfN89Ok1qav6Lnh4BxrFEU8+dkRfe+FBTj3xfaJMYfgl1aiPHU+oNcGrwe0OCIpNFluLnD55mChJUEQ//vTqXfBQvSJGePjosv722fs5eeIAUWRhuIUqRAtHidI2SAxBAzUBDDdxO9doui6/fHwfdvwow1Gpa5dvyZ0/DyQ7zIvPPXv8wcNzv/nVEwscWDBQD9F6ijT3Q9wAO4LaglPEhNDsEMQt6t0u4XSdhU6LnXFCHDXOX7+58YUYg/GqfHj+Xxd+cqTJgU6IVkNwYyRuQDWi2riCG27iy5xxd43ixj9xW11c0sK0jmLHUzqmx9M/bOFc9bbIzFkmCAMWF5rhwf0JzYYwc46CHVFs/Jui30O9QpUz2bxCfvldBpf+js83MXs60NhPXeaszDsePbbI3Fwq6hWTpQmrS22yhkfdBESBmqrYpuh3qaxFghDTOUj76Ami1vcY3b5OuXEVRAnSFrYc03A5xw7F7G83N9QrBhTvarQaoVUJfgxujFZjnC3xtQU3AV9BmpG19yEiVOU2VBPCJMPEKVloWeoYsjReVFVC7zx1XSF4BAfOgRgwQmAU3AR1FqYF2Aminri5lzBQcCMCU2OiCFFHHEIUfm23qvaMSosPMoxRcDU0UuK0JkkTpuOCutxGxFP0e3in7F06QtpeADdEqyHiLWIMqMf7WZqEde3Y3LXkpcFJgPFDRANoZKTzHSrbY7K9jjpLGEVoEpPNt5FmDFIhviAKaiwpg+GU8cSCgFFVAnj10uU+g6FDxIAKJAvE88tk8y20LqiHG4TGEocWm9/Cbd2Cog/jbUJjqSWgn08won8SEQIzdx+D3eKjIGn87qGVhIPtgCAwEO8FUSIzJYpCgsCgbkJV5FSjPloVmLqkKnPiJGGzjHnzvdu8v3b7Ye8hFAFb1Vy5uXXm7MfhyZXFZVYWKyi+BCOAEDZiiGIwAYlzMJ3ga0s1yRExWJnjs6sjzl4eUBYVYRxgRARVuHKz/9TrH/b4x1pOMQ3BTWer7B2zMPbgdBb9QYgqhFFE3Jrn8/Upr7+7xee3diUIzX/TbQZXrq3n8oe/dlVQnj4xx745/7XqeAb0/+kUgrQBJuZGt+LN93ps7biXrHXcBQYQI1jrOHexK1v5WDd6C5x6vM2Rg7CnYcEAxsw2U5V8t+LitYK/nBlwaTs5feaz7tt3oPc0yKyaZiKf/+nqydLxwTPHYaljSCNPaBwT69gplevrE966qKzd2JGpVYz5jmr6tgcaccDLzywdf+f89gcKrePL4ek/X9h9x9bcA/vmfAWvinLc0VKhDAAAAABJRU5ErkJggg==" alt="积分"></span><span class="qty">x1</span></div>
-        </div>
-      </div>
-      <div class="sum"><span>共1件</span><span>合计：78积分</span></div>
-      <div class="ft"><a class="btn-primary" href="frame_170.html">立即付款</a></div>
-    </section>
-
-    <section class="order card">
-      <div class="hd"><span class="time">下单时间: 2024.07.23 12:34:34</span><span class="st">待发货</span></div>
-      <div class="bd">
-        <img src="../assets/f027_goods.png" alt="商品图">
-        <div class="info">
-          <div class="name">荣耀X50 智能手机5G 全球首款瑞士SGS整机五星抗跌耐摔</div>
-          <div class="row"><span class="price">78<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAEzElEQVR42o2VTY9cxRWGn1P3q+9tj3u6x2N7xhlnMBhHICOEg0QSEuOIKCjIUpCQWLBjgyKFFfyA/I1kjbIiiwAJCQvAcgwEOQbPwjLGH7E1tHo8PdN3pvve7q57qw6LxgmOEcpZlkpPvSq9530lXHqK7xoBRAQAVUX5/yb83wNVRUTYkyXmvkMdt3qoQ5alKOCcZ3c0Yb03YO3sHxvR8qnpnfv3CPqmYvVKkoQ8sLJPn3xslV//fJUfn3iA5p4E6hrU08stn1zs8rdzNzh34Tpf3NwUO60QI98OVq/EScSPHjmsrzx/jF/87Ac0W00oB1TDHrYsAYiyFkE2T3+c8v4nG/z+jfN89Ok1qav6Lnh4BxrFEU8+dkRfe+FBTj3xfaJMYfgl1aiPHU+oNcGrwe0OCIpNFluLnD55mChJUEQ//vTqXfBQvSJGePjosv722fs5eeIAUWRhuIUqRAtHidI2SAxBAzUBDDdxO9doui6/fHwfdvwow1Gpa5dvyZ0/DyQ7zIvPPXv8wcNzv/nVEwscWDBQD9F6ijT3Q9wAO4LaglPEhNDsEMQt6t0u4XSdhU6LnXFCHDXOX7+58YUYg/GqfHj+Xxd+cqTJgU6IVkNwYyRuQDWi2riCG27iy5xxd43ixj9xW11c0sK0jmLHUzqmx9M/bOFc9bbIzFkmCAMWF5rhwf0JzYYwc46CHVFs/Jui30O9QpUz2bxCfvldBpf+js83MXs60NhPXeaszDsePbbI3Fwq6hWTpQmrS22yhkfdBESBmqrYpuh3qaxFghDTOUj76Ami1vcY3b5OuXEVRAnSFrYc03A5xw7F7G83N9QrBhTvarQaoVUJfgxujFZjnC3xtQU3AV9BmpG19yEiVOU2VBPCJMPEKVloWeoYsjReVFVC7zx1XSF4BAfOgRgwQmAU3AR1FqYF2Aminri5lzBQcCMCU2OiCFFHHEIUfm23qvaMSosPMoxRcDU0UuK0JkkTpuOCutxGxFP0e3in7F06QtpeADdEqyHiLWIMqMf7WZqEde3Y3LXkpcFJgPFDRANoZKTzHSrbY7K9jjpLGEVoEpPNt5FmDFIhviAKaiwpg+GU8cSCgFFVAnj10uU+g6FDxIAKJAvE88tk8y20LqiHG4TGEocWm9/Cbd2Cog/jbUJjqSWgn08won8SEQIzdx+D3eKjIGn87qGVhIPtgCAwEO8FUSIzJYpCgsCgbkJV5FSjPloVmLqkKnPiJGGzjHnzvdu8v3b7Ye8hFAFb1Vy5uXXm7MfhyZXFZVYWKyi+BCOAEDZiiGIwAYlzMJ3ga0s1yRExWJnjs6sjzl4eUBYVYRxgRARVuHKz/9TrH/b4x1pOMQ3BTWer7B2zMPbgdBb9QYgqhFFE3Jrn8/Upr7+7xee3diUIzX/TbQZXrq3n8oe/dlVQnj4xx745/7XqeAb0/+kUgrQBJuZGt+LN93ps7biXrHXcBQYQI1jrOHexK1v5WDd6C5x6vM2Rg7CnYcEAxsw2U5V8t+LitYK/nBlwaTs5feaz7tt3oPc0yKyaZiKf/+nqydLxwTPHYaljSCNPaBwT69gplevrE966qKzd2JGpVYz5jmr6tgcaccDLzywdf+f89gcKrePL4ek/X9h9x9bcA/vmfAWvinLc0VKhDAAAAABJRU5ErkJggg==" alt="积分"></span><span class="qty">x1</span></div>
-        </div>
-      </div>
-      <div class="sum"><span>共1件</span><span>合计：78积分</span></div>
-      <div class="ft"><a class="btn-outline" href="frame_166.html">修改收货地址</a></div>
-    </section>
-
-    <section class="order card">
-      <div class="hd"><span class="time">下单时间: 2024.07.23 12:34:34</span><span class="st">待发货</span></div>
-      <div class="bd">
-        <img src="../assets/f027_goods.png" alt="商品图">
-        <div class="info">
-          <div class="name">荣耀X50 智能手机5G 全球首款瑞士SGS整机五星抗跌耐摔</div>
-          <div class="row"><span class="price">78<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAEzElEQVR42o2VTY9cxRWGn1P3q+9tj3u6x2N7xhlnMBhHICOEg0QSEuOIKCjIUpCQWLBjgyKFFfyA/I1kjbIiiwAJCQvAcgwEOQbPwjLGH7E1tHo8PdN3pvve7q57qw6LxgmOEcpZlkpPvSq9530lXHqK7xoBRAQAVUX5/yb83wNVRUTYkyXmvkMdt3qoQ5alKOCcZ3c0Yb03YO3sHxvR8qnpnfv3CPqmYvVKkoQ8sLJPn3xslV//fJUfn3iA5p4E6hrU08stn1zs8rdzNzh34Tpf3NwUO60QI98OVq/EScSPHjmsrzx/jF/87Ac0W00oB1TDHrYsAYiyFkE2T3+c8v4nG/z+jfN89Ok1qav6Lnh4BxrFEU8+dkRfe+FBTj3xfaJMYfgl1aiPHU+oNcGrwe0OCIpNFluLnD55mChJUEQ//vTqXfBQvSJGePjosv722fs5eeIAUWRhuIUqRAtHidI2SAxBAzUBDDdxO9doui6/fHwfdvwow1Gpa5dvyZ0/DyQ7zIvPPXv8wcNzv/nVEwscWDBQD9F6ijT3Q9wAO4LaglPEhNDsEMQt6t0u4XSdhU6LnXFCHDXOX7+58YUYg/GqfHj+Xxd+cqTJgU6IVkNwYyRuQDWi2riCG27iy5xxd43ixj9xW11c0sK0jmLHUzqmx9M/bOFc9bbIzFkmCAMWF5rhwf0JzYYwc46CHVFs/Jui30O9QpUz2bxCfvldBpf+js83MXs60NhPXeaszDsePbbI3Fwq6hWTpQmrS22yhkfdBESBmqrYpuh3qaxFghDTOUj76Ami1vcY3b5OuXEVRAnSFrYc03A5xw7F7G83N9QrBhTvarQaoVUJfgxujFZjnC3xtQU3AV9BmpG19yEiVOU2VBPCJMPEKVloWeoYsjReVFVC7zx1XSF4BAfOgRgwQmAU3AR1FqYF2Aminri5lzBQcCMCU2OiCFFHHEIUfm23qvaMSosPMoxRcDU0UuK0JkkTpuOCutxGxFP0e3in7F06QtpeADdEqyHiLWIMqMf7WZqEde3Y3LXkpcFJgPFDRANoZKTzHSrbY7K9jjpLGEVoEpPNt5FmDFIhviAKaiwpg+GU8cSCgFFVAnj10uU+g6FDxIAKJAvE88tk8y20LqiHG4TGEocWm9/Cbd2Cog/jbUJjqSWgn08won8SEQIzdx+D3eKjIGn87qGVhIPtgCAwEO8FUSIzJYpCgsCgbkJV5FSjPloVmLqkKnPiJGGzjHnzvdu8v3b7Ye8hFAFb1Vy5uXXm7MfhyZXFZVYWKyi+BCOAEDZiiGIwAYlzMJ3ga0s1yRExWJnjs6sjzl4eUBYVYRxgRARVuHKz/9TrH/b4x1pOMQ3BTWer7B2zMPbgdBb9QYgqhFFE3Jrn8/Upr7+7xee3diUIzX/TbQZXrq3n8oe/dlVQnj4xx745/7XqeAb0/+kUgrQBJuZGt+LN93ps7biXrHXcBQYQI1jrOHexK1v5WDd6C5x6vM2Rg7CnYcEAxsw2U5V8t+LitYK/nBlwaTs5feaz7tt3oPc0yKyaZiKf/+nqydLxwTPHYaljSCNPaBwT69gplevrE966qKzd2JGpVYz5jmr6tgcaccDLzywdf+f89gcKrePL4ek/X9h9x9bcA/vmfAWvinLc0VKhDAAAAABJRU5ErkJggg==" alt="积分"></span><span class="qty">x1</span></div>
-        </div>
-      </div>
-      <div class="sum"><span>共1件</span><span>合计：78积分</span></div>
-      <div class="ft"><a class="btn-outline" href="frame_166.html">修改收货地址</a></div>
-    </section>
-
-    <section class="order card">
-      <div class="hd"><span class="time">下单时间: 2024.07.23 12:34:34</span><span class="st">待发货</span></div>
-      <div class="bd">
-        <img src="../assets/f027_goods.png" alt="商品图">
-        <div class="info">
-          <div class="name">荣耀X50 智能手机5G 全球首款瑞士SGS整机五星抗跌耐摔</div>
-          <div class="row"><span class="price">78<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAEzElEQVR42o2VTY9cxRWGn1P3q+9tj3u6x2N7xhlnMBhHICOEg0QSEuOIKCjIUpCQWLBjgyKFFfyA/I1kjbIiiwAJCQvAcgwEOQbPwjLGH7E1tHo8PdN3pvve7q57qw6LxgmOEcpZlkpPvSq9530lXHqK7xoBRAQAVUX5/yb83wNVRUTYkyXmvkMdt3qoQ5alKOCcZ3c0Yb03YO3sHxvR8qnpnfv3CPqmYvVKkoQ8sLJPn3xslV//fJUfn3iA5p4E6hrU08stn1zs8rdzNzh34Tpf3NwUO60QI98OVq/EScSPHjmsrzx/jF/87Ac0W00oB1TDHrYsAYiyFkE2T3+c8v4nG/z+jfN89Ok1qav6Lnh4BxrFEU8+dkRfe+FBTj3xfaJMYfgl1aiPHU+oNcGrwe0OCIpNFluLnD55mChJUEQ//vTqXfBQvSJGePjosv722fs5eeIAUWRhuIUqRAtHidI2SAxBAzUBDDdxO9doui6/fHwfdvwow1Gpa5dvyZ0/DyQ7zIvPPXv8wcNzv/nVEwscWDBQD9F6ijT3Q9wAO4LaglPEhNDsEMQt6t0u4XSdhU6LnXFCHDXOX7+58YUYg/GqfHj+Xxd+cqTJgU6IVkNwYyRuQDWi2riCG27iy5xxd43ixj9xW11c0sK0jmLHUzqmx9M/bOFc9bbIzFkmCAMWF5rhwf0JzYYwc46CHVFs/Jui30O9QpUz2bxCfvldBpf+js83MXs60NhPXeaszDsePbbI3Fwq6hWTpQmrS22yhkfdBESBmqrYpuh3qaxFghDTOUj76Ami1vcY3b5OuXEVRAnSFrYc03A5xw7F7G83N9QrBhTvarQaoVUJfgxujFZjnC3xtQU3AV9BmpG19yEiVOU2VBPCJMPEKVloWeoYsjReVFVC7zx1XSF4BAfOgRgwQmAU3AR1FqYF2Aminri5lzBQcCMCU2OiCFFHHEIUfm23qvaMSosPMoxRcDU0UuK0JkkTpuOCutxGxFP0e3in7F06QtpeADdEqyHiLWIMqMf7WZqEde3Y3LXkpcFJgPFDRANoZKTzHSrbY7K9jjpLGEVoEpPNt5FmDFIhviAKaiwpg+GU8cSCgFFVAnj10uU+g6FDxIAKJAvE88tk8y20LqiHG4TGEocWm9/Cbd2Cog/jbUJjqSWgn08won8SEQIzdx+D3eKjIGn87qGVhIPtgCAwEO8FUSIzJYpCgsCgbkJV5FSjPloVmLqkKnPiJGGzjHnzvdu8v3b7Ye8hFAFb1Vy5uXXm7MfhyZXFZVYWKyi+BCOAEDZiiGIwAYlzMJ3ga0s1yRExWJnjs6sjzl4eUBYVYRxgRARVuHKz/9TrH/b4x1pOMQ3BTWer7B2zMPbgdBb9QYgqhFFE3Jrn8/Upr7+7xee3diUIzX/TbQZXrq3n8oe/dlVQnj4xx745/7XqeAb0/+kUgrQBJuZGt+LN93ps7biXrHXcBQYQI1jrOHexK1v5WDd6C5x6vM2Rg7CnYcEAxsw2U5V8t+LitYK/nBlwaTs5feaz7tt3oPc0yKyaZiKf/+nqydLxwTPHYaljSCNPaBwT69gplevrE966qKzd2JGpVYz5jmr6tgcaccDLzywdf+f89gcKrePL4ek/X9h9x9bcA/vmfAWvinLc0VKhDAAAAABJRU5ErkJggg==" alt="积分"></span><span class="qty">x1</span></div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <nav class="tabbar">
-    <a class="is-inactive" href="frame_037.html"><span class="ms">home</span>首页</a>
-    <a class="is-active" href="frame_027.html"><span class="ms">description</span>订单</a>
-    <a class="is-inactive" href="frame_049.html"><span class="ms">headset_mic</span>客服</a>
-    <a class="is-inactive" href="frame_074.html"><span class="ms">person</span>我的</a>
-  </nav>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

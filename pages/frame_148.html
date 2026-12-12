@@ -1,88 +1,255 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>148 查看合同 - 横屏手写签名</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 845px; }
-  .navbar .back-btn { background: var(--surface); color: var(--text-primary); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-  .workspace { position: relative; height: 753px; }
-  .side { position: absolute; left: 0; top: 0; bottom: 0; width: 88px; }
-  .tip-wrap { position: absolute; left: 44px; top: 130px; width: 0; height: 0; display: flex; align-items: center; justify-content: center; }
-  .tip-rot { transform: rotate(90deg); white-space: nowrap; font: 400 13.5px/20px var(--font-body); color: var(--text-secondary); letter-spacing: 0.5px; }
-  .act-btn { position: absolute; left: 23px; width: 42px; height: 112px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; padding: 0; }
-  .act-btn span { display: inline-block; white-space: nowrap; transform: rotate(90deg); font: 600 14px/1 var(--font-body); }
-  .btn-clear { top: 486px; }
-  .btn-submit { top: 614px; background: var(--gradient-primary); color: var(--on-primary); box-shadow: var(--shadow-sm); }
-  .board { position: absolute; left: 88px; top: 14px; width: 287px; height: 725px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
-  .board canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>148 查看合同 - 横屏手写签名</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .sign-stage {
+      flex: 1;
+      display: flex;
+      gap: 14px;
+      padding: 12px 16px 20px 16px;
+      min-height: calc(100vh - 96px);
+    }
+    .sign-rail {
+      width: 58px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0 4px;
+    }
+    .sign-hint {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 2px;
+      font: 500 14px/20px var(--font-body);
+      color: var(--text-secondary);
+      user-select: none;
+    }
+    .sign-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .v-btn {
+      width: 44px;
+      height: 114px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 3px;
+      font: 600 14px/1 var(--font-body);
+      transition: transform var(--ease-fast), opacity var(--ease-fast);
+    }
+    .v-btn:active { transform: scale(0.97); }
+    .v-btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      box-shadow: var(--shadow-xs);
+    }
+    .v-btn-primary {
+      background: var(--gradient-primary-v);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .sign-board-wrap {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface-card);
+      border: 1px solid var(--border-outline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+    }
+    #sign-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .sign-toast {
+      position: fixed;
+      left: 50%;
+      top: 102px;
+      transform: translateX(-50%);
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 12px;
+      box-shadow: var(--shadow-pop);
+      z-index: 80;
+    }
+    .sign-toast[hidden] { display: none; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <span class="left"><a class="back-btn" href="frame_147.html" data-back="frame_147.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
-    <span class="title">查看合同</span>
-  </div>
-
-  <div class="workspace">
-    <div class="side">
-      <div class="tip-wrap"><span class="tip-rot">请在上方空白处书写你的签名</span></div>
-      <button type="button" class="btn-outline act-btn btn-clear" id="clearSign"><span>重写</span></button>
-      <a class="act-btn btn-submit" href="frame_147.html"><span>提交签字</span></a>
+<body data-page-id="148" data-family="master_10">
+  <div class="phone-shell">
+    <div class="status-bar">
+      <span class="tabular">9:41</span>
+      <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
     </div>
-    <div class="board">
-      <canvas id="signCanvas" width="287" height="725"></canvas>
+
+    <div class="nav-bar">
+      <div class="nav-left">
+        <button type="button" class="back-btn light" data-back="frame_147.html" aria-label="返回">
+          <span class="ms">chevron_left</span>
+        </button>
+      </div>
+      <h1 class="nav-title">查看合同</h1>
+      <div class="nav-right"></div>
     </div>
+
+    <main class="sign-stage">
+      <aside class="sign-rail">
+        <div class="sign-hint">请在上方空白处书写你的签名</div>
+        <div class="sign-actions">
+          <button type="button" class="v-btn v-btn-outline" id="btn-clear-sign">重写</button>
+          <button type="button" class="v-btn v-btn-primary" id="btn-submit-sign">提交签字</button>
+        </div>
+      </aside>
+
+      <section class="sign-board-wrap" aria-label="手写签名画板">
+        <canvas id="sign-canvas"></canvas>
+      </section>
+    </main>
+
+    <div class="sign-toast" id="sign-toast" hidden>请先在右侧空白画板手写签名</div>
   </div>
-</div>
-<script src="../interaction.js"></script>
-<script>
-(function () {
-  var canvas = document.getElementById("signCanvas");
-  var ctx = canvas.getContext("2d");
-  var drawing = false;
-  var ink = getComputedStyle(document.documentElement).getPropertyValue("--text-primary").trim();
+  <script src="../interaction-engine.js"></script>
+  <script>
+    (function () {
+      var cvs = document.getElementById("sign-canvas");
+      var clearBtn = document.getElementById("btn-clear-sign");
+      var submitBtn = document.getElementById("btn-submit-sign");
+      var toast = document.getElementById("sign-toast");
+      if (!cvs) return;
+      var ctx = cvs.getContext("2d");
+      var strokes = [];
+      var cur = null;
+      var drawing = false;
 
-  function pos(e) {
-    var rect = canvas.getBoundingClientRect();
-    var p = e.touches ? e.touches[0] : e;
-    return { x: p.clientX - rect.left, y: p.clientY - rect.top };
-  }
-  function start(e) {
-    drawing = true;
-    var p = pos(e);
-    ctx.beginPath();
-    ctx.moveTo(p.x, p.y);
-    ctx.lineWidth = 2.5;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.strokeStyle = ink;
-  }
-  function move(e) {
-    if (!drawing) return;
-    if (e.cancelable) e.preventDefault();
-    var p = pos(e);
-    ctx.lineTo(p.x, p.y);
-    ctx.stroke();
-  }
-  function end() { drawing = false; }
+      function resizeCanvas() {
+        var rect = cvs.getBoundingClientRect();
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cvs.width = Math.max(1, Math.round(rect.width * dpr));
+        cvs.height = Math.max(1, Math.round(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redraw();
+      }
 
-  canvas.addEventListener("mousedown", start);
-  canvas.addEventListener("mousemove", move);
-  window.addEventListener("mouseup", end);
-  canvas.addEventListener("touchstart", start, { passive: true });
-  canvas.addEventListener("touchmove", move, { passive: false });
-  canvas.addEventListener("touchend", end);
+      function getInk() {
+        return getComputedStyle(document.documentElement).getPropertyValue("--text-primary").trim();
+      }
 
-  document.getElementById("clearSign").addEventListener("click", function () {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-  });
-})();
-</script>
+      function redraw() {
+        var rect = cvs.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        ctx.strokeStyle = getInk();
+        ctx.lineWidth = 3;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        strokes.forEach(function (pts) {
+          if (pts.length < 2) return;
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0] * rect.width, pts[0][1] * rect.height);
+          for (var i = 1; i < pts.length; i++) {
+            ctx.lineTo(pts[i][0] * rect.width, pts[i][1] * rect.height);
+          }
+          ctx.stroke();
+        });
+      }
+
+      function posFromEvent(e) {
+        var rect = cvs.getBoundingClientRect();
+        var pt = e.touches ? e.touches[0] : e;
+        return [
+          Math.max(0, Math.min(1, (pt.clientX - rect.left) / rect.width)),
+          Math.max(0, Math.min(1, (pt.clientY - rect.top) / rect.height)),
+          pt.clientX - rect.left,
+          pt.clientY - rect.top
+        ];
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        drawing = true;
+        var p = posFromEvent(e);
+        cur = [[p[0], p[1]]];
+        strokes.push(cur);
+        ctx.strokeStyle = getInk();
+        ctx.lineWidth = 3;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(p[2], p[3]);
+      }
+
+      function moveDraw(e) {
+        if (!drawing || !cur) return;
+        e.preventDefault();
+        var p = posFromEvent(e);
+        cur.push([p[0], p[1]]);
+        ctx.lineTo(p[2], p[3]);
+        ctx.stroke();
+      }
+
+      function endDraw() {
+        drawing = false;
+        cur = null;
+      }
+
+      cvs.addEventListener("mousedown", startDraw);
+      window.addEventListener("mousemove", moveDraw);
+      window.addEventListener("mouseup", endDraw);
+      cvs.addEventListener("touchstart", startDraw, { passive: false });
+      cvs.addEventListener("touchmove", moveDraw, { passive: false });
+      window.addEventListener("touchend", endDraw);
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          strokes = [];
+          redraw();
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener("click", function () {
+          if (!strokes.length) {
+            if (toast) {
+              toast.hidden = false;
+              clearTimeout(toast._t);
+              toast._t = setTimeout(function () { toast.hidden = true; }, 1600);
+            }
+            return;
+          }
+          try {
+            /* 将竖向画布上的横握签名逆时针旋转 90° 后写入，方便在 147 页横向预览 */
+            var rotated = strokes.map(function (pts) {
+              return pts.map(function (pt) { return [pt[1], 1 - pt[0]]; });
+            });
+            sessionStorage.setItem("contract_sign_strokes", JSON.stringify(rotated));
+          } catch (err) {}
+          window.location.href = "frame_147.html";
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

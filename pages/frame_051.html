@@ -1,68 +1,74 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>051 关于（企业信息聚合主 Tab 页）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 845px; min-height: 0; }
-  .hero { position: relative; width: 390px; background: var(--primary-hover); }
-  .hero .statusbar { position: relative; z-index: 2; height: 42px; }
-  .hero .banner { display: block; width: 390px; height: 172px; object-fit: cover; }
-  .cards { position: relative; z-index: 2; margin-top: -4px; padding: 0 16.5px; display: flex; flex-direction: column; gap: 16px; }
-  .about-card { position: relative; display: flex; align-items: center; width: 357px; height: 92px; border-radius: var(--radius-md);
-                overflow: hidden; border: 1px solid var(--on-primary-25); box-shadow: var(--shadow-card); text-align: left; padding: 0; }
-  .about-card img { width: 168px; height: 92px; object-fit: cover; flex: none; display: block; }
-  .about-card::after { content: ""; position: absolute; left: 132px; top: 0; bottom: 0; width: 40px;
-                       background: linear-gradient(to right, color-mix(in srgb, var(--primary) 0%, transparent), var(--primary)); pointer-events: none; }
-  .about-card .lbl { flex: 1; text-align: center; font: 600 17px/24px var(--font-display); color: var(--on-primary); padding-right: 10px; position: relative; z-index: 1; }
-  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 83px; display: flex; padding-top: 8px; }
-  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; font: 400 12px/16px var(--font-body); }
-  .tabbar .ms { font-size: 24px; }
-  .tabbar img { width: 24px; height: 24px; border-radius: var(--radius-sm); }
-  .tabbar .is-active { font-weight: 700; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>051 关于（企业信息聚合主 Tab 页）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .ab-hero { padding: 0; border-radius: 0; }
+    .ab-hero img { width: 100%; height: auto; display: block; }
+    .ab-hero::after { display: none; }
+    .ab-status { position: absolute; top: 0; left: 0; right: 0; z-index: 2; font-variant-numeric: tabular-nums; }
+    .ab-hero .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: linear-gradient(180deg, transparent 0%, var(--bg-page) 100%); pointer-events: none; }
+    .ab-list { margin: -14px 16px 0; display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
+    .ab-entry { height: 92px; padding: 0 20px 0 14px; display: flex; align-items: center; gap: 14px; background: var(--gradient-primary-card); color: var(--on-primary); border-radius: var(--radius-lg); border: 1px solid var(--on-primary-25); box-shadow: var(--shadow-card); position: relative; overflow: hidden; }
+    .ab-entry::after { content: ""; position: absolute; right: -30px; top: -40px; width: 120px; height: 120px; border-radius: var(--radius-full); background: radial-gradient(circle, var(--surface-glass-15) 0%, transparent 70%); pointer-events: none; }
+    .ab-entry .ico { width: 64px; height: 64px; border-radius: var(--radius-lg); }
+    .ab-entry .ico .ms { font-size: 32px; }
+    .ab-entry .name { flex: 1; text-align: center; font: 600 18px/26px var(--font-display); letter-spacing: 0.5px; }
+    .ab-entry .go { color: var(--on-primary-70); }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="hero">
-    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <img class="banner" src="../assets/f051_banner.png" alt="智臻源大楼">
-  </div>
+<body data-page-id="051" data-family="master_03">
+  <div class="phone-shell has-tabbar">
+    <!-- 关于主页：企业大楼头图（含状态栏）+ 5 张入口横幅 + 5-Tab 底栏（关于选中） -->
+    <header class="hero-navy ab-hero">
+      <img src="../assets/crops/f051_banner.png" alt="智臻源企业大楼与门头 Logo">
+      <div class="status-bar on-dark ab-status"><span class="tabular">9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+      <div class="fade"></div>
+    </header>
 
-  <div class="cards">
-    <a class="about-card card-hero" href="frame_052.html">
-      <img src="../assets/f051_ic1.png" alt="">
-      <span class="lbl">公司简介</span>
-    </a>
-    <a class="about-card card-hero" href="frame_053.html">
-      <img src="../assets/f051_ic2.png" alt="">
-      <span class="lbl">行业前景</span>
-    </a>
-    <a class="about-card card-hero" href="frame_055.html">
-      <img src="../assets/f051_ic3.png" alt="">
-      <span class="lbl">公司资质</span>
-    </a>
-    <a class="about-card card-hero" href="frame_054.html">
-      <img src="../assets/f051_ic4.png" alt="">
-      <span class="lbl">安全保障</span>
-    </a>
-    <button type="button" class="about-card card-hero">
-      <img src="../assets/f051_ic5.png" alt="">
-      <span class="lbl">公司官网</span>
-    </button>
-  </div>
+    <main class="page-body">
+      <section class="ab-list">
+      <a class="ab-entry" href="frame_052.html">
+        <span class="icon-box glass ico"><span class="ms fill">apartment</span></span>
+        <span class="name">公司简介</span>
+        <span class="ms go">chevron_right</span>
+      </a>
+      <a class="ab-entry" href="frame_053.html">
+        <span class="icon-box glass ico"><span class="ms fill">public</span></span>
+        <span class="name">行业前景</span>
+        <span class="ms go">chevron_right</span>
+      </a>
+      <a class="ab-entry" href="frame_055.html">
+        <span class="icon-box glass ico"><span class="ms fill">workspace_premium</span></span>
+        <span class="name">公司资质</span>
+        <span class="ms go">chevron_right</span>
+      </a>
+      <a class="ab-entry" href="frame_054.html">
+        <span class="icon-box glass ico"><span class="ms fill">verified_user</span></span>
+        <span class="name">安全保障</span>
+        <span class="ms go">chevron_right</span>
+      </a>
+      <a class="ab-entry" href="#">
+        <span class="icon-box glass ico"><span class="ms fill">language</span></span>
+        <span class="name">公司官网</span>
+        <span class="ms go">open_in_new</span>
+      </a>
+      </section>
+    </main>
 
-  <nav class="tabbar">
-    <a class="is-inactive" href="frame_037.html"><span class="ms fill">home</span>首页</a>
-    <a class="is-inactive" href="frame_190.html"><span class="ms fill">description</span>订单</a>
-    <a class="is-active" href="frame_051.html"><img src="data:image/png;base64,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" alt="">关于</a>
-    <a class="is-inactive" href="frame_049.html"><span class="ms fill">headset_mic</span>客服</a>
-    <a class="is-inactive" href="frame_071.html"><span class="ms fill">person</span>我的</a>
-  </nav>
-</div>
-<script src="../interaction.js"></script>
+    <nav class="bottom-tabbar">
+      <a href="frame_020.html"><span class="ms">home</span><span>首页</span></a>
+      <a href="frame_027.html"><span class="ms">description</span><span>订单</span></a>
+      <a class="is-active" href="frame_051.html"><span class="ms">diamond</span><span>关于</span></a>
+      <a href="frame_049.html"><span class="ms">support_agent</span><span>客服</span></a>
+      <a href="frame_074.html"><span class="ms">person</span><span>我的</span></a>
+    </nav>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

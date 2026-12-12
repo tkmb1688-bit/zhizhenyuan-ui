@@ -1,82 +1,70 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>132 交易明细（全部）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { min-height: 844px; }
-  .head { position: relative; height: 150px; background: linear-gradient(to bottom, var(--primary-start), var(--primary) 70%, var(--bg-page)); }
-  .head .illus { position: absolute; left: 225px; top: 29px; width: 160px; height: 112px; }
-  .head .statusbar, .head .navbar { position: relative; z-index: 1; }
-  .navbar .title { color: var(--on-primary); }
-  .navbar .back-btn { background: var(--surface-glass-20); }
-  .navbar .right { color: var(--on-primary); }
-  .navbar .right .ms { font-size: 26px; }
-  .pills { display: flex; gap: 8px; padding: 0 0 0 17px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
-  .pills a { flex: none; height: 30px; padding: 0 12px; border-radius: var(--radius-full); border: 1px solid var(--border-outline); background: var(--surface); font: 400 14px/28px var(--font-body); color: var(--text-primary); }
-  .pills a.is-active { background: var(--gradient-primary); border-color: transparent; color: var(--on-primary); }
-  .list { padding: 26px 17px 30px; display: flex; flex-direction: column; gap: 10px; }
-  .rec { padding: 12px 12px 15px; }
-  .rec .top { display: flex; justify-content: space-between; gap: 12px; }
-  .rec .tt { width: 240px; font: 500 14px/18px var(--font-body); color: var(--text-primary); }
-  .rec .tm { margin-top: 4px; font: 400 12px/16px var(--font-mono); color: var(--text-muted); }
-  .rec .amt { font: 600 21px/26px var(--font-display); color: var(--text-primary); font-variant-numeric: tabular-nums; }
-  .rec .amt.neg { color: var(--error); }
-  .rec .cols { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--divider-soft); display: grid; grid-template-columns: repeat(4, 1fr); }
-  .rec .cols.two { grid-template-columns: repeat(2, 1fr); }
-  .rec .cols b { display: block; font: 500 14px/18px var(--font-mono); color: var(--text-primary); }
-  .rec .cols span { display: block; font: 400 10px/14px var(--font-body); color: var(--text-muted); }
-  .rec .coupon { margin-top: 8px; height: 22px; border-radius: var(--radius-full); background: var(--surface-tinted); text-align: center; font: 600 11px/22px var(--font-body); color: var(--primary); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>132 资金积分奖券明细（顶栏标题错配：计算器）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+
+    .hdr-deco { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 16px 0; position: relative; z-index: 1; }
+    .hdr-deco .coupon-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: var(--radius-md);
+      background: var(--color-accent); color: var(--on-accent); font: 700 16px/20px var(--font-display); box-shadow: var(--shadow-sm);
+    }
+    .page-pad { padding: 0 16px; }
+    .sec-gap { height: 24px; flex-shrink: 0; }
+
+    .hero-flow { padding-bottom: 18px; }
+    .nav-cal { width: 32px; height: 32px; border-radius: var(--radius-full); }
+    .nav-cal .ms { font-size: 17px; }
+    .cat-bar { margin: 14px 16px 0; }
+    .flow-list { margin: 14px 16px 0; display: flex; flex-direction: column; gap: 12px; }
+    .flow { padding: 14px 16px 14px; }
+    .fl-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .fl-top h3 { margin: 0; font: 600 14px/21px var(--font-body); color: var(--text-primary); }
+    .fl-top time { display: block; margin-top: 3px; font: 400 11px/16px var(--font-mono); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .amt { font: 700 20px/26px var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .amt.in { color: var(--text-gold-on-white); }
+    .amt.out { color: var(--color-error); }
+    .fl-grid { display: grid; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-base); }
+    .fl-grid.c4 { grid-template-columns: repeat(4, 1fr); }
+    .fl-grid.c2 { grid-template-columns: repeat(2, 1fr); }
+    .fl-grid b { display: block; font: 600 14px/18px var(--font-display); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .fl-grid span { display: block; font-size: 11px; line-height: 15px; color: var(--text-secondary); margin-top: 2px; }
+    .fl-note { margin-top: 10px; height: 28px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center;
+      background: var(--surface-gold-soft); border: 1px solid var(--border-base); color: var(--text-on-gold-soft); font: 600 12px/1 var(--font-body); font-variant-numeric: tabular-nums; }
+
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="head">
-    <img class="illus" src="../assets/f134_illus.png" alt="插画">
-    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <div class="navbar">
-      <span class="left"><a class="back-btn" href="frame_079.html" data-back="frame_079.html" aria-label="返回"><span class="ms">chevron_left</span></a></span>
-      <span class="title">计算器</span>
-      <span class="right"><button type="button" aria-label="日期筛选"><span class="ms">calendar_today</span></button></span>
-    </div>
-  </div>
-
-  <div class="pills" data-tabs>
-    <a data-tab class="is-active">全部</a>
-    <a data-tab>资金明细</a>
-    <a data-tab href="frame_184.html">积分明细</a>
-    <a data-tab>奖券明细</a>
-    <a data-tab>明细</a>
-  </div>
-
-  <div class="list">
-    <div class="card rec">
-      <div class="top"><div><div class="tt">项目收益内容来自后端项目收益内容来自后端(USDT)</div><div class="tm">2024-10-10 15:44:02</div></div><div class="amt">+200</div></div>
-      <div class="cols">
-        <div><b>100.00</b><span>原有提现金额</span></div>
-        <div><b>300.00</b><span>现有提现金额</span></div>
-        <div><b>100.00</b><span>基础收益</span></div>
-        <div><b>300.00</b><span>VIP 1收益</span></div>
+<body data-page-id="132" data-family="master_09">
+  <div class="phone-shell">
+    <header class="hero-navy hero-flow">
+      <div class="status-bar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+      <div class="nav-bar on-dark"><div class="nav-left"><a class="back-btn glass" href="frame_079.html" data-back="frame_079.html" aria-label="返回"><span class="ms">chevron_left</span></a></div><div class="nav-title">计算器</div><div class="nav-right"><button type="button" class="icon-box glass nav-cal" data-toggle aria-label="日期筛选"><span class="ms">calendar_month</span></button></div></div>
+      <div class="hdr-deco">
+        <span class="icon-box glass round"><span class="ms">account_balance_wallet</span></span>
+        <span class="icon-box glass round"><span class="ms">toll</span></span>
+        <span class="icon-box glass round"><span class="ms">bar_chart</span></span>
       </div>
-      <div class="coupon">使用0.04%加息券收益 0.60</div>
+    </header>
+    <div class="pill-tabs cat-bar" data-tabs="cat">
+      <span class="is-active" data-tab="all">全部</span>
+      <span data-tab="fund" data-href="frame_079.html">资金明细</span>
+      <span data-tab="pts" data-href="frame_184.html">积分明细</span>
+      <span data-tab="tk" data-href="frame_139.html">奖券明细</span>
+      <span data-tab="more">明细</span>
     </div>
-    <div class="card rec">
-      <div class="top"><div><div class="tt">项目收益内容来自后端项目收益内容来自后端(USDT)</div><div class="tm">2024-10-10 15:44:02</div></div><div class="amt neg">-1000</div></div>
-      <div class="cols two"><div><b>100.00</b><span>原有提现金额</span></div><div><b>300.00</b><span>现有提现金额</span></div></div>
-    </div>
-    <div class="card rec">
-      <div class="top"><div><div class="tt">项目收益内容来自后端项目收益内容来自后端(USDT)</div><div class="tm">2024-10-10 15:44:02</div></div><div class="amt">+200</div></div>
-      <div class="cols two"><div><b>100.00</b><span>原有提现金额</span></div><div><b>300.00</b><span>现有提现金额</span></div></div>
-    </div>
-    <div class="card rec">
-      <div class="top"><div><div class="tt">项目收益内容来自后端项目收益内容来自后端(USDT)</div><div class="tm">2024-10-10 15:44:02</div></div><div class="amt">+200</div></div>
-      <div class="cols two"><div><b>100.00</b><span>原有提现金额</span></div><div><b>300.00</b><span>现有提现金额</span></div></div>
-    </div>
+    <section class="flow-list">
+      <article class="card card-lg flow"><div class="fl-top"><div><h3>项目收益内容来自后端项目收益内容来自后端(USDT)</h3><time>2024-10-10 15:44:02</time></div><span class="amt in">+200</span></div><div class="fl-grid c4"><div><b>100.00</b><span>原有提现金额</span></div><div><b>300.00</b><span>现有提现金额</span></div><div><b>100.00</b><span>基础收益</span></div><div><b>300.00</b><span>VIP 1收益</span></div></div><div class="fl-note">使用0.04%加息券收益 0.60</div></article>
+      <article class="card card-lg flow"><div class="fl-top"><div><h3>项目收益内容来自后端项目收益内容来自后端(USDT)</h3><time>2024-10-10 15:44:02</time></div><span class="amt out">-1000</span></div><div class="fl-grid c2"><div><b>100.00</b><span>原有提现金额</span></div><div><b>300.00</b><span>现有提现金额</span></div></div></article>
+      <article class="card card-lg flow"><div class="fl-top"><div><h3>项目收益内容来自后端项目收益内容来自后端(USDT)</h3><time>2024-10-10 15:44:02</time></div><span class="amt in">+200</span></div><div class="fl-grid c2"><div><b>100.00</b><span>原有提现金额</span></div><div><b>300.00</b><span>现有提现金额</span></div></div></article>
+      <article class="card card-lg flow"><div class="fl-top"><div><h3>项目收益内容来自后端项目收益内容来自后端(USDT)</h3><time>2024-10-10 15:44:02</time></div><span class="amt in">+200</span></div><div class="fl-grid c2"><div><b>100.00</b><span>原有提现金额</span></div><div><b>300.00</b><span>现有提现金额</span></div></div></article>
+    </section>
+    <div class="sec-gap"></div>
   </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

@@ -1,21 +1,27 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>031 独立素材节点：合作企业 Logo（PowerVR by Imagination）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  /* 独立素材节点：画板只有一枚 Logo，按原图位置居中摆放 */
-  .phone { height: 853px; }
-  .logo { position: absolute; left: 120.8px; top: 398.3px; width: 147.5px; height: 56.7px; border-radius: var(--radius-sm); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>031 独立组件碎片（合作企业 Logo · PowerVR）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .frag-stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 16px; }
+    .logo-tile { width: 100%; height: 150px; border-radius: var(--radius-lg); background: var(--surface-card); border: 1px solid var(--border-card); box-shadow: var(--shadow-card); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .logo-tile img { max-height: 78px; max-width: 100%; width: auto; object-fit: contain; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <img class="logo" src="../assets/f031_logo.png" alt="PowerVR by Imagination">
-</div>
-<script src="../interaction.js"></script>
+<body data-page-id="031" data-family="master_03">
+  <div class="phone-shell">
+    <!-- 独立品牌 Logo 素材节点（PowerVR）：仅 Logo 本体，海军蓝底托保证白字可见；点击回合作企业九宫格 029 -->
+    <div class="frag-stage">
+      <a class="logo-tile" href="frame_029.html" aria-label="PowerVR">
+        <img src="../assets/crops/f031_powervr.png" alt="PowerVR by Imagination">
+      </a>
+    </div>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

@@ -1,223 +1,132 @@
 /* ==========================================================================
-   智臻源 · 全局唯一样式表 theme.css
-   来源：stitch_website_color_palette_extractor 15 个样板（配色配置完全一致）
-   风格：浅色底 + 深海军蓝主色 + 香槟金点缀
-   规则：页面中所有颜色、渐变、阴影、圆角只能引用本文件变量，禁止硬编码。
+   智臻源 UI_Figma_Delivery · Cobalt & Champagne Gold 定标全局主题变量表
+   主题极性：纯正浅色模式（Light Mode Only）—— 深海钴蓝与香槟金
+   铁律：所有页面色彩、渐变、圆角、阴影、字体一律通过 var(--*) 引用，严禁硬编码！
    ========================================================================== */
-
 :root {
-  /* ---------- 1. 背景底色 ---------- */
-  --bg-page:            #F5F7FC;  /* 页面底色 light-background */
-  --bg-page-secondary:  #EEF2F9;  /* 次级底色/分组区 light-background-secondary */
-  --bg-backdrop:        #EDEFF4;  /* 弹窗背后的衬底 light-background-backdrop */
-  --bg-mask:            rgba(23, 35, 59, 0.55); /* 弹窗遮罩（由文字主色 #17233B 派生） */
+  /* ---------- 1. 全局背景 ---------- */
+  --bg-primary:            #F5F7FC;  /* 主背景 bg-light-background */
+  --bg-secondary:          #EEF2F9;  /* 次级背景 bg-light-background-secondary */
+  --bg-backdrop:           #EDEFF4;  /* 外围衬底 bg-light-background-backdrop */
+  --bg-mask:               rgba(23, 35, 59, 0.56);
 
-  /* ---------- 2. 卡片容器色 ---------- */
-  --surface:            #FFFFFF;  /* 卡片/列表/表单容器 light-surface */
-  --surface-tinted:     #EAF0FA;  /* 浅蓝着色卡片、图标底、选中态 light-surface-tinted */
-  --on-surface-tinted:  #0A3173;
-  --surface-muted:      #FBFBF8;  /* 弱化容器 light-surface-muted */
-  --surface-glass-15:   rgba(255, 255, 255, 0.15); /* 主色卡片上的半透明块 bg-light-surface/15 */
-  --surface-glass-20:   rgba(255, 255, 255, 0.20);
+  /* 向下兼容别名 */
+  --bg-page:               var(--bg-primary);
+  --bg-page-secondary:     var(--bg-secondary);
 
-  /* ---------- 3. 主强调色（品牌蓝） ---------- */
-  --primary:            #0A3173;  /* 主按钮、主色文字、选中 Tab light-primary */
-  --primary-hover:      #052A63;  /* 按下/悬停 light-primary-hover */
-  --primary-start:      #1A4A9C;  /* 渐变起点 primary-gradient-start */
-  --on-primary:         #FFFFFF;
-  --on-primary-90:      rgba(255, 255, 255, 0.90);
-  --on-primary-80:      rgba(255, 255, 255, 0.80);
-  --on-primary-70:      rgba(255, 255, 255, 0.70);
-  --on-primary-25:      rgba(255, 255, 255, 0.25); /* 主色卡片上的描边 */
-  --on-primary-20:      rgba(255, 255, 255, 0.20);
+  /* ---------- 2. 卡片与容器表面 ---------- */
+  --surface-card:          #FFFFFF;  /* 卡片/弹窗/导航主底 bg-light-surface */
+  --surface-tinted:        #EAF0FA;  /* 主色柔和底 bg-light-surface-tinted */
+  --on-surface-tinted:     #0A3173;
+  --surface-gold-soft:     #F7F1E2;  /* 金色柔和底 bg-accent-soft */
+  --surface-muted:         #FBFBF8;  /* 微灰控件底 bg-light-surface-muted */
+  --surface-glass-12:      rgba(255, 255, 255, 0.12);
+  --surface-glass-15:      rgba(255, 255, 255, 0.15);
+  --surface-glass-20:      rgba(255, 255, 255, 0.20);
+  --surface-glass-30:      rgba(255, 255, 255, 0.30);
 
-  /* ---------- 4. 辅助色（香槟金 + 状态色） ---------- */
-  --accent:             #C9A264;  /* 金色点缀：价格、积分、会员、徽章 */
-  --on-accent:          #17233B;
-  --accent-soft:        #F7F1E2;  /* 浅金标签底 */
-  --on-accent-soft:     #6B4F1E;
-  --tag-text:           #8A6A28;  /* 金色标签文字 */
-  --success:            #07C160;  --on-success: #17233B;
-  --info:               #1677FF;  --on-info:    #131313;
-  --warning:            #B8863C;  --on-warning: #292929;
-  --error:              #DC2626;  --on-error:   #FFFFFF;
+  /* 向下兼容别名 */
+  --surface:               var(--surface-card);
+  --accent-soft:           var(--surface-gold-soft);
+
+  /* ---------- 3. 主强调色（深海钴蓝） & 辅助品牌色（香槟金） ---------- */
+  --color-primary:         #0A3173;  /* 主品牌/主按钮 bg-light-primary */
+  --color-primary-hover:   #052A63;  /* 悬停/按压深色 bg-light-primary-hover */
+  --color-primary-start:   #1A4A9C;  /* 渐变高亮起点 from-primary-gradient-start */
+  --color-accent:          #C9A264;  /* 香槟金辅助强调 bg-accent */
+  --on-accent:             #17233B;  /* 香槟金底必配深海墨蓝字 */
+
+  /* 向下兼容别名 */
+  --primary:               var(--color-primary);
+  --primary-hover:         var(--color-primary-hover);
+  --primary-start:         var(--color-primary-start);
+  --accent:                var(--color-accent);
+
+  /* ---------- 4. 辅助状态色与 WCAG AA 对比度强制配对 ---------- */
+  --color-success:         #07C160;  --on-success: #17233B;  /* 成功绿底配 #17233B */
+  --color-info:            #1677FF;  --on-info:    #131313;  /* 信息蓝底配 #131313 */
+  --color-warning:         #B8863C;  --on-warning: #292929;  /* 促销填充配 #292929，禁止作白底小字 */
+  --color-error:           #DC2626;  --on-error:   #FFFFFF;  /* 错误/告警配 #FFFFFF */
+
+  --text-gold-on-white:    #8A6A28;  /* 白底 #FFFFFF 上价格、收益率与金色字 (4.9:1) */
+  --text-on-gold-soft:     #6B4F1E;  /* 暖金底 #F7F1E2 上专配深棕金字 (6.8:1) */
+
+  /* 柔和语义底色（用于浅底徽章与状态反馈） */
+  --success-soft:          #E8F9F0;
+  --info-soft:             #E8F2FF;
+  --warning-soft:          #F7F1E2;
+  --error-soft:            #FEECEC;
+
+  /* 向下兼容别名 */
+  --success:               var(--color-success);
+  --info:                  var(--color-info);
+  --warning:               var(--color-warning);
+  --error:                 var(--color-error);
+  --tag-text:              var(--text-gold-on-white);
+  --on-accent-soft:        var(--text-on-gold-soft);
 
   /* ---------- 5. 文字层级 ---------- */
-  --text-primary:       #17233B;  /* 标题、正文主文字 */
-  --text-secondary:     #4A5468;  /* 说明、次要信息 */
-  --text-muted:         #98A0AE;  /* 占位符、禁用、辅助提示 */
-  --text-on-primary:    var(--on-primary);
-  --text-price:         var(--tag-text);  /* 详情页大号价格、积分（样板 text-tag-text） */
-  --text-price-list:    var(--primary);   /* 列表/购物车行内价格（样板 text-light-primary） */
+  --text-primary:          #17233B;  /* 一级标题、正文、核心数值 */
+  --text-secondary:        #4A5468;  /* 二级正文、时间、数量、副标题、底栏标签 */
+  --text-muted:            #98A0AE;  /* 仅用于 Placeholder 与非关键装饰图标 */
+  --text-inverse:          #FFFFFF;  /* 深海钴蓝底/主按钮反白文字 */
+
+  /* 向下兼容与语义映射 */
+  --on-primary:            var(--text-inverse);
+  --text-on-primary:       var(--text-inverse);
+  --on-primary-90:         rgba(255, 255, 255, 0.90);
+  --on-primary-80:         rgba(255, 255, 255, 0.80);
+  --on-primary-70:         rgba(255, 255, 255, 0.70);
+  --on-primary-25:         rgba(255, 255, 255, 0.25);
+  --on-primary-15:         rgba(255, 255, 255, 0.15);
+  --text-price:            var(--text-gold-on-white);  /* #8A6A28 */
+  --text-price-list:       var(--text-gold-on-white);  /* 白底价格统一 #8A6A28 */
 
   /* ---------- 6. 边框与分割线 ---------- */
-  --border:             #E6EAF2;  /* 通用边框 */
-  --border-card:        #E1E7F0;  /* 卡片描边 */
-  --border-bar:         #E9EEF6;  /* 顶栏/底栏分隔 */
-  --border-outline:     #DCE2EC;  /* 描边按钮 */
-  --border-control:     #C3CCDA;  /* 输入框、复选框 */
-  --divider-soft:       #EDF1F8;  /* 列表行分割线 */
+  --border-base:           #E6EAF2;  /* 主分割线/通用边框/虚线 border-light-border */
+  --divider-soft:          #EDF1F8;  /* 柔和列表分割线 border-light-divider-soft */
+  --border-bar:            #E9EEF6;  /* 导航栏/底栏边线 border-light-border-bar */
+  --border-card:           #E1E7F0;  /* 白色卡片外轮廓线 border-light-border-card */
+  --border-outline:        #DCE2EC;  /* 次级按钮/输入框描边 border-light-border-outline */
+  --border-control:        #C3CCDA;  /* 单选框/复选框默认描边 border-light-border-control */
+  --border:                var(--border-base);
 
-  /* ---------- 7. 渐变 ---------- */
-  --gradient-primary:        linear-gradient(to right, var(--primary-start), var(--primary));          /* 主按钮/横幅 */
-  --gradient-primary-deep:   linear-gradient(to right, var(--primary-start), var(--primary-hover));    /* 深色横幅 */
-  --gradient-primary-v:      linear-gradient(to bottom, var(--primary-start), var(--primary));         /* 页头背景 */
-  --gradient-primary-card:   linear-gradient(to bottom right, var(--primary-start), var(--primary), var(--primary-hover)); /* 余额卡/会员卡 */
-  --gradient-accent-soft:    linear-gradient(to right, var(--accent-soft), var(--surface-tinted));
+  /* ---------- 7. 标准渐变（仅深海钴蓝体系与香槟金纯色/暖金浅底） ---------- */
+  --gradient-primary:      linear-gradient(90deg, var(--color-primary-start) 0%, var(--color-primary) 100%);
+  --gradient-primary-v:    linear-gradient(180deg, var(--color-primary-start) 0%, var(--color-primary) 62%, var(--color-primary-hover) 100%);
+  --gradient-primary-card: linear-gradient(135deg, var(--color-primary-start) 0%, var(--color-primary) 55%, var(--color-primary-hover) 100%);
+  --gradient-accent:       var(--color-accent);
+  --gradient-vip-soft:     linear-gradient(90deg, var(--surface-gold-soft) 0%, var(--surface-tinted) 100%);
 
-  /* ---------- 8. 阴影质感（整体扁平，仅轻阴影） ---------- */
-  --shadow-sm:   0 1px 2px 0 rgba(23, 35, 59, 0.05);
-  --shadow-card: 0 1px 3px 0 rgba(23, 35, 59, 0.08), 0 1px 2px -1px rgba(23, 35, 59, 0.06);
-  --shadow-pop:  0 8px 24px -4px rgba(23, 35, 59, 0.18); /* 弹窗 */
+  /* ---------- 8. 克制投影与色调分层（Tonal Layering） ---------- */
+  --shadow-xs:             0 1px 2px rgba(23, 35, 59, 0.03);
+  --shadow-sm:             0 1px 4px rgba(23, 35, 59, 0.05);
+  --shadow-card:           0 2px 8px rgba(23, 35, 59, 0.05);
+  --shadow-pop:            0 10px 28px rgba(23, 35, 59, 0.16);
+  --shadow-shell:          0 8px 32px rgba(23, 35, 59, 0.08);
 
-  /* ---------- 9. 圆角规范 ---------- */
-  --radius-sm:   4px;     /* 小标签 */
-  --radius:      8px;     /* 默认 */
-  --radius-md:   12px;    /* 卡片、列表块（最常用） */
-  --radius-lg:   16px;    /* 大卡片、弹窗 */
-  --radius-xl:   24px;    /* 底部抽屉顶部圆角 */
-  --radius-full: 9999px;  /* 按钮、胶囊、头像 */
+  /* ---------- 9. 圆角层级规范 ---------- */
+  --radius-xs:             4px;     /* 微型角标、序号方块、步进器 */
+  --radius-sm:             4px;     /* Tailwind rounded-sm = 4px */
+  --radius:                8px;     /* 默认小容器 */
+  --radius-md:             12px;    /* 双列网格卡片、商品缩略图、提示横幅、数字键盘按键 */
+  --radius-lg:             16px;    /* 核心信息卡片 */
+  --radius-xl:             24px;    /* 顶部 Hero 底边 rounded-b-xl、底部键盘顶边 rounded-t-xl */
+  --radius-full:           9999px;  /* 主/次 CTA、搜索框、胶囊输入、筛选 Pill、返回按钮 */
 
-  /* ---------- 10. 间距 ---------- */
-  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px;
-  --space-section: 48px; --page-margin: 24px;
+  /* ---------- 10. 空间节奏（4px / 8px） ---------- */
+  --space-xs:              4px;
+  --space-sm:              8px;
+  --space-md:              16px;
+  --space-lg:              24px;
+  --space-xl:              32px;
 
-  /* ---------- 11. 字体 ---------- */
-  --font-display: "Schibsted Grotesk", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-body:    "Commissioner", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-mono:    "Spline Sans Mono", ui-monospace, monospace;
+  /* ---------- 11. 字体栈与动效 ---------- */
+  --font-display:          "Schibsted Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body:             "Commissioner", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono:             "Spline Sans Mono", "JetBrains Mono", ui-monospace, monospace;
 
-  /* ---------- 12. 动效 ---------- */
-  --ease-state: 120ms ease-out;
-  --ease-enter: 240ms cubic-bezier(0.2, 0, 0, 1);
-  --ease-exit:  150ms cubic-bezier(0.3, 0, 1, 1);
-
-  /* ---------- 深色沉浸页（启动页 001、客服页 049）：与调色后的整屏插画/照片无缝衔接 ---------- */
-  --bg-deep:                 #0A2055;  /* 深藏蓝底，取样自启动图顶部 */
-  --bg-deep-bar:             #071841;  /* 深色页底部导航栏 */
-  --text-on-deep-secondary:  #AEBBD6;  /* 深底上的次要文字 */
-  --text-on-deep-muted:      #7E8CAD;  /* 深底上的未选中 Tab */
-  --divider-on-deep:         rgba(255, 255, 255, 0.14);
-  --primary-bright:          #2F6FD6;  /* 深底上主按钮的亮端 */
-  --gradient-cta-on-deep:    linear-gradient(to right, var(--primary-bright), var(--primary-start));
-  --gradient-fade-to-deep:   linear-gradient(to bottom, rgba(10, 32, 85, 0), var(--bg-deep) 92%);
-  --shadow-glow-on-deep:     0 8px 22px -6px rgba(47, 111, 214, 0.6);
+  --ease-fast:             120ms ease-out;
+  --ease-enter:            240ms cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit:             150ms cubic-bezier(0.3, 0, 1, 1);
 }
-
-/* ==================== 基础重置 ==================== */
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body {
-  background: var(--bg-page);
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: 14px; line-height: 21px;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
-
-/* ==================== 手机画框（390 宽，对齐原版） ==================== */
-.phone { width: 390px; min-height: 844px; margin: 0 auto; background: var(--bg-page); position: relative; overflow: hidden; }
-
-/* ==================== 字号层级 ==================== */
-.t-display  { font: 700 30px/38px var(--font-display); letter-spacing: -0.25px; }
-.t-headline { font: 600 22px/30px var(--font-display); letter-spacing: -0.1px; }
-.t-title    { font: 600 16px/24px var(--font-display); }
-.t-body-lg  { font: 400 15px/24px var(--font-body); }
-.t-body     { font: 400 14px/21px var(--font-body); }
-.t-label    { font: 500 12px/16px var(--font-body); letter-spacing: 0.1px; }
-.t-mono     { font: 500 12px/18px var(--font-mono); font-variant-numeric: tabular-nums; }
-
-/* ==================== 通用组件皮肤 ==================== */
-.card        { background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
-.card-tinted { background: var(--surface-tinted); color: var(--on-surface-tinted); border-radius: var(--radius-md); }
-.card-hero   { background: var(--gradient-primary-card); color: var(--on-primary); border-radius: var(--radius-lg); }
-
-.btn-primary { background: var(--gradient-primary); color: var(--on-primary); border-radius: var(--radius-full); transition: background var(--ease-state); }
-.btn-primary:active { background: var(--primary-hover); }
-.btn-primary:disabled, .btn-primary.is-disabled { background: var(--border-control); color: var(--surface); cursor: not-allowed; }
-.btn-outline { background: var(--surface); color: var(--primary); border: 1px solid var(--border-outline); border-radius: var(--radius-full); }
-.btn-accent  { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-full); }
-
-.input { background: var(--surface); border: 1px solid var(--border-control); border-radius: var(--radius-md); color: var(--text-primary); }
-.input::placeholder { color: var(--text-muted); }
-.input:focus { outline: none; border-color: var(--primary); }
-
-.tag      { background: var(--accent-soft); color: var(--tag-text); border-radius: var(--radius-sm); }
-.tag-blue { background: var(--surface-tinted); color: var(--primary); border-radius: var(--radius-sm); }
-
-.topbar    { background: var(--surface); border-bottom: 1px solid var(--border-bar); color: var(--text-primary); }
-.tabbar    { background: var(--surface); border-top: 1px solid var(--border-bar); }
-.tabbar .is-active { color: var(--primary); }
-.tabbar .is-inactive { color: var(--text-muted); }
-.divider   { border-top: 1px solid var(--divider-soft); }
-
-.mask  { background: var(--bg-mask); }
-.modal { background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop); }
-.sheet { background: var(--surface); border-radius: var(--radius-xl) var(--radius-xl) 0 0; box-shadow: var(--shadow-pop); }
-.toast { background: var(--text-primary); color: var(--on-primary); border-radius: var(--radius); }
-
-/* ==================== 页面骨架组件（所有页面共用） ==================== */
-.ms { font-family: "Material Symbols Outlined"; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1;
-      display: inline-block; width: 1em; height: 1em; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
-      -webkit-font-feature-settings: "liga"; font-feature-settings: "liga"; }
-.ms.fill { font-variation-settings: "FILL" 1; }
-
-.statusbar { height: 46px; padding: 0 24px 0 32px; display: flex; align-items: center; justify-content: space-between;
-             font: 600 15px/1 var(--font-mono); color: var(--text-primary); font-variant-numeric: tabular-nums; }
-.statusbar .icons { display: flex; gap: 6px; align-items: center; }
-.statusbar .icons .ms { font-size: 17px; }
-.statusbar.on-dark { color: var(--on-primary); }
-
-.navbar { height: 46px; display: flex; align-items: center; justify-content: center; position: relative; padding: 0 56px; }
-.navbar .title { font: 600 17px/24px var(--font-display); color: var(--text-primary); white-space: nowrap; }
-.navbar .left  { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; }
-.navbar .right { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 12px; color: var(--text-primary); }
-.navbar.on-dark .title, .navbar.on-dark .right { color: var(--on-primary); }
-
-.back-btn { width: 32px; height: 32px; border-radius: var(--radius-full); background: var(--primary); color: var(--on-primary);
-            display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
-.back-btn .ms { font-size: 20px; }
-.back-btn.plain { background: transparent; color: var(--text-primary); box-shadow: none; }
-
-.sticky-bottom { position: sticky; bottom: 0; z-index: 20; }
-.home-indicator { height: 34px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; }
-.home-indicator::after { content: ""; width: 134px; height: 5px; border-radius: var(--radius-full); background: var(--text-primary); }
-
-/* 选择控件 */
-.check { width: 18px; height: 18px; border-radius: var(--radius-full); border: 1.5px solid var(--border-control); background: var(--surface);
-         display: inline-flex; align-items: center; justify-content: center; flex: none; transition: all var(--ease-state); }
-.check.is-on { background: var(--primary); border-color: var(--primary); }
-.check.is-on::after { content: ""; width: 8px; height: 4px; border: 2px solid var(--on-primary); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
-.switch { width: 44px; height: 24px; border-radius: var(--radius-full); background: var(--border-control); position: relative; flex: none; transition: background var(--ease-state); }
-.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: var(--radius-full); background: var(--surface); box-shadow: var(--shadow-sm); transition: left var(--ease-state); }
-.switch.is-on { background: var(--primary); }
-.switch.is-on::after { left: 22px; }
-
-/* Tab：分段胶囊与下划线两种 */
-.seg { display: flex; background: var(--bg-page-secondary); border-radius: var(--radius-full); padding: 4px; }
-.seg > * { flex: 1; text-align: center; height: 36px; line-height: 36px; border-radius: var(--radius-full); color: var(--text-secondary); font-weight: 500; }
-.seg > .is-active { background: var(--surface); color: var(--primary); font-weight: 600; box-shadow: var(--shadow-sm); }
-.tabs-line { display: flex; border-bottom: 1px solid var(--border-bar); }
-.tabs-line > * { flex: 1; text-align: center; padding: 12px 0 10px; color: var(--text-secondary); position: relative; }
-.tabs-line > .is-active { color: var(--primary); font-weight: 600; }
-.tabs-line > .is-active::after { content: ""; position: absolute; left: 50%; bottom: -1px; width: 24px; height: 3px; margin-left: -12px; border-radius: var(--radius-full); background: var(--primary); }
-
-/* 弹层（默认可见；需要默认隐藏时加 hidden 属性） */
-.overlay { position: absolute; inset: 0; z-index: 50; background: var(--bg-mask); display: flex; align-items: center; justify-content: center; }
-.overlay.to-bottom { align-items: flex-end; }
-.overlay[hidden] { display: none; }
-
-/* 图片素材 */
-.img { display: block; max-width: 100%; }
-.img-cover { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-.text-primary   { color: var(--text-primary); }
-.text-secondary { color: var(--text-secondary); }
-.text-muted     { color: var(--text-muted); }
-.text-brand     { color: var(--primary); }
-.text-price     { color: var(--text-price); }
-.text-price-list{ color: var(--text-price-list); }
-.text-success   { color: var(--success); }
-.text-error     { color: var(--error); }

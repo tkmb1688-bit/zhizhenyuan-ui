@@ -1,93 +1,106 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>099 站内转账页面（空表单态）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { padding-bottom: 10px; }
-  .navbar .right a { height: 32px; padding: 0 12px; font: 600 13px/32px var(--font-body); }
-  .body { padding: 14px 17px 0; }
-  .acct-bar { height: 46px; border-radius: var(--radius-md); background: var(--gradient-primary); color: var(--on-primary);
-              display: flex; align-items: center; padding: 0 14px; gap: 10px; box-shadow: var(--shadow-sm); }
-  .acct-bar img { width: 25px; height: 20px; border-radius: 3px; mix-blend-mode: screen; flex: none; }
-  .acct-bar .txt { flex: 1; font: 500 14px/20px var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .acct-bar .copy { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--on-primary); flex: none; }
-  .acct-bar .copy .ms { font-size: 18px; }
-  .row-h { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
-  .row-h b { font: 600 15px/22px var(--font-display); color: var(--text-primary); }
-  .row-h span { font: 400 12px/18px var(--font-body); color: var(--text-muted); }
-  .row-h .u-lk-brand { font: 500 12px/18px var(--font-body); color: var(--primary); text-decoration: underline; }
-  .amt { margin-top: 12px; padding: 16px 12px 12px; }
-  .amt .in { display: flex; align-items: center; border-bottom: 1px solid var(--divider-soft); padding-bottom: 10px; }
-  .amt input { flex: 1; min-width: 0; border: 0; background: transparent; font: 500 22px/28px var(--font-body); color: var(--text-primary); padding: 0; }
-  .amt input::placeholder { color: var(--text-muted); }
-  .amt input:focus { outline: none; }
-  .amt .unit { font: 600 14px/20px var(--font-body); color: var(--text-primary); }
-  .amt .sub { display: flex; justify-content: space-between; margin-top: 10px; font: 400 13px/18px var(--font-body); }
-  .amt .sub span:first-child { color: var(--text-primary); }
-  .amt .sub span:last-child { color: var(--text-muted); }
-  .hint { margin-top: 10px; font: 500 12px/18px var(--font-body); color: var(--primary); }
-  .hint .u-lk { margin-left: 6px; color: var(--text-secondary); text-decoration: underline; font-weight: 400; }
-  .field-lbl { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 8px; padding: 0 4px; font: 500 13px/18px var(--font-body); color: var(--text-primary); }
-  .field-lbl span:last-child { color: var(--text-muted); font-size: 12px; font-weight: 400; }
-  .pill { height: 52px; border-radius: var(--radius-full); padding: 0 18px; display: flex; align-items: center; justify-content: space-between; width: 100%; }
-  .pill input { border: 0; outline: none; background: transparent; width: 100%; font: 500 15px/20px var(--font-body); color: var(--text-primary); }
-  .pill input::placeholder { color: var(--text-muted); }
-  .pill .ph { font: 500 15px/20px var(--font-body); color: var(--text-muted); }
-  .pill .ms { color: var(--text-muted); font-size: 20px; }
-  .rules { margin-top: 22px; padding: 14px 14px; font: 400 13.5px/21px var(--font-body); color: var(--text-secondary); }
-  .rules p { margin: 0; }
-  .home-indicator { margin-top: 10px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>099 站内转账（空表单态）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .tf-hero { padding: 0 16px 18px; }
+    .acct-bar {
+      margin-top: 8px; padding: 12px 14px; border-radius: var(--radius-md);
+      background: var(--surface-glass-15); border: 1px solid var(--on-primary-25);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .acct-bar .l { display: flex; align-items: center; gap: 10px; font: 600 15px/22px var(--font-body); font-variant-numeric: tabular-nums; }
+    .acct-bar .copy { color: var(--text-inverse); }
+    .tf-body { flex: 1; padding: 4px 16px 0; }
+    .sec-head { margin: 18px 0 8px; display: flex; align-items: center; justify-content: space-between; }
+    .sec-head h2 { margin: 0; font: 600 16px/22px var(--font-display); }
+    .sec-head .tip { font-size: 12px; color: var(--text-secondary); }
+    .sec-head a.link { font-size: 12px; color: var(--text-gold-on-white); text-decoration: underline; }
+    .amt-card { padding: 14px 16px; }
+    .amt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-base); }
+    .amt-row .input-clean { font: 500 20px/28px var(--font-body); font-variant-numeric: tabular-nums; }
+    .amt-row .unit { font-weight: 600; color: var(--text-primary); }
+    .amt-sub { padding-top: 10px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .amt-sub .r { color: var(--text-secondary); }
+    .reward-tip { margin-top: 8px; font-size: 12px; color: var(--text-gold-on-white); }
+    .reward-tip a { color: var(--text-secondary); text-decoration: underline; margin-left: 2px; }
+    .fld { margin-bottom: 10px; }
+    .fld .lbl { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 6px; font: 500 13px/18px var(--font-body); }
+    .fld .lbl .sub { font-weight: 400; font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .select-btn { width: 100%; text-align: left; justify-content: space-between; color: var(--text-secondary); }
+    .select-btn .ph { flex: 1; }
+    .rule-card { margin-top: 12px; padding: 14px 16px; border-radius: var(--radius-lg); font-size: 13px; line-height: 22px; color: var(--text-secondary); text-align: justify; font-variant-numeric: tabular-nums; }
+    .end-gap { height: 12px; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <div class="left"><a class="back-btn" href="frame_071.html" data-back="frame_071.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-    <div class="title">转账</div>
-    <div class="right"><a class="btn-primary" href="frame_101.html">转账记录</a></div>
-  </div>
+<body data-page-id="099" data-family="master_07">
+  <div class="phone-shell">
+    <header class="hero-navy tf-hero">
+      <div class="status-bar on-dark" style="padding-left:10px;padding-right:6px">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+      <div class="nav-bar on-dark" style="padding:0">
+        <div class="nav-left"><a class="back-btn glass" href="frame_074.html" data-back="frame_074.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+        <div class="nav-title">转账</div>
+        <div class="nav-right"><a class="btn-accent" href="frame_101.html">转账记录</a></div>
+      </div>
+      <div class="acct-bar">
+        <span class="l"><span class="icon-box glass sm"><span class="ms">credit_card</span></span>我的收款账号：289993901</span>
+        <button type="button" class="copy" data-copy="289993901" aria-label="复制账号"><span class="ms">content_copy</span></button>
+      </div>
+    </header>
 
-  <div class="body">
-    <div class="acct-bar">
-      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAYCAYAAADtaU2/AAACeklEQVR42sWWz0tUURTHP/e+NzM64yDppDaWU2FBJS6iRT8WFQzYKtq0aOeiP6Kg6Adt+gPaCrWorRAUtAoiKihoIamEWNroZOjIjIw2b+aeFs95vhlnIvSZ383l/uB+7znne865ivSIACDugFKgtTui2D7EvdsYd1TunbZHKgJac7R3L9cu9HHmRIJIyNoWpUIorDp8GF/i0cspcks5zzhFekQwBoDzgyke3zhNqruNIFExwuRsnit33vB1Jgtao/0uvjc8GDgpgKUVqa4Y1y8dwo7HwRh0dXN/Vyc9eyLsFEK25uSRDjpbI74YA/EWC6ciFNfKO0JcMYJtabSqxj89IlV3H09109ZiN9enT/jN1uvPVOcAc7lVMovLYAw1LF9mFjbfGiR8r7D9qXSqfx/tsVCjczXv+RcLG3kls1hkMpsDx9mweCDVxbNb5+jvje+IseWK8HFykasP3vIj+2tD1f8bu0bsudpIIy24gm+0p5UbR7VFMdrNBShUjDA9v8LUXIFSWdDKXQdIJqIc62unNWJvKRFsvwX1WMitMXTzNdOZBbB8DcMY0JrRu2kunz0QrMVVRMMWhEJuq/TnhmVh6QBivKmlKUVPRyuvHl7kW7ZAqex2ZxEBBcnOKAd7YluuN7a/lorUqkhrRTIRJZmIBlC0BGOMx+E5a3x+mcKqs4k8KDhlw8RMntzvCiiFXs8JcEq8eD/PUqEUKLlbkYV80eH5uwzFQh6Uqo3x7aef0RqGhw7THgsHQmxEWF4pcf/JGKOfZr2MUN5nz1/hw2EGkh1EI9Zfm0CzhuD/6OWLZSbWG4P/oF0n5fWAOIx9/xlskOtet2u1+g/iEweFbEjjAwAAAABJRU5ErkJggg==" alt="">
-      <div class="txt">我的收款账号：289993901</div>
-      <button type="button" class="copy" data-copy="289993901" aria-label="复制收款账号"><span class="ms">content_copy</span></button>
-    </div>
+    <main class="tf-body">
+      <div class="sec-head">
+        <h2>转账金额</h2>
+        <span class="tip">请输入对方收到的金额</span>
+      </div>
+      <section class="card card-lg amt-card">
+        <div class="amt-row">
+          <input class="input-clean" type="text" inputmode="decimal" placeholder="请输入金额">
+          <span class="unit">USDT</span>
+        </div>
+        <div class="amt-sub"><span>实际转出 0 USDT</span><span class="r tabular">1 USDT = 7.22 USDT</span></div>
+      </section>
+      <div class="reward-tip">划转到「投资余额」继续投资奖励1%<a href="frame_132.html">查看详情</a></div>
 
-    <div class="row-h"><b>转账金额</b><span>请输入对方收到的金额</span></div>
-    <div class="card amt">
-      <div class="in"><input type="text" inputmode="decimal" placeholder="请输入金额"><span class="unit">USDT</span></div>
-      <div class="sub"><span>实际转出&nbsp; 0 USDT</span><span>1 USDT = 7.22 USDT</span></div>
-    </div>
-    <div class="hint">划转到「投资余额」继续投资奖励1%<a class="u-lk" href="frame_102.html">查看详情</a></div>
+      <div class="sec-head">
+        <h2>收款人信息</h2>
+        <a class="link" href="frame_096.html">历史收款人</a>
+      </div>
+      <div class="fld">
+        <div class="lbl">收款人姓名</div>
+        <label class="field-pill"><input type="text" placeholder="请输入会员姓名"></label>
+      </div>
+      <div class="fld">
+        <div class="lbl">收款人收款账号</div>
+        <label class="field-pill"><input type="text" placeholder="请输入会员的收款账号"></label>
+      </div>
+      <div class="fld">
+        <div class="lbl">收款方式</div>
+        <button type="button" class="field-pill select-btn"><span class="ph">请选择接收方式</span><span class="ms">chevron_right</span></button>
+      </div>
 
-    <div class="row-h"><b>收款人信息</b><a class="u-lk-brand" href="frame_096.html">历史收款人</a></div>
-    <div class="field-lbl"><span>收款人姓名</span></div>
-    <div class="pill input"><input type="text" placeholder="请输入会员姓名"></div>
+      <div class="sec-head">
+        <h2>转出方式</h2>
+      </div>
+      <div class="fld">
+        <div class="lbl"><span>转出方式</span><span class="sub">提现余额 10000 USDT，投资余额 1000 USDT</span></div>
+        <button type="button" class="field-pill select-btn"><span class="ph">请选择接收方式</span><span class="ms">chevron_right</span></button>
+      </div>
+      <div class="reward-tip" style="margin-top:2px;padding-left:4px">从「提现余额」转出 奖励1%</div>
 
-    <div class="field-lbl"><span>收款人收款账号</span></div>
-    <div class="pill input"><input type="text" placeholder="请输入会员的收款账号"></div>
-
-    <div class="field-lbl"><span>收款方式</span></div>
-    <button type="button" class="pill input"><span class="ph">请选择接收方式</span><span class="ms">chevron_right</span></button>
-
-    <div class="row-h"><b>转出方式</b></div>
-    <div class="field-lbl"><span>转出方式</span><span>提现余额 10000 USDT，投资余额 1000 USDT</span></div>
-    <button type="button" class="pill input"><span class="ph">请选择接收方式</span><span class="ms">chevron_right</span></button>
-    <div class="hint">从「提现余额」转出 奖励1%</div>
-
-    <div class="card rules">
-      <p>投资过的会员即可激活转账功能，成为代理转账才有奖励，代理账号禁止接收转账，如果其他会员不便充值，您可以使用此功能帮助对方充值。一级代理:从客服指定的渠道累计充值到5000USDT，奖励每笔转账金额的2%二级代理:从客服指定的渠道累计充值到10000USDT，奖励每笔转账金额的3%三级代理 :从客服指定的渠道累计充值到20000USDT，奖励每笔转账金额的5%注意:成为代理必须先联系客服提出申请然后通过指定的渠道充值才能成为代理，不提前联系客服提出申请，直接在APP充值的金额不会成为代理!没有成为代理的会员转账无奖励，当奖励金额不足0.01 USDT时不奖励，并且只奖励到小数点后两位，奖励可直接提现。代理会员转账次数每天20次，非代理会员转账次数每天3次。</p>
-    </div>
-
+      <section class="card-tinted rule-card">投资过的会员即可激活转账功能，成为代理转账才有奖励，代理账号禁止接收转账，如果其他会员不便充值，您可以使用此功能帮助对方充值。一级代理:从客服指定的渠道累计充值到5000USDT，奖励每笔转账金额的2%二级代理:从客服指定的渠道累计充值到10000USDT，奖励每笔转账金额的3%三级代理 :从客服指定的渠道累计充值到20000USDT，奖励每笔转账金额的5%注意:成为代理必须先联系客服提出申请然后通过指定的渠道充值才能成为代理，不提前联系客服提出申请，直接在APP充值的金额不会成为代理!没有成为代理的会员转账无奖励，当奖励金额不足0.01 USDT时不奖励，并且只奖励到小数点后两位，奖励可直接提现。代理会员转账次数每天20次，非代理会员转账次数每天3次。</section>
+      <div class="end-gap"></div>
+    </main>
     <div class="home-indicator"></div>
   </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

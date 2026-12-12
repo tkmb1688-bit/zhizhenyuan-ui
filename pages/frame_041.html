@@ -1,21 +1,24 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>041 渐变卡片容器背景组件（孤立视觉素材帧）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 853px; }
-  /* 原图仅有一个空白圆角渐变发光卡片底座，无任何文字 */
-  .base { position: absolute; left: 16.5px; top: 364px; width: 357px; height: 125px; border-radius: var(--radius-md); border: 1px solid var(--on-primary-25); box-shadow: var(--shadow-card); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>041 独立组件碎片（空白圆角渐变卡片）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .frag-stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 17px; }
+    .grad-card { display: block; width: 100%; height: 123px; border-radius: var(--radius-lg); background: var(--gradient-primary-card); border: 1px solid var(--on-primary-25); box-shadow: var(--shadow-card); position: relative; overflow: hidden; }
+    .grad-card::after { content: ""; position: absolute; right: -30px; bottom: -40px; width: 160px; height: 160px; border-radius: var(--radius-full); background: radial-gradient(circle, var(--accent) 0%, transparent 70%); opacity: 0.35; }
+    .grad-card::before { content: ""; position: absolute; left: -30px; top: -40px; width: 160px; height: 160px; border-radius: var(--radius-full); background: radial-gradient(circle, var(--surface-glass-30) 0%, transparent 70%); }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="base card-hero"></div>
-</div>
-<script src="../interaction.js"></script>
+<body data-page-id="041" data-family="master_03">
+  <div class="phone-shell">
+    <!-- 041：空白圆角渐变卡片容器组件（原图无文字），仅保留卡片本体，点击进入安全保障 042 -->
+    <div class="frag-stage"><a class="grad-card" href="frame_042.html" aria-label="空白圆角渐变卡片"></a></div>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

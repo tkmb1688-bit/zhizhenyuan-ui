@@ -1,106 +1,125 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>115 我的投资页</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .head { position: relative; }
-  .head .art { position: absolute; right: 3px; top: 10px; width: 167px; height: 97px; }
-  .head .statusbar, .head .navbar { position: relative; z-index: 1; }
-  .navbar { margin-top: -6px; }
-  .sum { position: relative; z-index: 1; margin: 12px 17px 0; height: 107px; padding: 14px 16px 0; border-radius: var(--radius-lg); }
-  .sum .l1 { font: 400 14px/20px var(--font-body); color: var(--on-primary-90); }
-  .sum .big { margin-top: 2px; font: 700 22px/28px var(--font-mono); color: var(--on-primary); }
-  .sum .l2 { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--on-primary-25); font: 400 12px/18px var(--font-body); color: var(--on-primary-90); }
-  .sum .l2 b { margin-left: 3px; font: 700 15px/18px var(--font-mono); color: var(--on-primary); }
-  .seg { margin: 40px 33px 0; height: 37px; padding: 3px; }
-  .seg > * { height: 31px; line-height: 31px; font-size: 14px; }
-  .list { padding: 17px 17px 0; }
-  .inv { padding: 13px 12px 12px; border-radius: var(--radius-lg); margin-bottom: 12px; }
-  .inv .h { display: flex; justify-content: space-between; }
-  .inv .h h3 { margin: 0; font: 600 16px/22px var(--font-body); color: var(--text-primary); }
-  .inv .h span { font: 500 15px/22px var(--font-body); color: var(--info); }
-  .inv .meta { font: 400 12px/14px var(--font-body); color: var(--text-secondary); }
-  .inv .meta i { font-style: normal; display: inline-block; width: 71px; }
-  .inv .grid { margin-top: 11px; background: var(--bg-page-secondary); border-radius: var(--radius); padding: 13px 13px 4px; display: grid; grid-template-columns: 1fr 1fr; }
-  .inv .grid div { height: 50px; font: 400 12px/16px var(--font-body); color: var(--text-muted); }
-  .inv .grid b { display: block; font: 600 16px/22px var(--font-mono); color: var(--text-primary); }
-  .inv .grid b small { font: 400 12px var(--font-body); }
-  .inv .est { margin-top: 8px; height: 31px; border-radius: var(--radius-full); background: var(--bg-page-secondary); display: flex; justify-content: space-between; align-items: center; padding: 0 13px;
-              font: 500 14px/20px var(--font-body); color: var(--info); }
-  .inv .est b { font: 600 16px/20px var(--font-mono); }
-  .inv .ops { margin-top: 9px; display: flex; gap: 8px; }
-  .inv .ops > * { flex: 1; height: 33px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-outline); border-radius: var(--radius-full); background: var(--surface);
-                  font: 500 14px/20px var(--font-body); color: var(--text-primary); }
-  .inv.cut { height: 280px; overflow: hidden; border-radius: var(--radius-lg) var(--radius-lg) 0 0; margin-bottom: 0; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>115 我的投资页</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    /* 我的投资：3 张订单卡片自然纵向滚动，无死高度 */
+    .inv-hero { padding: 0 16px 56px; }
+    .inv-sum { margin: -40px 16px 0; padding: 16px; border: 1px solid var(--on-primary-15); position: relative; z-index: 2; }
+    .inv-sum .cap { font: 500 13px/18px var(--font-body); color: var(--on-primary-80); }
+    .inv-sum .big { margin-top: 2px; font: 700 28px/36px var(--font-display); letter-spacing: -0.2px; font-variant-numeric: tabular-nums; }
+    .inv-sum .sub { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--on-primary-15); font: 500 13px/18px var(--font-body); color: var(--on-primary-90); }
+    .inv-sum .sub b { margin-left: 4px; font: 700 15px/18px var(--font-display); color: var(--on-primary); font-variant-numeric: tabular-nums; }
+    .inv-tabs { margin: 16px 16px 0; }
+    .inv-list { margin: 14px 16px 24px; display: flex; flex-direction: column; gap: 12px; }
+    .inv-card { padding: 14px; border-radius: var(--radius-lg); }
+    .inv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .inv-head .name { font: 600 15px/22px var(--font-display); color: var(--text-primary); }
+    .inv-head .st { padding: 2px 10px; border-radius: var(--radius-full); background: var(--surface-tinted); border: 1px solid var(--color-primary); font: 600 12px/18px var(--font-body); color: var(--color-primary); white-space: nowrap; }
+    .inv-meta { margin-top: 2px; font: 400 12px/18px var(--font-body); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .inv-grid { margin-top: 10px; padding: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 8px; background: var(--bg-page-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); }
+    .inv-grid .v { font: 700 16px/20px var(--font-display); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .inv-grid .v small { margin-left: 2px; font: 400 12px/16px var(--font-body); color: var(--text-secondary); }
+    .inv-grid .k { margin-top: 1px; font: 400 12px/16px var(--font-body); color: var(--text-secondary); }
+    .inv-earn { margin-top: 10px; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; border-radius: var(--radius-full); background: var(--surface-gold-soft); border: 1px solid var(--border-base); color: var(--text-on-gold-soft); font: 600 13px/18px var(--font-body); }
+    .inv-earn b { font: 700 15px/20px var(--font-display); color: var(--text-on-gold-soft); font-variant-numeric: tabular-nums; }
+    .inv-btns { margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .inv-btns a { height: 36px; border-radius: var(--radius-full); border: 1px solid var(--border-outline); background: var(--surface); color: var(--color-primary); display: inline-flex; align-items: center; justify-content: center; font: 500 13px/1 var(--font-body); }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="head">
-    <img class="art" src="../assets/f115_tablet.png" alt="">
-    <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <div class="navbar">
-      <div class="left"><a class="back-btn" href="frame_071.html" data-back="frame_071.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-      <div class="title">我的投资</div>
-    </div>
-    <div class="card-hero sum">
-      <div class="l1">已收利息(USDT)</div>
+<body data-page-id="115" data-family="master_07">
+  <div class="phone-shell">
+    <header class="hero-navy inv-hero">
+      <div class="status-bar on-dark" style="padding-left:10px;padding-right:6px">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+      <div class="nav-bar on-dark" style="padding:0">
+        <div class="nav-left"><a class="back-btn glass" href="frame_074.html" data-back="frame_074.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+        <div class="nav-title">我的投资</div>
+        <div class="nav-right"><span class="icon-box glass round sm"><span class="ms">badge</span></span></div>
+      </div>
+    </header>
+
+    <section class="card-hero inv-sum">
+      <div class="cap">已收利息(USDT)</div>
       <div class="big">884,573.08</div>
-      <div class="l2">待收利息(股)<b>325434</b></div>
-    </div>
+      <div class="sub">待收利息(股)<b>325434</b></div>
+    </section>
+
+    <nav class="seg-tabs inv-tabs" data-tabs="inv-status">
+      <button type="button" class="is-active" data-tab="all">全部</button>
+      <button type="button" data-tab="ing">投资中</button>
+      <button type="button" data-tab="done">已完成</button>
+    </nav>
+
+    <main class="inv-list">
+      <article class="card inv-card">
+        <div class="inv-head"><span class="name">测试按天付收益 到期返本</span><span class="st">投资中</span></div>
+        <div class="inv-meta">投资时间： &nbsp;2024-10-10 15:44:02</div>
+        <div class="inv-meta">投资合同ID： &nbsp;20250223170603</div>
+        <div class="inv-grid">
+          <div><div class="v">3 %</div><div class="k">项目利率</div></div>
+          <div><div class="v">10<small>天</small></div><div class="k">项目周期</div></div>
+          <div><div class="v">3000</div><div class="k">投资金额(USDT)</div></div>
+          <div><div class="v">0.80</div><div class="k">基础收益(USDT)</div></div>
+          <div><div class="v">3</div><div class="k">VIP2收益(USDT)</div></div>
+          <div><div class="v">0.80</div><div class="k">加息券收益(USDT)</div></div>
+        </div>
+        <div class="inv-earn"><span>预计收益</span><b>2199 USDT</b></div>
+        <div class="inv-btns">
+          <a href="frame_147.html">解除合同</a>
+          <a href="frame_148.html">补签合同</a>
+          <a href="frame_147.html">查看合同</a>
+        </div>
+      </article>
+
+      <article class="card inv-card">
+        <div class="inv-head"><span class="name">测试按天付收益 到期返本</span><span class="st">投资中</span></div>
+        <div class="inv-meta">投资时间： &nbsp;2024-10-10 15:44:02</div>
+        <div class="inv-meta">投资合同ID： &nbsp;20250223170603</div>
+        <div class="inv-grid">
+          <div><div class="v">3 %</div><div class="k">项目利率</div></div>
+          <div><div class="v">10<small>天</small></div><div class="k">项目周期</div></div>
+          <div><div class="v">3000</div><div class="k">投资金额(USDT)</div></div>
+          <div><div class="v">0.80</div><div class="k">基础收益(USDT)</div></div>
+          <div><div class="v">3</div><div class="k">VIP2收益(USDT)</div></div>
+          <div><div class="v">0.80</div><div class="k">加息券收益(USDT)</div></div>
+        </div>
+        <div class="inv-earn"><span>预计收益</span><b>2199 USDT</b></div>
+        <div class="inv-btns">
+          <a href="frame_147.html">解除合同</a>
+          <a href="frame_148.html">补签合同</a>
+          <a href="frame_147.html">查看合同</a>
+        </div>
+      </article>
+
+      <article class="card inv-card">
+        <div class="inv-head"><span class="name">测试按天付收益 到期返本</span><span class="st">投资中</span></div>
+        <div class="inv-meta">投资时间： &nbsp;2024-10-10 15:44:02</div>
+        <div class="inv-meta">投资合同ID： &nbsp;20250223170603</div>
+        <div class="inv-grid">
+          <div><div class="v">3 %</div><div class="k">项目利率</div></div>
+          <div><div class="v">10<small>天</small></div><div class="k">项目周期</div></div>
+          <div><div class="v">3000</div><div class="k">投资金额(USDT)</div></div>
+          <div><div class="v">0.80</div><div class="k">基础收益(USDT)</div></div>
+          <div><div class="v">3</div><div class="k">VIP2收益(USDT)</div></div>
+          <div><div class="v">0.80</div><div class="k">加息券收益(USDT)</div></div>
+        </div>
+        <div class="inv-earn"><span>预计收益</span><b>2199 USDT</b></div>
+        <div class="inv-btns">
+          <a href="frame_147.html">解除合同</a>
+          <a href="frame_148.html">补签合同</a>
+          <a href="frame_147.html">查看合同</a>
+        </div>
+      </article>
+    </main>
   </div>
-
-  <div class="seg" data-tabs>
-    <button type="button" class="is-active" data-tab>全部</button>
-    <button type="button" data-tab>投资中</button>
-    <button type="button" data-tab>已完成</button>
-  </div>
-
-  <div class="list">
-    <div class="card inv">
-      <div class="h"><h3>测试按天付收益 到期返本</h3><span>投资中</span></div>
-      <div class="meta"><i>投资时间：</i>2024-10-10 15:44:02</div>
-      <div class="meta"><i>投资合同ID：</i>20250223170603</div>
-      <div class="grid">
-        <div><b>3 %</b>项目利率</div><div><b>10 <small>天</small></b>项目周期</div>
-        <div><b>3000</b>投资金额(USDT)</div><div><b>0.80</b>基础收益(USDT)</div>
-        <div><b>3</b>VIP2收益(USDT)</div><div><b>0.80</b>加息券收益(USDT)</div>
-      </div>
-      <div class="est"><span>预计收益</span><b>2199&nbsp; USDT</b></div>
-      <div class="ops"><button type="button">解除合同</button><a href="frame_147.html">补签合同</a><a href="frame_147.html">查看合同</a></div>
-    </div>
-
-    <div class="card inv">
-      <div class="h"><h3>测试按天付收益 到期返本</h3><span>投资中</span></div>
-      <div class="meta"><i>投资时间：</i>2024-10-10 15:44:02</div>
-      <div class="meta"><i>投资合同ID：</i>20250223170603</div>
-      <div class="grid">
-        <div><b>3 %</b>项目利率</div><div><b>10 <small>天</small></b>项目周期</div>
-        <div><b>3000</b>投资金额(USDT)</div><div><b>0.80</b>基础收益(USDT)</div>
-        <div><b>3</b>VIP2收益(USDT)</div><div><b>0.80</b>加息券收益(USDT)</div>
-      </div>
-      <div class="est"><span>预计收益</span><b>2199&nbsp; USDT</b></div>
-      <div class="ops"><button type="button">解除合同</button><a href="frame_147.html">补签合同</a><a href="frame_147.html">查看合同</a></div>
-    </div>
-
-    <div class="card inv cut">
-      <div class="h"><h3>测试按天付收益 到期返本</h3><span>投资中</span></div>
-      <div class="meta"><i>投资时间：</i>2024-10-10 15:44:02</div>
-      <div class="meta"><i>投资合同ID：</i>20250223170603</div>
-      <div class="grid">
-        <div><b>3 %</b>项目利率</div><div><b>10 <small>天</small></b>项目周期</div>
-        <div><b>3000</b>投资金额(USDT)</div><div><b>0.80</b>基础收益(USDT)</div>
-        <div><b>3</b>VIP2收益(USDT)</div><div><b>0.80</b>加息券收益(USDT)</div>
-      </div>
-      <div class="est"><span>预计收益</span><b>2199&nbsp; USDT</b></div>
-      <div class="ops"><button type="button">解除合同</button><a href="frame_147.html">补签合同</a><a href="frame_147.html">查看合同</a></div>
-    </div>
-  </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

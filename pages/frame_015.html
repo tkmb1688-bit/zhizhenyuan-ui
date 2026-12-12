@@ -1,44 +1,130 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>015 滑块拼图人机验证弹窗</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 844px; }
-  .overlay { display: block; }
-  .modal { position: absolute; left: 24px; top: 301px; width: 341px; height: 256px; border-radius: var(--radius-lg); }
-  .modal .head { position: absolute; left: 17px; right: 15px; top: 11px; height: 26px; display: flex; align-items: center; justify-content: space-between; }
-  .modal .head span { font: 400 15px/20px var(--font-body); color: var(--text-primary); }
-  .modal .head .tools { display: flex; gap: 18px; color: var(--text-muted); }
-  .modal .head .tools .ms { font-size: 22px; }
-  .modal .pic { position: absolute; left: 17px; top: 50px; width: 307px; height: 152px; }
-  .modal .track { position: absolute; left: 17px; top: 219px; width: 307px; height: 21px; border-radius: var(--radius-full); background: var(--bg-page-secondary); }
-  .modal .knob { position: absolute; left: 84px; top: 208px; width: 44px; height: 44px; border-radius: var(--radius-full);
-                 background: var(--primary); color: var(--on-primary); border: 3px solid var(--surface); box-shadow: var(--shadow-sm);
-                 display: flex; align-items: center; justify-content: center; cursor: grab; }
-  .modal .knob .ms { font-size: 24px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>015 滑块拼图人机验证弹窗</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .login-top { padding: 4px 24px 12px; display: flex; align-items: center; justify-content: space-between; }
+    .lang-pill { height: 30px; padding: 0 12px; border-radius: var(--radius-full); background: var(--surface-card); border: 1px solid var(--border-outline); display: inline-flex; align-items: center; gap: 4px; font: 500 12px/1 var(--font-body); color: var(--text-secondary); }
+    .lang-pill .ms { font-size: 15px; color: var(--color-primary); }
+    .hero-banner { margin: 4px 24px 0; height: 184px; border-radius: var(--radius-lg); background: var(--gradient-primary-card); color: var(--text-inverse); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; box-shadow: var(--shadow-card); }
+    .hero-banner::before { content: ""; position: absolute; inset: -30% -10% auto auto; width: 200px; height: 200px; border-radius: var(--radius-full); background: radial-gradient(circle, var(--surface-glass-20), transparent 70%); }
+    .hero-cluster { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+    .hero-orb { width: 56px; height: 56px; border-radius: var(--radius-lg); background: var(--surface-glass-20); border: 1px solid var(--on-primary-25); display: flex; align-items: center; justify-content: center; color: var(--text-inverse); }
+    .hero-orb.main { width: 72px; height: 72px; border-radius: var(--radius-xl); background: var(--surface-glass-30); color: var(--color-accent); }
+    .hero-orb .ms { font-size: 28px; }
+    .hero-orb.main .ms { font-size: 38px; }
+    .hero-ai-tag { padding: 3px 14px; border-radius: var(--radius-full); background: var(--surface-glass-20); border: 1px solid var(--on-primary-25); font: 700 14px/20px var(--font-mono); letter-spacing: 2px; color: var(--text-inverse); position: relative; z-index: 1; }
+    .form-area { padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 14px; }
+    .form-area .field-pill input { font-variant-numeric: tabular-nums; }
+    .area-code { display: inline-flex; align-items: center; gap: 2px; font-weight: 600; color: var(--text-primary); padding-right: 6px; border-right: 1px solid var(--divider-soft); font-variant-numeric: tabular-nums; }
+    .agree-row { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+    .agree-row a { color: var(--color-primary); text-decoration: underline; }
+    .foot-links { display: flex; align-items: center; justify-content: space-between; font-size: 13px; margin-top: 6px; }
+    .foot-links a { color: var(--color-primary); font-weight: 600; }
+    .foot-links span a { margin-left: 6px; }
+    .backdrop-dim { pointer-events: none; }
+    .cap-modal { max-width: 340px; padding: 18px 16px 20px; border-radius: var(--radius-lg); }
+    .cap-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .cap-head .t { font: 600 14px/20px var(--font-body); color: var(--text-primary); }
+    .cap-head .tools { display: flex; align-items: center; gap: 14px; color: var(--text-secondary); }
+    .cap-head .tools .ms { font-size: 22px; }
+    .cap-img { width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border-card); display: block; }
+    .cap-track { position: relative; height: 24px; margin: 20px 0 8px; border-radius: var(--radius-full); background: var(--border-base); }
+    .cap-knob { position: absolute; left: 22%; top: 50%; width: 48px; height: 48px; margin-top: -24px; border-radius: var(--radius-full); background: var(--color-primary); color: var(--text-inverse); border: 3px solid var(--surface-card); box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; justify-content: center; touch-action: none; cursor: grab; }
+    .cap-knob .ms { font-size: 24px; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="overlay" data-modal>
-    <div class="modal">
-      <div class="head">
-        <span>拖动下方滑块完成拼图</span>
-        <span class="tools">
-          <button type="button" aria-label="刷新"><span class="ms">sync</span></button>
-          <button type="button" data-close="frame_003.html" aria-label="关闭"><span class="ms">close</span></button>
-        </span>
+<body data-page-id="015" data-family="master_01">
+  <div class="phone-shell">
+    <div class="backdrop-dim" aria-hidden="true">
+    <div class="status-bar">
+      <span class="tabular">9:41</span>
+      <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+    </div>
+    <div class="login-top">
+      <div class="brand-mark">
+        <span class="gem"><span class="ms fill">diamond</span></span>
+        <span class="brand-name">智臻源</span>
       </div>
-      <img class="img pic" src="../assets/f015_puzzle.png" alt="拼图验证图">
-      <div class="track"></div>
-      <button type="button" class="knob" aria-label="滑块"><span class="ms">arrow_forward</span></button>
+      <a class="lang-pill" href="frame_016.html">
+        <span class="ms">language</span><span>中文</span><span class="ms">expand_more</span>
+      </a>
+    </div>
+
+    <div class="hero-banner">
+      <div class="hero-cluster">
+        <div class="hero-orb"><span class="ms">shopping_bag</span></div>
+        <div class="hero-orb main"><span class="ms fill">smart_toy</span></div>
+        <div class="hero-orb"><span class="ms">headphones</span></div>
+      </div>
+      <div class="hero-ai-tag">AI · SMART MALL</div>
+    </div>
+
+    <div class="form-area">
+      <div class="seg-tabs" data-tabs>
+        <a class="is-active" data-tab href="frame_002.html">手机号登录</a>
+        <a data-tab href="frame_003.html">邮箱账号登录</a>
+      </div>
+      <div class="field-pill" style="margin-top:4px">
+        <span class="ms text-brand">smartphone</span>
+        <button type="button" class="area-code"><span>+86</span><span class="ms" style="font-size:16px">expand_more</span></button>
+        <input id="login-phone" type="tel" placeholder="请输入手机号">
+        <button type="button" data-clear-input="login-phone" aria-label="清除"><span class="ms text-muted" style="font-size:18px">cancel</span></button>
+      </div>
+      <div class="field-pill">
+        <span class="ms text-brand">lock</span>
+        <input id="login-pwd" type="password" placeholder="请输入密码">
+        <button type="button" data-toggle-password="login-pwd" aria-label="切换密码显示"><span class="ms text-muted" style="font-size:18px">visibility_off</span></button>
+      </div>
+      <div class="agree-row">
+        <button type="button" class="check" data-toggle aria-label="同意协议"></button>
+        <span>阅读并同意 <a href="frame_042.html">用户服务协议</a> 和 <a href="frame_042.html">隐私政策</a></span>
+      </div>
+      <a class="btn-primary btn-block is-disabled" href="frame_037.html" style="margin-top:4px">登录</a>
+      <div class="foot-links">
+        <span class="text-secondary">没有账户? <a href="frame_004.html">创建账户</a></span>
+        <a href="frame_006.html">忘记密码?</a>
+      </div>
+    </div>
+    </div>
+
+    <div class="overlay" data-modal>
+      <div class="modal cap-modal">
+        <div class="cap-head">
+          <span class="t">拖动下方滑块完成拼图</span>
+          <span class="tools">
+            <a href="frame_015.html" aria-label="刷新"><span class="ms">sync</span></a>
+            <button type="button" data-close="frame_002.html" aria-label="关闭"><span class="ms">close</span></button>
+          </span>
+        </div>
+        <img class="cap-img" src="../assets/crops/f015_puzzle.png" alt="拼图验证主图：AI 购物袋">
+        <div class="cap-track" id="cap-track">
+          <button type="button" class="cap-knob" id="cap-knob" aria-label="拖动滑块"><span class="ms">arrow_forward</span></button>
+        </div>
+      </div>
     </div>
   </div>
-</div>
-<script src="../interaction.js"></script>
+  <script>
+    (function () {
+      var k = document.getElementById("cap-knob"), t = document.getElementById("cap-track");
+      var drag = false, sx = 0, x0 = 0;
+      function maxX() { return t.clientWidth - k.offsetWidth; }
+      k.addEventListener("pointerdown", function (e) { drag = true; sx = e.clientX; x0 = k.offsetLeft; k.setPointerCapture(e.pointerId); });
+      k.addEventListener("pointermove", function (e) {
+        if (!drag) return;
+        k.style.left = Math.min(maxX(), Math.max(0, x0 + e.clientX - sx)) + "px";
+      });
+      k.addEventListener("pointerup", function () {
+        drag = false;
+        if (k.offsetLeft >= maxX() * 0.85) window.location.href = "frame_037.html";
+      });
+    })();
+  </script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

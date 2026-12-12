@@ -1,47 +1,201 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>087 充值模块 UI 组件散件板</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 853px; background: var(--bg-page-secondary); border: 1px dashed var(--primary); }
-  .set { position: absolute; left: 12px; top: 7px; width: 270px; height: 149px; border: 1.5px dashed var(--primary); border-radius: var(--radius-sm); }
-  .up { position: absolute; top: 20px; width: 100px; height: 100px; border-radius: var(--radius-md); overflow: hidden; display: flex; align-items: center; justify-content: center; }
-  .up.empty { left: 20px; background: var(--surface-tinted); color: var(--primary); }
-  .up.empty .ms { font-size: 36px; }
-  .up.done { left: 141px; }
-  .up.done img { width: 100%; height: 100%; object-fit: cover; }
-  .up .x { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: var(--radius-full); background: var(--surface-glass-20); color: var(--on-primary); display: inline-flex; align-items: center; justify-content: center; }
-  .up .x .ms { font-size: 16px; }
-  .icons { position: absolute; top: 40px; right: 0; display: flex; align-items: center; gap: 15px; overflow: hidden; width: 86px; }
-  .icons .ms { font-size: 26px; color: var(--text-primary); }
-  .icons img { width: 26px; height: 26px; flex: none; }
-  .tips { position: absolute; left: 12px; top: 214px; width: 368px; padding: 12px 12px 10px; border: 1px solid var(--border-card); border-radius: var(--radius-md); background: var(--surface); font: 400 13.5px/19px var(--font-body); color: var(--text-secondary); }
-  .tips p { margin: 0 0 7px; }
-  .tips p:last-child { margin: 0; }
-  .warn { position: absolute; left: 16px; top: 545px; width: 365px; padding: 10px 12px; border: 1px solid var(--border-card); border-radius: var(--radius-md); background: var(--surface); display: flex; gap: 6px; align-items: center; font: 500 12px/16px var(--font-body); color: var(--text-primary); }
-  .warn .ms { font-size: 26px; color: var(--error); flex: none; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>087 充值模块组件散件板（凭证上传与提示条）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .rc-hero { padding: 0 16px 20px; }
+    .rc-hero .status-bar { padding-left: 10px; padding-right: 6px; }
+    .rc-hero .nav-bar { padding: 0; }
+    .rc-hero .nav-title { font: 600 16px/24px var(--font-display); }
+    .rc-hero .btn-accent { height: 30px; padding: 0 12px; font-size: 12px; }
+    .glass-box {
+      margin-top: 10px; padding: 14px; border-radius: var(--radius-lg);
+      background: var(--surface-glass-12); border: 1px solid var(--on-primary-25);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .glass-box .it { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .glass-box .it > div { min-width: 0; }
+    .glass-box .lb { font-size: 12px; line-height: 16px; color: var(--on-primary-80); }
+    .glass-box .nm { font: 700 16px/22px var(--font-display); font-variant-numeric: tabular-nums; }
+    .rc-body { padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+    .modal-bg-clip { display: block; max-height: 100vh; overflow: hidden; }
+    .sec-title { margin: 0 0 8px; font: 500 14px/21px var(--font-body); color: var(--text-primary); }
+    .conv { padding: 16px; border-radius: var(--radius-lg); }
+    .conv-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
+    .conv-head b { font: 600 16px/24px var(--font-display); }
+    .conv-head span { font-size: 12px; font-weight: 500; color: var(--color-primary); }
+    .conv-rows { position: relative; display: flex; flex-direction: column; gap: 8px; }
+    .conv-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      height: 46px; padding: 0 12px 0 14px; border-radius: var(--radius-md);
+      background: var(--bg-secondary); border: 1px solid var(--border-base);
+    }
+    .conv-row input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+      font: 500 15px/22px var(--font-mono); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px;
+      border-radius: var(--radius-full); background: var(--surface-card); border: 1px solid var(--border-outline);
+      font: 600 12px/16px var(--font-body); color: var(--text-primary); }
+    .chip i { width: 20px; height: 20px; border-radius: var(--radius-full); font-style: normal;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+    .chip i.usdt { background: var(--color-success); color: var(--on-success); }
+    .chip i.cny { background: var(--color-error); color: var(--on-error); }
+    .swap-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 28px; height: 28px; border-radius: var(--radius-full); background: var(--color-primary);
+      color: var(--text-inverse); display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-sm); z-index: 2; border: 2px solid var(--surface-card); }
+    .swap-btn .ms { font-size: 16px; }
+    .ch-select { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; min-height: 52px; border-color: var(--color-primary); border-radius: var(--radius-lg); }
+    .ch-select .l { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14px; }
+    .ch-select .ph { color: var(--text-primary); font-weight: 500; }
+    .icon-box.sm.round { border-radius: var(--radius-full); }
+    .icon-box .glyph { font: 700 15px/1 var(--font-display); }
+    .guide-txt { margin: 0; font-size: 12px; line-height: 19px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .guide-txt.dark { color: var(--text-primary); }
+    .amt-card { padding: 14px 16px 12px; border-radius: var(--radius-lg); }
+    .amt-top { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; border-bottom: 1px dashed var(--border-base); }
+    .amt-top input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+      font: 500 17px/24px var(--font-body); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .amt-top input.bold { font: 700 22px/28px var(--font-display); font-variant-numeric: tabular-nums; }
+    .amt-top input::placeholder { color: var(--text-muted); }
+    .amt-top .unit { font-size: 14px; font-weight: 600; color: var(--text-primary); flex-shrink: 0; }
+    .amt-bot { padding-top: 10px; display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; gap: 8px; }
+    .amt-bot .r { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .fld { display: flex; flex-direction: column; gap: 8px; }
+    .fld-label { display: flex; align-items: center; justify-content: space-between; font-size: 12px;
+      font-weight: 500; color: var(--text-primary); padding: 0 6px; }
+    .fld-label .lnk { color: var(--color-primary); text-decoration: underline; font-weight: 500; }
+    .fld-label .lnk.plain { text-decoration: none; }
+    .pill-input { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      min-height: 48px; padding: 0 16px; border-radius: var(--radius-full);
+      background: var(--surface-tinted); border: 1px solid var(--border-outline);
+      color: var(--on-surface-tinted); font-size: 14px; font-weight: 500; }
+    .pill-input input, .pill-input textarea { flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+      font: 500 14px/20px var(--font-body); color: var(--on-surface-tinted); resize: none; }
+    .pill-input input::placeholder, .pill-input textarea::placeholder { color: var(--text-muted); }
+    .pill-input .ph { color: var(--text-secondary); font-weight: 400; }
+    .pill-input.multi { border-radius: var(--radius-lg); padding: 12px 16px; align-items: flex-start; }
+    .pill-input.multi textarea { word-break: break-all; font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums; }
+    .help-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      padding: 0 6px; font-size: 12px; color: var(--text-secondary); }
+    .help-row a { color: var(--color-primary); text-decoration: underline; }
+    .up-box { position: relative; width: 80px; height: 80px; border-radius: var(--radius-md);
+      background: var(--surface-tinted); border: 1px solid var(--border-outline);
+      display: inline-flex; align-items: center; justify-content: center; color: var(--color-primary); overflow: hidden; }
+    .up-box .ms { font-size: 28px; }
+    .up-box img { width: 100%; height: 100%; object-fit: cover; }
+    .up-x { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: var(--radius-full);
+      background: var(--text-primary); color: var(--text-inverse); display: inline-flex; align-items: center; justify-content: center; }
+    .up-x .ms { font-size: 14px; }
+    .notice { padding: 14px 16px; font-size: 13px; line-height: 20px; color: var(--text-secondary);
+      border-radius: var(--radius-lg); font-variant-numeric: tabular-nums; }
+    .notice .nt { color: var(--text-primary); font-weight: 600; margin-bottom: 6px; }
+    .notice p { margin: 0 0 6px; }
+    .notice p:last-child { margin-bottom: 0; }
+    .qr-box { align-self: center; width: 172px; height: 172px; padding: 10px; border-radius: var(--radius-md); overflow: hidden;
+      background: var(--surface-card); border: 1px solid var(--border-card); box-shadow: var(--shadow-sm); }
+    .qr-box img { width: 100%; height: 100%; }
+    .net-card { padding: 14px 16px; border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 12px; }
+    .net-sec { display: flex; flex-direction: column; gap: 8px; }
+    .net-sec.sep { gap: 6px; border-top: 1px dashed var(--border-base); padding-top: 12px; }
+    .net-row { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+    .net-tag { padding: 1px 6px; border-radius: var(--radius-xs); background: var(--color-error); color: var(--on-error);
+      font: 700 10px/16px var(--font-body); }
+    .addr-txt { font: 500 14px/20px var(--font-mono); color: var(--text-primary); word-break: break-all; font-variant-numeric: tabular-nums; }
+    .lab-sm { font-size: 12px; color: var(--text-secondary); }
+    .sheet-head { position: relative; text-align: center; font: 600 16px/24px var(--font-display); padding: 2px 0 14px; }
+    .sheet-head .x { position: absolute; right: 0; top: 0; width: 28px; height: 28px; display: inline-flex;
+      align-items: center; justify-content: center; color: var(--text-secondary); }
+    .sheet-list { display: flex; flex-direction: column; gap: 10px; }
+    .sheet-item { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; min-height: 54px; border-radius: var(--radius-md);
+      background: var(--surface-tinted); border: 1px solid var(--border-base);
+      font-size: 14px; font-weight: 500; color: var(--text-primary); }
+    .sheet-item .l { display: flex; align-items: center; gap: 12px; }
+    .sheet-item .icon-box:not(.info):not(.success):not(.gold):not(.error) {
+      background: var(--surface-card); border: 1px solid var(--border-card);
+    }
+    .sheet-item .ms.chev { color: var(--text-secondary); }
+    .payer-list { display: flex; flex-direction: column; }
+    .payer-row { padding: 13px 8px; font-size: 14px; color: var(--text-primary); border-bottom: 1px dashed var(--border-base); }
+    .payer-row:last-child { border-bottom: 0; }
+    .empty-st { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      min-height: 320px; padding: 36px 0 28px; font-size: 14px; color: var(--text-primary); font-weight: 500; }
+    .empty-stage { position: relative; width: 88px; height: 88px; border-radius: var(--radius-full);
+      background: var(--surface-tinted); border: 1px solid var(--border-card);
+      display: flex; align-items: center; justify-content: center; }
+    .empty-stage::before { content: ""; position: absolute; inset: 6px; border-radius: var(--radius-full);
+      border: 1px dashed var(--border-control); pointer-events: none; }
+    .empty-stage-core { width: 52px; height: 52px; border-radius: var(--radius-md);
+      background: var(--surface-card); border: 1px solid var(--border-card); box-shadow: var(--shadow-sm);
+      display: flex; align-items: center; justify-content: center; color: var(--color-primary); position: relative; z-index: 1; }
+    .empty-stage-core .ms { font-size: 28px; }
+    .empty-stage-spark { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: var(--radius-full);
+      background: var(--surface-gold-soft); border: 1px solid var(--border-base); color: var(--text-on-gold-soft);
+      display: flex; align-items: center; justify-content: center; z-index: 2; }
+    .empty-stage-spark .ms { font-size: 13px; }
+    .empty-stage-dot { position: absolute; left: 8px; bottom: 10px; width: 8px; height: 8px;
+      border-radius: var(--radius-full); background: var(--color-accent); z-index: 2; }
+    .rec-sum { margin-top: 10px; padding: 16px; border-radius: var(--radius-lg);
+      background: var(--surface-glass-12); border: 1px solid var(--on-primary-25); }
+    .rec-sum .lb { font-size: 13px; color: var(--on-primary-80); }
+    .rec-sum .big { font: 700 26px/34px var(--font-display); font-variant-numeric: tabular-nums; margin: 2px 0 10px; }
+    .rec-sum .sub { padding-top: 10px; border-top: 1px solid var(--on-primary-15); font-size: 12px;
+      color: var(--on-primary-80); display: flex; align-items: baseline; gap: 6px; }
+    .rec-sum .sub b { font: 700 15px/20px var(--font-display); color: var(--text-inverse); font-variant-numeric: tabular-nums; }
+    .rec-filter { display: flex; align-items: center; justify-content: space-between; }
+    .rec-filter h2 { margin: 0; font: 600 16px/24px var(--font-display); }
+    .rec-filter .r { display: flex; align-items: center; gap: 10px; }
+    .rec-filter .on { font-size: 12px; font-weight: 600; color: var(--color-primary); }
+    .rec-card { padding: 14px 16px; border-radius: var(--radius-lg); }
+    .rec-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      padding-bottom: 10px; border-bottom: 1px dashed var(--border-base); }
+    .rec-top .tt { font: 600 16px/24px var(--font-display); }
+    .rec-top .amt { text-align: right; }
+    .rec-top .amt b { display: block; font: 700 17px/24px var(--font-display); color: var(--text-gold-on-white); font-variant-numeric: tabular-nums; }
+    .rec-top .amt span { font-size: 12px; color: var(--text-secondary); }
+    .kv-row.wrap { align-items: flex-start; }
+    .kv-row.wrap .k { flex-shrink: 0; }
+    .kv-row.wrap .v { max-width: 226px; text-align: left; line-height: 20px; word-break: break-all; font-weight: 500; }
+    .kv-row .v.mono { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .board-dash { padding: 12px; border: 1px dashed var(--color-primary); border-radius: var(--radius-md);
+      display: inline-flex; gap: 12px; align-self: flex-start; }
+    .alert-bar { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: var(--radius-md);
+      background: var(--surface-card); border: 1px solid var(--border-card); font-size: 12px; line-height: 18px; color: var(--text-primary); }
+    .alert-bar .ms { color: var(--color-error); font-size: 22px; flex-shrink: 0; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="set">
-    <button type="button" class="up empty" aria-label="上传"><span class="ms">add</span></button>
-    <div class="up done"><img src="../assets/f093_photo.png" alt="凭证缩略图"><button type="button" class="x" aria-label="删除"><span class="ms">close</span></button></div>
+<body data-page-id="087" data-family="master_06">
+  <div class="phone-shell">
+    <main class="rc-body" style="padding-top:24px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+        <div class="board-dash">
+          <button type="button" class="up-box" aria-label="上传凭证（空态）" style="background:var(--color-primary);color:var(--text-inverse);border-color:var(--color-primary)"><span class="ms">add</span></button>
+          <span class="up-box"><img src="../assets/crops/f087_proof.png" alt="转账截图凭证（已上传态）"><button type="button" class="up-x" aria-label="删除凭证"><span class="ms">close</span></button></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding-top:6px">
+          <span class="icon-box sm round"><span class="ms">headset_mic</span></span>
+          <span class="icon-box sm round success"><span class="ms fill">mark_chat_read</span></span>
+          <span class="icon-box sm round success"><span class="glyph">₮</span></span>
+        </div>
+      </div>
+      <section class="card notice">
+        <div class="nt">温馨提示：</div>
+        <p>1：充值时间为09:00-22:00</p>
+        <p>2：平台仅支持TRC链（波场链）USDT充值，每次充值金额最低为20 USDT</p>
+        <p>3：每次进行USDT充值（人工充值）必须先联系客服获取最新的收款钱包地址付款，否则充值订单不予审核。请知悉！</p>
+        <p>4：提现余额可通过平台直接划转到投资余额继续投资，并且可获得划转金额1%的奖励（奖励金额只计算整数部分，小数点后奖励金额不计算），划转到投资余额等同于充值，如需划转请移步到提现页面选择提现到投资余额即可。</p>
+      </section>
+      <div class="alert-bar"><span class="ms fill">error</span><span>注意：本凭证仅为充值未到账核查使用，请选择你的充值渠道提交充值凭证，客服会及时进行核查验证。</span></div>
+    </main>
   </div>
-  <div class="icons"><span class="ms">headset_mic</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAHVElEQVR42qWXW2wU1xnHf+fMzM6u92IbXxaD7FLbmIugEbESUAhYkYoAU/HUF6pKSRUq8YAaUKiQSIlaRSHKQ1RkKVKlvqQKxI2QSgmqyKUgN26KoE0rTEm529hgkfUaX3bt3bmePoy93rWNDe2RZjUrnfn+//N9//NdRDKxkydZCsXTLFH0u9DSF0EFMQOdfy51wK/L/Tq37QEkHGZzkv0xwheTiHToYPgftcdRKqCgxGO5iHk9oKZtKxBgtw6r7I9v4SfzKNNFlbmgzWPNEYicjshr6HdilP2+idD1SoEPgvlJ6POeeurFeib9dr79/hHnmUf4FQ5oi4TBUCjDQSUc7EoLtyVLuGupmmxJNdYe3No7Hwl9PnCFwmodVhM/uYnbmAXdf5JwziHjV+XJtQ+g90Xvuk0ZW78dN4UsJSFnu12hApf/9D+4LeNgzAJX8DR6VBEPd9U444d6Qm5zxlK+Kvk+0EDRye01oyrzs2t4TZkZYFUk7an3GqOGerOekAihlOLq5FUm1eTjmfig346TeG99Sr9VnhRaYK8QAqVAhT2ye2/gNWVLwIJY6bTF29hZuZMXYi9QF6ojJEKBuICcn6PX6uVy9jKd6U6u5a/h45f42m2cILfrfm3u7b/FkrEdWaRAJOM7USo4ZmbfdZVr74cyvwAukawtW8vR5Ud5Mf4icS1OREbQhFYADw6gcJVLXuVJO2nOjJyh42EHvXZv6bWbCJE4th7z7zVCKIEWM1cCkOr+tFbp3s/VUqsAbmCwq3IXHSs62BzfTIVWgSlNpJAl4ABCCDShYUqTcq2ctZG1bIpv4kb+Bg/sB1M5BTA8vCUWMmWG9MHoBTkd5Ohvmr/1anMl4O2V7RyrP8a6snWEZRghFr8KSikEgpiM0Wg2sim6ibiMFyU28NZkEVIcURJ0pYL45DelIOEyHbZ6s54jy46wKrIKXehPBBxozafP6uPj4Y85OXwSy7fYXr6drkwXQ85QsNfwcNaMYtwsD0SYOvVpnRyLFlQfJszLNS/TEmlBF3rBeLG7i0EBbGXzZeZLTg2f4sLYBbJelu0V23lt6WtU6BUc6j/EJ48+wVMeSI/8c0OE/rnklA5Q8cuNg+OHrxSMhQixrXwbCS0RZFjl0JXpYsAaYHflbqr16sLerJ/l9PBpPnr0ET0TPUx4Ezwff57DdYfZEN1AhV6B5Vu0xdvoHu8m7aZBgN80CZ72Qx3AbR5DRdyp1C9YEVlBtV6NFLJwBZvNZt4YeIOzI2d5t+FdDGHQOdxJZ7qTQXuQnJ9jZXglx79znC2JLVTpVYRkKNCTMGiNtlKulRcIYCiQoAtm/hTuvNBLVC6EoEavoS3exgfpD3jpm5cQQpDxMkx6kzSYDbyZfJPdS3azLLQMU5hzBFucM+bWAlVaB1JuCkc5KAJFCyEok2Xsrd3L2dGz3MzdBAFlooyDdQd5teZV6s16IjJS8FppEvRJOSls7LkEFCCyBngz7MadcfrtflZHVheEKYWkzqhjY3QjQ84Q7RXt7Kvdx7qydSS0xLzAhSqtHK7krpDxMvN7QLsXA0sDnKDxUHnOjZ6jNdpKlV6FEIEXYjLGW/VvsT+5nwazgSqjak645ruelm/RNdbFqDtaWtCmI2/cjwqR1wqntbHpTHXSnenGxS20Y1JI6kP1PBt7lqSRxBDGouAT/gTvf/s+X09+HdgRQYcUulRJvnHsB1JMhUAbDoM308YN+UMc6DvAV+NfoZQKMpwQSCGDUy+QFRXBfktZfDb6GSfSJ4LTF6qrJHSphvj55X+S04zCf16OGAkFm0RgZMAe4JU7r3Bu7Bwu7pPVfxXU+6yfpeNhB4f6D3E3f7ekqRVKoA/EEDktCIEAIn9NCjlmzLCcIjFoD/Lh0Iek7FTBEws9jnL4YuwL9tzawzsP3uGefQ8Pb8auLwmfWc7IxUsmEvRC3c9rRH/XQmb/N6iamYqoodFsNhOVUc6PnafzUSdVWhXry9bTYDZgChOF4srkFXome7icvcw9+x7j3ji2spndnYsRnfBflhKPrbUDAkWdvHm5RlhXK5W1+SEYM56wsXm9/3U+H/uctJtGExqGMEpugK1sbN/GUlZpI1KSEDSiJ5sw7iQCCYnitnyqVUvdPldt/LFyyPneSIFATMZwlYulrKceUGZaOknkDw3kftSXTG7ZkUIEzaksHmUEUNu8I+1M5lcaPZWFj7N+lrzK/3/gpxvwhrWttVtnwEu74gIJQe3RttvOd0eWmd3JIDf9D7jF4GUnGsnt6UtWnFrZPXs2mDsZFdUEP+7gbBhW4/uuo2rzhWZl0RlhWsC9UeK/XY3x7yVCWBpinhFNzjtVTnlCZkOYF2uFeigbE++tQ7sbC0iohR+jp5LyX23AWzORDP2rWsi8/tjRTCw6HU8PqIaPijial8x/6i2xv+80jeNX5YJxTQn0vjhGXwxfqWOhvvJfiEldCVcsOJg+GYEStyqUCGqo0n2QRdnNlUFF9cSC9WH2+i/iBUYltFQZpAAAAABJRU5ErkJggg==" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFXElEQVR42q2XSYwbVRCGv3rddtvdHnuSeLYkIjt7IpYEkNgiIaFEHFgvcOCAkDhwyYkTQog7EggO3AHBAYlFkVgEimBAKEIoJIEoZLKIhEwyIZ6xZ2zPtNv9ioPt8YzHdhZ40rMt6/Wrv6v++qtKRrJ7uZqlXNuSqzznXtGqtI1fKrE6eIzC/C7Q9MqzzhSk/oDyNwTDOaqLQLQ3IunqAV3yxgLhTWj5UbCDoAZwZeWF2tyxIjG4k5D+kUOpE9yFNo/L1QDQ9telWfzky1SijYJ61+BXAAtSU1JHIDiAmBKIrLzD9DIe3ow6r1Gp3Xgdxps3qwfzd8HMC+jcIzyvupJMTsbbttztCuEt6NxewealAfFajS/6V8AI6oMO8KS6FBNnObg0HKb95g14C7dyYG6PYPP/wXAXIHEeFnbxVuE5dqtte2IxBKqgSajslt12iP9/iRCvgUTIAZtrk9YsZfzcHtF4uJPd2tjXszqfEwh3QLQeVenQAZsToo0C3kqiCLA5O8YrO59hnb8G20+WFCaKk7x56BMmy5dBnGVeUBfKDyqlg6weyTC9CKB6r2ic6y55AuQ8n4fX3s6W3FhfVYxtTD6dxf/d63mZXQeDdzOphpSrLddsA9Ldn2n95YjBEXOFWOsVz6iB6Aa8xLlmCOwAaKL/vVPVIu8d/ZJ8OotVy1iwmsc338egFzBVKfLZmZ+ZXpjDiOF8uUAxrPTRX2Fhm1LZxzoXIBplgkT/kjBZmeadI18ggAPcMbSVh9beRjbpM1kt8O7h/ZwqngPjoqpEtg69PCFgxyB4gxcNQJxnqya7uF+bIi6CqiWyEYOpDJ6bItIYu6i6Ss1GjAZDDCR9IltvXCXSvZZKQwCkzipXWmog3dNHgBF/kFpcJ5/K8Xf5MmF9HtXRFS92rnQRPxWwNlhDLhFQjRc4Xy4Qab1nSXSXVbKOlUmkyaV8LldnqdmIYljBqsXpqPnS/LRYytE8ldo8F6WAn0gz5A9yuVqiZqOulDAKyEL31BsLVrF91SY8J4Eq/fO/9ZCCosRNL96Z30Q26fdsaVxUsVbeImQfmeUV8a/SBdYPDPHqrmc5WbrA9+ePcrI4CVpvRkoX92J1A7YPbWbvhp1kkwEf/PkdhXB2ufu1Ib/qMiPDmT1oCgovGbWjS4A2Cehg8ByXjdlR7hm5iR35TRTDMp6T4O7hrQSJNDPhHL9dOkUm6TMTljk+c45fpiaYqk4T2jq2U5JV8Y5C5iukQcIQnBLY4aWBbfyI1VKNI47P/M1E6QIfn/geg7JjaAtPb72fDQPDHCmc5qOJHzhTPI8aB6uWurVor5ApJE+AUwYXaTR96V+V+qig2S41vZlq1taJVHGAuo1xxOAaByOGyMYsxDVQ94rdrShIjc8lapZjAVLHEVP9H3uAPgjSP0HyDE8gYGj1aXXIfK3IzNW16EsJ2EnEfuVZZkGmed2UG3YbTWmzJ1ADs0+h4XZp0Fl61/hs0ufOoS1kEmmKYZlD/5ymGs2DMX0GC2XgU0gfRiRqCKDbyl/RRic7sB+xA6rRFunbz89G84xfONZMfW0wXaSvcX8cvOOI1Dt7whYIwCxA7iMkcUq7j0QibWKqJVbbTrNuAJYY939CTGW5jJpOJVsKwjusEF/HXLYsXErwLQTjiCmvHFBMNzltgch+hgx+qEhR6VczerAU5yIMvq+Hg3FE5rtPR9JzOFVoNY6ahNrNaPkBiEd78UIW0SVOQzCOTZ7FoaaISk8uuf0KS2uwlBp4RxHvmGI9iNbKZH2EMZtrg3EvKlLn7eQJ9pkaEDeJ3cd4fw/0IJNKi4idPUR7X4uW/QuuTGp4kq7XlwAAAABJRU5ErkJggg==" alt=""></div>
-  <div class="tips">
-    <p>温馨提示：</p>
-    <p>1：充值时间为09:00-22:00</p>
-    <p>2：平台仅支持TRC链（波场链）USDT充值，每次充值金额最低为20 USDT</p>
-    <p>3：每次进行USDT充值（人工充值）必须先联系客服获取最新的收款钱包地址付款，否则充值订单不予审核。请知悉！</p>
-    <p>4：提现余额可通过平台直接划转到投资余额继续投资，并且可获得划转金额1%的奖励（奖励金额只计算整数部分，小数点后奖励金额不计算），划转到投资余额等同于充值，如需划转请移步到提现页面选择提现到投资余额即可。</p>
-  </div>
-  <div class="warn"><span class="ms fill">error</span>注意：本凭证仅为充值未到账核查使用，请选择你的充值渠道提交充值凭证，客服会及时进行核查验证。</div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

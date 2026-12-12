@@ -1,80 +1,96 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>004 手机号注册页（创建账户初始禁用态）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 844px; }
-  .phone > .back-btn { position: absolute; left: 12px; top: 52px; width: 33px; height: 33px; z-index: 2; }
-  .hero { position: absolute; left: 0; top: 87px; width: 390px; height: 167px; }
-  .heading { position: absolute; left: 0; right: 0; top: 259px; margin: 0; text-align: center; font: 700 22px/28px var(--font-display); color: var(--text-primary); }
-  .seg-reg { position: absolute; left: 25px; top: 313px; width: 340px; height: 38px; display: flex;
-             background: var(--bg-page-secondary); border-radius: var(--radius-full); }
-  .seg-reg a { flex: 1; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-full);
-               font: 600 15px/1 var(--font-body); color: var(--text-secondary); border: 1px solid transparent; }
-  .seg-reg a.is-active { background: var(--surface); color: var(--primary); border-color: var(--border-control); box-shadow: var(--shadow-sm); }
-  .field { position: absolute; left: 24px; width: 341px; height: 57px; border-radius: var(--radius-full);
-           background: var(--surface); border: 1px solid var(--border-control); display: flex; align-items: center; padding: 0 16px 0 18px; gap: 10px; }
-  .field .lead { color: var(--primary); font-size: 22px; }
-  .field input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 400 15px/1 var(--font-body); color: var(--text-primary); }
-  .field input::placeholder { color: var(--text-muted); }
-  .field .tail { color: var(--text-muted); font-size: 20px; display: inline-flex; }
-  .field .suffix { display: flex; align-items: center; gap: 2px; font: 700 16px/1 var(--font-body); color: var(--text-primary); }
-  .field .suffix .ms { font-size: 16px; }
-  .f1 { top: 368px; } .f2 { top: 438px; } .f3 { top: 509px; } .f4 { top: 580px; }
-  .agree { position: absolute; left: 0; right: 0; top: 655px; display: flex; align-items: center; justify-content: center; gap: 6px;
-           font: 400 13px/24px var(--font-body); color: var(--text-secondary); }
-  .agree .check { width: 20px; height: 20px; cursor: pointer; }
-  .agree u { color: var(--text-primary); text-underline-offset: 3px; cursor: pointer; }
-  .submit { position: absolute; left: 24px; top: 696px; width: 341px; height: 49px; font: 500 15px/49px var(--font-body); text-align: center; }
-  .links { position: absolute; left: 0; right: 0; top: 763px; text-align: center; font: 400 13px/18px var(--font-body); }
-  .links .muted { color: var(--text-secondary); margin-right: 8px; }
-  .links a { color: var(--primary); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>004 手机号注册页（初始未填写/禁用态）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .auth-hero { padding-bottom: 22px; }
+    .auth-hero .nav-bar { padding: 0 24px; }
+    .auth-hero > * { position: relative; z-index: 1; }
+    .hero-art { position: relative; height: 148px; display: flex; align-items: center; justify-content: center; }
+    .hero-stage-halo { position: relative; width: 112px; height: 112px; border-radius: var(--radius-full); background: var(--surface-glass-12); border: 1px solid var(--on-primary-15); display: flex; align-items: center; justify-content: center; }
+    .hero-title { text-align: center; font: 700 22px/30px var(--font-display); color: var(--text-inverse); margin: 6px 24px 0; }
+    .form-area { padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 14px; }
+    .form-area .field-pill input { font-variant-numeric: tabular-nums; }
+    .agree-row { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+    .agree-row a { color: var(--color-primary); text-decoration: underline; }
+    .foot-center { text-align: center; font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+    .foot-center a { color: var(--color-primary); font-weight: 600; margin-left: 6px; }
+    .hero-float-orb { position: absolute; width: 34px; height: 34px; border-radius: var(--radius-full); background: var(--surface-glass-20); border: 1px solid var(--on-primary-25); color: var(--color-accent); display: inline-flex; align-items: center; justify-content: center; }
+    .hero-float-orb .ms { font-size: 18px; }
+    .hero-float-orb.o1 { left: 28px; top: 18px; }
+    .hero-float-orb.o2 { left: 82px; top: 82px; }
+    .hero-float-orb.o3 { left: 48px; top: 112px; }
+    .hero-float-orb.o4 { right: 28px; top: 16px; }
+    .hero-float-orb.o5 { right: 76px; top: 92px; }
+    .hero-float-orb.o6 { right: 30px; top: 108px; }
+    .hero-brand-mark .gem { width: 72px; height: 72px; border-radius: var(--radius-xl); border: 1.5px solid var(--color-accent); background: var(--surface-glass-20); color: var(--color-accent); }
+    .hero-brand-mark .gem .ms { font-size: 38px; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <a class="back-btn" href="frame_002.html" data-back="frame_002.html" aria-label="返回"><span class="ms">chevron_left</span></a>
-  <img class="img hero" src="../assets/f004_hero.png" alt="品牌 3D 插画">
+<body data-page-id="004" data-family="master_01">
+  <div class="phone-shell">
+    <header class="hero-navy auth-hero">
+    <div class="status-bar on-dark">
+      <span class="tabular">9:41</span>
+      <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+    </div>
+      <div class="nav-bar">
+        <div class="nav-left"><a class="back-btn glass" href="frame_002.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+      </div>
+      <div class="hero-art">
+        <span class="hero-float-orb glass o1"><span class="ms fill">support_agent</span></span>
+        <span class="hero-float-orb glass o2"><span class="ms">all_inclusive</span></span>
+        <span class="hero-float-orb glass o3"><span class="ms fill">forum</span></span>
+        <span class="hero-float-orb glass o4"><span class="ms">hub</span></span>
+        <span class="hero-float-orb glass o5"><span class="ms fill">smart_toy</span></span>
+        <span class="hero-float-orb glass o6"><span class="ms fill">shopping_bag</span></span>
+        <div class="hero-stage-halo">
+          <div class="brand-mark on-dark hero-brand-mark">
+            <span class="gem"><span class="ms fill">diamond</span></span>
+          </div>
+        </div>
+      </div>
+      <h1 class="hero-title">欢迎创建你的账户</h1>
+    </header>
 
-  <h1 class="heading">欢迎创建你的账户</h1>
+    <div class="form-area">
+      <div class="seg-tabs" data-tabs>
+        <a class="is-active" data-tab href="frame_004.html">手机号注册</a>
+        <a data-tab href="frame_005.html">邮箱账号注册</a>
+      </div>
+      <div class="field-pill" style="margin-top:2px">
+        <span class="ms text-brand">smartphone</span>
+        <input id="reg-id" type="tel" placeholder="请输入手机号">
+      </div>
+      <div class="field-pill">
+        <span class="ms text-brand">lock</span>
+        <input id="reg-pwd" type="password" placeholder="请输入密码">
+        <button type="button" data-toggle-password="reg-pwd" aria-label="切换密码显示"><span class="ms text-muted" style="font-size:18px">visibility_off</span></button>
+      </div>
+      <div class="field-pill">
+        <span class="ms text-brand">lock</span>
+        <input id="reg-pwd2" type="password" placeholder="请再次输入密码">
+        <button type="button" data-toggle-password="reg-pwd2" aria-label="切换密码显示"><span class="ms text-muted" style="font-size:18px">visibility_off</span></button>
+      </div>
+      <div class="field-pill">
+        <span class="ms text-brand">qr_code_scanner</span>
+        <input id="reg-invite" type="text" placeholder="输入邀请码">
+      </div>
+      <div class="agree-row">
+        <button type="button" class="check" data-toggle aria-label="同意协议"></button>
+        <span>阅读并同意 <a href="frame_042.html">用户服务协议</a> 和 <a href="frame_042.html">隐私政策</a></span>
+      </div>
+      <a class="btn-primary btn-block is-disabled" href="frame_037.html">创建账号</a>
+      <div class="foot-center">已有账户? <a href="frame_002.html">去登录</a></div>
+    </div>
 
-  <div class="seg-reg" data-tabs>
-    <a class="is-active" data-tab href="frame_004.html">手机号注册</a>
-    <a data-tab href="frame_005.html">邮箱账号注册</a>
+    <div style="margin-top:auto" class="home-indicator"></div>
   </div>
-
-  <label class="field f1">
-    <span class="ms lead">smartphone</span>
-    <input type="tel" placeholder="请输入手机号">
-  </label>
-  <label class="field f2">
-    <span class="ms lead">lock</span>
-    <input id="pwd1" type="password" placeholder="请输入密码">
-    <button type="button" class="tail" data-toggle-password="pwd1" aria-label="显示密码"><span class="ms">visibility_off</span></button>
-  </label>
-  <label class="field f3">
-    <span class="ms lead">lock</span>
-    <input id="pwd2" type="password" placeholder="请再次输入密码">
-    <button type="button" class="tail" data-toggle-password="pwd2" aria-label="显示密码"><span class="ms">visibility_off</span></button>
-  </label>
-  <label class="field f4">
-    <span class="ms lead">barcode_reader</span>
-    <input type="text" placeholder="输入邀请码">
-  </label>
-
-  <div class="agree">
-    <span class="check" data-toggle></span>阅读并同意 <u>用户服务协议</u> 和 <u>隐私政策</u>
-  </div>
-
-  <button type="button" class="btn-primary is-disabled submit">创建账号</button>
-
-  <div class="links"><span class="muted">已有账户?</span><a href="frame_002.html">去登录</a></div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

@@ -1,92 +1,222 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>098 充值记录列表页</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .head { position: relative; background: var(--bg-page-secondary); padding-bottom: 20px; }
-  .head .art { position: absolute; left: 59px; top: 8px; width: 296px; height: 121px; }
-  .head .statusbar, .head .navbar { position: relative; z-index: 1; }
-  .sum { position: relative; z-index: 1; margin: 12px 17px 0; height: 109px; padding: 14px 16px 0; border-radius: var(--radius-lg); }
-  .sum .l1 { font: 400 14px/20px var(--font-body); color: var(--on-primary-90); }
-  .sum .big { margin-top: 2px; font: 700 22px/28px var(--font-mono); color: var(--on-primary); }
-  .sum .l2 { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--on-primary-25); font: 400 12px/18px var(--font-body); color: var(--on-primary-90); }
-  .sum .l2 b { margin-left: 4px; font: 700 15px/18px var(--font-mono); color: var(--on-primary); }
-  .list { background: var(--bg-page); border-radius: var(--radius-lg) var(--radius-lg) 0 0; margin-top: -2px; padding: 22px 17px 20px; }
-  .filter { display: flex; align-items: center; height: 26px; }
-  .filter h2 { margin: 0; font: 600 16px/24px var(--font-display); color: var(--text-primary); }
-  .filter .all { margin-left: auto; font: 500 13px/18px var(--font-body); color: var(--text-secondary); }
-  .filter .all.is-active { color: var(--primary); font-weight: 600; }
-  .filter .date { margin-left: 16px; height: 26px; padding: 0 8px 0 10px; border: 1px solid var(--border-outline); border-radius: var(--radius-full); background: var(--surface);
-                  display: inline-flex; align-items: center; gap: 2px; font: 400 13px/18px var(--font-body); color: var(--text-secondary); }
-  .filter .date .ms { font-size: 16px; }
-  .rec { margin-top: 25px; padding: 14px 12px 10px; border-radius: var(--radius-lg); }
-  .rec + .rec { margin-top: 17px; }
-  .rec .top { display: flex; justify-content: space-between; }
-  .rec .top h3 { margin: 0; font: 500 16px/22px var(--font-body); color: var(--text-primary); }
-  .rec .top .num { text-align: right; font: 600 16px/22px var(--font-mono); color: var(--text-price-list); }
-  .rec .top .num small { display: block; font: 400 12px/18px var(--font-body); color: var(--text-muted); }
-  .rec .st { display: inline-block; margin-top: -14px; padding: 1px 5px; border-radius: var(--radius-sm); font: 500 12px/16px var(--font-body); }
-  .st.ok { background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success); }
-  .st.bad { background: color-mix(in srgb, var(--error) 12%, transparent); color: var(--error); }
-  .rec .rows { margin-top: 12px; }
-  .rec.sep .rows { margin-top: 20px; border-top: 1px solid var(--divider-soft); padding-top: 12px; }
-  .rec .r { display: flex; justify-content: space-between; gap: 30px; padding: 7px 0 8px; border-bottom: 1px solid var(--divider-soft); font: 400 13px/16px var(--font-body); }
-  .rec .r:last-child { border-bottom: 0; }
-  .rec .r span:first-child { color: var(--text-secondary); flex: none; }
-  .rec .r span:last-child { color: var(--text-primary); text-align: right; word-break: break-all; font-weight: 500; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>098 充值记录</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .rc-hero { padding: 0 16px 20px; }
+    .rc-hero .status-bar { padding-left: 10px; padding-right: 6px; }
+    .rc-hero .nav-bar { padding: 0; }
+    .rc-hero .nav-title { font: 600 16px/24px var(--font-display); }
+    .rc-hero .btn-accent { height: 30px; padding: 0 12px; font-size: 12px; }
+    .glass-box {
+      margin-top: 10px; padding: 14px; border-radius: var(--radius-lg);
+      background: var(--surface-glass-12); border: 1px solid var(--on-primary-25);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .glass-box .it { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .glass-box .it > div { min-width: 0; }
+    .glass-box .lb { font-size: 12px; line-height: 16px; color: var(--on-primary-80); }
+    .glass-box .nm { font: 700 16px/22px var(--font-display); font-variant-numeric: tabular-nums; }
+    .rc-body { padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+    .modal-bg-clip { display: block; max-height: 100vh; overflow: hidden; }
+    .sec-title { margin: 0 0 8px; font: 500 14px/21px var(--font-body); color: var(--text-primary); }
+    .conv { padding: 16px; border-radius: var(--radius-lg); }
+    .conv-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
+    .conv-head b { font: 600 16px/24px var(--font-display); }
+    .conv-head span { font-size: 12px; font-weight: 500; color: var(--color-primary); }
+    .conv-rows { position: relative; display: flex; flex-direction: column; gap: 8px; }
+    .conv-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      height: 46px; padding: 0 12px 0 14px; border-radius: var(--radius-md);
+      background: var(--bg-secondary); border: 1px solid var(--border-base);
+    }
+    .conv-row input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+      font: 500 15px/22px var(--font-mono); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px;
+      border-radius: var(--radius-full); background: var(--surface-card); border: 1px solid var(--border-outline);
+      font: 600 12px/16px var(--font-body); color: var(--text-primary); }
+    .chip i { width: 20px; height: 20px; border-radius: var(--radius-full); font-style: normal;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+    .chip i.usdt { background: var(--color-success); color: var(--on-success); }
+    .chip i.cny { background: var(--color-error); color: var(--on-error); }
+    .swap-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 28px; height: 28px; border-radius: var(--radius-full); background: var(--color-primary);
+      color: var(--text-inverse); display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-sm); z-index: 2; border: 2px solid var(--surface-card); }
+    .swap-btn .ms { font-size: 16px; }
+    .ch-select { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; min-height: 52px; border-color: var(--color-primary); border-radius: var(--radius-lg); }
+    .ch-select .l { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14px; }
+    .ch-select .ph { color: var(--text-primary); font-weight: 500; }
+    .icon-box.sm.round { border-radius: var(--radius-full); }
+    .icon-box .glyph { font: 700 15px/1 var(--font-display); }
+    .guide-txt { margin: 0; font-size: 12px; line-height: 19px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .guide-txt.dark { color: var(--text-primary); }
+    .amt-card { padding: 14px 16px 12px; border-radius: var(--radius-lg); }
+    .amt-top { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; border-bottom: 1px dashed var(--border-base); }
+    .amt-top input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+      font: 500 17px/24px var(--font-body); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .amt-top input.bold { font: 700 22px/28px var(--font-display); font-variant-numeric: tabular-nums; }
+    .amt-top input::placeholder { color: var(--text-muted); }
+    .amt-top .unit { font-size: 14px; font-weight: 600; color: var(--text-primary); flex-shrink: 0; }
+    .amt-bot { padding-top: 10px; display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; gap: 8px; }
+    .amt-bot .r { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .fld { display: flex; flex-direction: column; gap: 8px; }
+    .fld-label { display: flex; align-items: center; justify-content: space-between; font-size: 12px;
+      font-weight: 500; color: var(--text-primary); padding: 0 6px; }
+    .fld-label .lnk { color: var(--color-primary); text-decoration: underline; font-weight: 500; }
+    .fld-label .lnk.plain { text-decoration: none; }
+    .pill-input { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      min-height: 48px; padding: 0 16px; border-radius: var(--radius-full);
+      background: var(--surface-tinted); border: 1px solid var(--border-outline);
+      color: var(--on-surface-tinted); font-size: 14px; font-weight: 500; }
+    .pill-input input, .pill-input textarea { flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+      font: 500 14px/20px var(--font-body); color: var(--on-surface-tinted); resize: none; }
+    .pill-input input::placeholder, .pill-input textarea::placeholder { color: var(--text-muted); }
+    .pill-input .ph { color: var(--text-secondary); font-weight: 400; }
+    .pill-input.multi { border-radius: var(--radius-lg); padding: 12px 16px; align-items: flex-start; }
+    .pill-input.multi textarea { word-break: break-all; font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums; }
+    .help-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      padding: 0 6px; font-size: 12px; color: var(--text-secondary); }
+    .help-row a { color: var(--color-primary); text-decoration: underline; }
+    .up-box { position: relative; width: 80px; height: 80px; border-radius: var(--radius-md);
+      background: var(--surface-tinted); border: 1px solid var(--border-outline);
+      display: inline-flex; align-items: center; justify-content: center; color: var(--color-primary); overflow: hidden; }
+    .up-box .ms { font-size: 28px; }
+    .up-box img { width: 100%; height: 100%; object-fit: cover; }
+    .up-x { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: var(--radius-full);
+      background: var(--text-primary); color: var(--text-inverse); display: inline-flex; align-items: center; justify-content: center; }
+    .up-x .ms { font-size: 14px; }
+    .notice { padding: 14px 16px; font-size: 13px; line-height: 20px; color: var(--text-secondary);
+      border-radius: var(--radius-lg); font-variant-numeric: tabular-nums; }
+    .notice .nt { color: var(--text-primary); font-weight: 600; margin-bottom: 6px; }
+    .notice p { margin: 0 0 6px; }
+    .notice p:last-child { margin-bottom: 0; }
+    .qr-box { align-self: center; width: 172px; height: 172px; padding: 10px; border-radius: var(--radius-md); overflow: hidden;
+      background: var(--surface-card); border: 1px solid var(--border-card); box-shadow: var(--shadow-sm); }
+    .qr-box img { width: 100%; height: 100%; }
+    .net-card { padding: 14px 16px; border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 12px; }
+    .net-sec { display: flex; flex-direction: column; gap: 8px; }
+    .net-sec.sep { gap: 6px; border-top: 1px dashed var(--border-base); padding-top: 12px; }
+    .net-row { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+    .net-tag { padding: 1px 6px; border-radius: var(--radius-xs); background: var(--color-error); color: var(--on-error);
+      font: 700 10px/16px var(--font-body); }
+    .addr-txt { font: 500 14px/20px var(--font-mono); color: var(--text-primary); word-break: break-all; font-variant-numeric: tabular-nums; }
+    .lab-sm { font-size: 12px; color: var(--text-secondary); }
+    .sheet-head { position: relative; text-align: center; font: 600 16px/24px var(--font-display); padding: 2px 0 14px; }
+    .sheet-head .x { position: absolute; right: 0; top: 0; width: 28px; height: 28px; display: inline-flex;
+      align-items: center; justify-content: center; color: var(--text-secondary); }
+    .sheet-list { display: flex; flex-direction: column; gap: 10px; }
+    .sheet-item { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; min-height: 54px; border-radius: var(--radius-md);
+      background: var(--surface-tinted); border: 1px solid var(--border-base);
+      font-size: 14px; font-weight: 500; color: var(--text-primary); }
+    .sheet-item .l { display: flex; align-items: center; gap: 12px; }
+    .sheet-item .icon-box:not(.info):not(.success):not(.gold):not(.error) {
+      background: var(--surface-card); border: 1px solid var(--border-card);
+    }
+    .sheet-item .ms.chev { color: var(--text-secondary); }
+    .payer-list { display: flex; flex-direction: column; }
+    .payer-row { padding: 13px 8px; font-size: 14px; color: var(--text-primary); border-bottom: 1px dashed var(--border-base); }
+    .payer-row:last-child { border-bottom: 0; }
+    .empty-st { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      min-height: 320px; padding: 36px 0 28px; font-size: 14px; color: var(--text-primary); font-weight: 500; }
+    .empty-stage { position: relative; width: 88px; height: 88px; border-radius: var(--radius-full);
+      background: var(--surface-tinted); border: 1px solid var(--border-card);
+      display: flex; align-items: center; justify-content: center; }
+    .empty-stage::before { content: ""; position: absolute; inset: 6px; border-radius: var(--radius-full);
+      border: 1px dashed var(--border-control); pointer-events: none; }
+    .empty-stage-core { width: 52px; height: 52px; border-radius: var(--radius-md);
+      background: var(--surface-card); border: 1px solid var(--border-card); box-shadow: var(--shadow-sm);
+      display: flex; align-items: center; justify-content: center; color: var(--color-primary); position: relative; z-index: 1; }
+    .empty-stage-core .ms { font-size: 28px; }
+    .empty-stage-spark { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: var(--radius-full);
+      background: var(--surface-gold-soft); border: 1px solid var(--border-base); color: var(--text-on-gold-soft);
+      display: flex; align-items: center; justify-content: center; z-index: 2; }
+    .empty-stage-spark .ms { font-size: 13px; }
+    .empty-stage-dot { position: absolute; left: 8px; bottom: 10px; width: 8px; height: 8px;
+      border-radius: var(--radius-full); background: var(--color-accent); z-index: 2; }
+    .rec-sum { margin-top: 10px; padding: 16px; border-radius: var(--radius-lg);
+      background: var(--surface-glass-12); border: 1px solid var(--on-primary-25); }
+    .rec-sum .lb { font-size: 13px; color: var(--on-primary-80); }
+    .rec-sum .big { font: 700 26px/34px var(--font-display); font-variant-numeric: tabular-nums; margin: 2px 0 10px; }
+    .rec-sum .sub { padding-top: 10px; border-top: 1px solid var(--on-primary-15); font-size: 12px;
+      color: var(--on-primary-80); display: flex; align-items: baseline; gap: 6px; }
+    .rec-sum .sub b { font: 700 15px/20px var(--font-display); color: var(--text-inverse); font-variant-numeric: tabular-nums; }
+    .rec-filter { display: flex; align-items: center; justify-content: space-between; }
+    .rec-filter h2 { margin: 0; font: 600 16px/24px var(--font-display); }
+    .rec-filter .r { display: flex; align-items: center; gap: 10px; }
+    .rec-filter .on { font-size: 12px; font-weight: 600; color: var(--color-primary); }
+    .rec-card { padding: 14px 16px; border-radius: var(--radius-lg); }
+    .rec-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      padding-bottom: 10px; border-bottom: 1px dashed var(--border-base); }
+    .rec-top .tt { font: 600 16px/24px var(--font-display); }
+    .rec-top .amt { text-align: right; }
+    .rec-top .amt b { display: block; font: 700 17px/24px var(--font-display); color: var(--text-gold-on-white); font-variant-numeric: tabular-nums; }
+    .rec-top .amt span { font-size: 12px; color: var(--text-secondary); }
+    .kv-row.wrap { align-items: flex-start; }
+    .kv-row.wrap .k { flex-shrink: 0; }
+    .kv-row.wrap .v { max-width: 226px; text-align: right; line-height: 20px; word-break: break-all; font-weight: 500; }
+    .kv-row .v.mono { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .board-dash { padding: 12px; border: 1px dashed var(--color-primary); border-radius: var(--radius-md);
+      display: inline-flex; gap: 12px; align-self: flex-start; }
+    .alert-bar { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: var(--radius-md);
+      background: var(--surface-card); border: 1px solid var(--border-card); font-size: 12px; line-height: 18px; color: var(--text-primary); }
+    .alert-bar .ms { color: var(--color-error); font-size: 22px; flex-shrink: 0; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="head">
-    <img class="art" src="../assets/f098_hero.png" alt="">
-    <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <div class="navbar">
-      <div class="left"><a class="back-btn" href="frame_085.html" data-back="frame_085.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-      <div class="title">充值记录</div>
-    </div>
-    <div class="card-hero sum">
-      <div class="l1">累计成功充值(USDT)</div>
-      <div class="big">884,573.08</div>
-      <div class="l2">充值失败金额(USDT)<b>325434</b></div>
-    </div>
-  </div>
-
-  <div class="list">
-    <div class="filter" data-tabs>
-      <h2>充值明细</h2>
-      <a class="all is-active" data-tab href="frame_098.html">全部</a>
-      <button type="button" class="date">按日期筛选<span class="ms">expand_more</span></button>
-    </div>
-
-    <div class="card rec">
-      <div class="top"><h3>在线客服充值</h3><div class="num">+888<small>实际到账金额</small></div></div>
-      <span class="st ok">成功</span>
-      <div class="rows">
-        <div class="r"><span>充值金额</span><span>129 USDT</span></div>
-        <div class="r"><span>手续费</span><span>129 USDT</span></div>
-        <div class="r"><span>充值时间</span><span>2024-7-30 12:34</span></div>
-        <div class="r"><span>订单编号</span><span>TH388919999999000000</span></div>
+<body data-page-id="098" data-family="master_06">
+  <div class="phone-shell">
+    <header class="hero-navy rc-hero">
+      <div class="status-bar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+      <div class="nav-bar on-dark">
+        <div class="nav-left"><a class="back-btn glass" href="frame_085.html" data-back="frame_085.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+        <div class="nav-title">充值记录</div>
       </div>
-    </div>
-
-    <div class="card rec sep">
-      <div class="top"><h3>USDT地址自动充值</h3><div class="num">+0<small>实际到账金额</small></div></div>
-      <span class="st bad">失败</span>
-      <div class="rows">
-        <div class="r"><span>充值金额</span><span>129 USDT</span></div>
-        <div class="r"><span>手续费</span><span>129 USDT</span></div>
-        <div class="r"><span>充值时间</span><span>2024-7-30 12:34</span></div>
-        <div class="r"><span>订单编号</span><span>TH388919999999000000</span></div>
-        <div class="r"><span>取消原因</span><span>金凤凰24234金凤凰24234金凤凰24234金凤凰24234金凤凰24234金凤凰24234金凤凰24234金凤凰凰24234金凤凰凰24234金凤凰</span></div>
+      <div class="rec-sum">
+        <div class="lb">累计成功充值(USDT)</div>
+        <div class="big tabular">884,573.08</div>
+        <div class="sub"><span>充值失败金额(USDT)</span><b class="tabular">325434</b></div>
       </div>
-    </div>
+    </header>
+    <main class="rc-body">
+      <div class="rec-filter">
+        <h2>充值明细</h2>
+        <div class="r">
+          <span class="on">全部</span>
+          <button type="button" class="btn-outline" style="height:30px;padding:0 12px;font-size:12px;font-weight:500">按日期筛选 <span class="ms" style="font-size:16px">expand_more</span></button>
+        </div>
+      </div>
+      <section class="card rec-card">
+        <div class="rec-top">
+          <div><div class="tt">在线客服充值</div><span class="badge badge-success badge-pill" style="margin-top:4px">成功</span></div>
+          <div class="amt"><b class="tabular">+888</b><span>实际到账金额</span></div>
+        </div>
+        <div class="kv-row"><span class="k">充值金额</span><span class="v">129 USDT</span></div>
+        <div class="kv-row"><span class="k">手续费</span><span class="v">129 USDT</span></div>
+        <div class="kv-row"><span class="k">充值时间</span><span class="v">2024-7-30 12:34</span></div>
+        <div class="kv-row"><span class="k">订单编号</span><span class="v mono">TH388919999999000000</span></div>
+      </section>
+      <section class="card rec-card">
+        <div class="rec-top">
+          <div><div class="tt">USDT地址自动充值</div><span class="badge badge-error badge-pill" style="margin-top:4px">失败</span></div>
+          <div class="amt"><b class="tabular">+0</b><span>实际到账金额</span></div>
+        </div>
+        <div class="kv-row"><span class="k">充值金额</span><span class="v">129 USDT</span></div>
+        <div class="kv-row"><span class="k">手续费</span><span class="v">129 USDT</span></div>
+        <div class="kv-row"><span class="k">充值时间</span><span class="v">2024-7-30 12:34</span></div>
+        <div class="kv-row"><span class="k">订单编号</span><span class="v mono">TH388919999999000000</span></div>
+        <div class="kv-row wrap"><span class="k">取消原因</span><span class="v">金凤凰24234金凤凰24234金凤凰24234金凤凰24234金凤凰24234金凤凰24234金凤凰24234金凤凰凰24234金凤凰凰24234金凤凰</span></div>
+      </section>
+    </main>
   </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

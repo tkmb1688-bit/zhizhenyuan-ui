@@ -1,115 +1,292 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>063 投资中心 - 项目列表页（待开放态）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 853px; min-height: 0; }
-  .scroll { position: absolute; inset: 0 0 88px 0; overflow-y: auto; scrollbar-width: none; }
-  .scroll::-webkit-scrollbar { display: none; }
-  .statusbar { height: 42px; }
-  .banner { display: block; width: 390px; height: 175px; object-fit: cover; }
-  .search { position: relative; margin: 0 16px; height: 42px; }
-  .search input { width: 100%; height: 42px; padding: 0 60px 0 13px; font: 400 14px/1 var(--font-body); border-radius: var(--radius-full); }
-  .search .go { position: absolute; right: 2px; top: 3px; width: 52px; height: 36px; border-radius: var(--radius-full); background: var(--surface-tinted); color: var(--primary); display: flex; align-items: center; justify-content: center; }
-  .search .go .ms { font-size: 22px; }
-  .cats { display: flex; height: 50px; }
-  .cats a { flex: 1; text-align: center; padding-top: 14px; font: 500 16px/22px var(--font-body); color: var(--text-muted); position: relative; }
-  .cats a.is-active { color: var(--text-primary); font-weight: 700; }
-  .cats a.is-active::after { content: ""; position: absolute; left: 50%; top: 40px; width: 20px; height: 3px; margin-left: -10px; border-radius: var(--radius-full); background: var(--primary); }
-  .panel { background: var(--bg-page-secondary); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 16px 0 24px; }
-  .chips { display: flex; gap: 8px; padding-left: 16px; white-space: nowrap; overflow: hidden; }
-  .chips button { flex: none; width: 69px; height: 30px; border-radius: var(--radius-full); border: 1px solid var(--border-control); background: var(--surface); color: var(--text-secondary); font: 500 14px/28px var(--font-body); }
-  .chips button.is-active { background: var(--surface-tinted); border-color: var(--primary); color: var(--primary); font-weight: 700; }
-  .list { padding: 17px 17px 0 18px; }
-  .pcard { position: relative; display: block; height: 284px; border-radius: var(--radius-md); background: var(--gradient-primary-card); color: var(--on-primary); margin-bottom: 12px; box-shadow: var(--shadow-card); }
-  .pcard .top { position: absolute; left: 3px; right: 3px; top: 3px; height: 111px; background: var(--surface); border-radius: var(--radius-md); border: 1px solid var(--border-card); }
-  .pcard .cover { position: absolute; left: 9px; top: 9px; width: 124px; height: 70px; border-radius: var(--radius); overflow: hidden; }
-  .pcard .badge { position: absolute; left: 3px; top: 3px; padding: 0 5px; height: 19px; font: 500 12px/19px var(--font-body); border-radius: var(--radius-sm); background: var(--text-secondary); color: var(--on-primary); }
-  .pcard .name { position: absolute; left: 141px; right: 8px; top: 12px; font: 700 16px/22px var(--font-display); color: var(--text-primary); white-space: nowrap; overflow: hidden; }
-  .pcard .line { position: absolute; left: 141px; font: 400 12px/16px var(--font-body); color: var(--text-secondary); white-space: nowrap; }
-  .pcard .l1 { top: 41px; } .pcard .l2 { top: 60px; }
-  .pcard .bar { position: absolute; left: 9px; width: 294px; top: 89px; height: 6px; border-radius: var(--radius-full); background: var(--bg-page-secondary); }
-  .pcard .bar i { display: block; width: 50px; height: 6px; border-radius: var(--radius-full); background: var(--primary); }
-  .pcard .pct { position: absolute; right: 8px; top: 84px; font: 500 13px/16px var(--font-body); color: var(--primary); }
-  .pcard .m { position: absolute; top: 128px; }
-  .pcard .m b { display: block; font: 700 17px/22px var(--font-display); color: var(--on-primary); }
-  .pcard .m span { display: block; margin-top: 2px; font: 400 12px/16px var(--font-body); color: var(--on-primary-80); }
-  .pcard .m1 { left: 14px; } .pcard .m2 { left: 125px; } .pcard .m3 { right: 13px; text-align: right; }
-  .pcard .cd { position: absolute; left: 14px; right: 14px; top: 184px; height: 36px; padding: 0 10px; border-radius: var(--radius); background: var(--text-primary); display: flex; align-items: center; justify-content: space-between; font: 500 12px/1 var(--font-body); color: var(--on-primary); }
-  .pcard .cd .vals { display: flex; align-items: center; gap: 4px; font: 700 13px/1 var(--font-mono); }
-  .pcard .cd .box { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 4px; border-radius: var(--radius-sm); background: var(--surface-tinted); color: var(--primary); }
-  .pcard .go { position: absolute; left: 14px; right: 14px; top: 230px; height: 40px; font: 600 16px/38px var(--font-body); text-align: center; }
-  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 88px; display: flex; padding-top: 7px; }
-  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font: 400 12px/18px var(--font-body); color: var(--text-muted); }
-  .tabbar a .ms { font-size: 25px; }
-  .tabbar a img { width: 25px; height: 25px; }
-  .tabbar a.is-active { color: var(--primary); font-weight: 700; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>063 投资中心-项目列表页（待开放态）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .inv-hero { padding: 0 16px 14px; }
+    .hero-plaque {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin: 6px auto 12px; padding: 8px 20px; width: fit-content;
+      border-radius: var(--radius-full);
+      background: var(--surface-glass-15);
+      border: 1px solid var(--on-primary-25);
+    }
+    .hero-plaque .ms { font-size: 20px; color: var(--accent); }
+    .hero-plaque .sep { width: 1px; height: 14px; background: var(--on-primary-25); }
+    .hero-plaque h1 { margin: 0; font: 700 18px/22px var(--font-display); color: var(--on-primary); letter-spacing: 0.5px; }
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      padding: 12px 16px; margin-bottom: 12px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-glass-12);
+      border: 1px solid var(--on-primary-15);
+    }
+    .hero-visual-side { display: flex; align-items: center; gap: 8px; }
+    .hero-visual-center {
+      width: 52px; height: 52px; border-radius: var(--radius-lg);
+      background: var(--surface-glass-20); border: 1px solid var(--on-primary-25);
+      color: var(--accent); display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-visual-center .ms { font-size: 28px; }
+    .hero-search {
+      display: flex; align-items: center; gap: 8px;
+      height: 42px; padding: 4px 5px 4px 16px;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      border: 1px solid var(--border-outline);
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-search input {
+      flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+      font-size: 14px; color: var(--text-primary);
+    }
+    .hero-search input::placeholder { color: var(--text-muted); }
+    .hero-search-btn {
+      width: 34px; height: 34px; border-radius: var(--radius-full);
+      background: var(--gradient-primary); color: var(--on-primary);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .hero-search-btn .ms { font-size: 18px; }
+    .primary-tabs {
+      display: flex; align-items: center; justify-content: space-around;
+      margin-top: 12px; padding: 0 8px;
+    }
+    .primary-tabs a {
+      position: relative; padding: 6px 14px 10px;
+      font: 500 15px/20px var(--font-display); color: var(--on-primary-70);
+    }
+    .primary-tabs .is-active { color: var(--on-primary); font-weight: 700; }
+    .primary-tabs .is-active::after {
+      content: ""; position: absolute; left: 50%; bottom: 0;
+      width: 22px; height: 3px; transform: translateX(-50%);
+      border-radius: var(--radius-full); background: var(--accent);
+    }
+    .sub-filter-bar { padding: 12px 16px 4px; }
+    .sub-filter-bar .pill-tabs { gap: 6px; }
+    .sub-filter-bar .pill-tabs > * { padding: 0 11px; }
+    .proj-list { padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .proj-card { overflow: hidden; }
+    .proj-top { display: flex; gap: 12px; padding: 14px 14px 10px; }
+    .proj-thumb {
+      width: 112px; height: 78px; border-radius: var(--radius-md);
+      overflow: hidden; position: relative; flex-shrink: 0;
+      background: var(--surface-tinted); border: 1px solid var(--border);
+    }
+    .proj-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .proj-status-wait {
+      position: absolute; top: 6px; left: 6px;
+      padding: 2px 6px; border-radius: var(--radius-xs);
+      background: var(--surface-tinted); color: var(--color-primary);
+      border: 1px solid var(--color-primary);
+      box-shadow: var(--shadow-xs);
+      font: 600 10px/14px var(--font-body);
+    }
+    .proj-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .proj-title {
+      font: 700 15px/20px var(--font-display); color: var(--text-primary);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .proj-meta-line { font-size: 11.5px; line-height: 17px; color: var(--text-secondary); }
+    .proj-progress-row { display: flex; align-items: center; gap: 10px; padding: 0 14px 12px; }
+    .proj-bar-track {
+      flex: 1; height: 6px; border-radius: var(--radius-full);
+      background: var(--bg-page-secondary); overflow: hidden;
+    }
+    .proj-bar-fill { height: 100%; width: 20%; border-radius: var(--radius-full); background: var(--gradient-primary); }
+    .proj-pct { font: 600 12px/16px var(--font-mono); color: var(--primary); }
+    .proj-bottom {
+      background: var(--surface-tinted);
+      border-top: 1px solid var(--border);
+      padding: 12px 14px 14px;
+    }
+    .proj-metrics {
+      display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 6px;
+      margin-bottom: 12px;
+    }
+    .metric-val { font: 700 16px/22px var(--font-display); color: var(--primary); }
+    .metric-val.highlight { color: var(--text-gold-on-white); }
+    .metric-lbl { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+    .metric-col.center { text-align: center; }
+    .metric-col.right { text-align: right; }
+    .countdown-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; margin-bottom: 10px;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .countdown-label { font: 600 12px/16px var(--font-body); color: var(--on-primary-90); }
+    .countdown-boxes { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; }
+    .cd-num {
+      min-width: 24px; height: 24px; padding: 0 4px;
+      border-radius: var(--radius-xs);
+      background: var(--color-accent); color: var(--on-accent);
+      display: inline-flex; align-items: center; justify-content: center;
+      font: 700 13px/1 var(--font-mono);
+    }
+    .proj-cta-outline { height: 40px; font-size: 14px; border-color: var(--primary); }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="scroll">
-    <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <img class="banner" src="../assets/f063_banner.png" alt="投资中心">
-    <div class="search">
-      <input class="input" type="text" placeholder="搜索投资">
-      <a class="go" href="frame_017.html" aria-label="搜索"><span class="ms">search</span></a>
-    </div>
-    <nav class="cats">
-      <a class="is-active" href="frame_056.html">项目</a>
-      <a href="frame_065.html">拼团</a>
-      <a href="frame_124.html">股权</a>
-    </nav>
-    <div class="panel">
-      <div class="chips" data-tabs>
+<body data-page-id="063" data-family="master_04">
+  <div class="phone-shell has-tabbar">
+    <header class="hero-navy inv-hero">
+      <div class="status-bar on-dark" style="padding-left:6px;padding-right:4px">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+
+      <div class="hero-plaque">
+        <span class="ms fill">trending_up</span>
+        <span class="sep"></span>
+        <h1>投资中心</h1>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-visual-side">
+          <span class="icon-box sm glass"><span class="ms">monitoring</span></span>
+          <span class="icon-box sm glass"><span class="ms fill">monetization_on</span></span>
+        </div>
+        <span class="hero-visual-center"><span class="ms fill">account_balance</span></span>
+        <div class="hero-visual-side">
+          <span class="icon-box sm glass"><span class="ms">donut_large</span></span>
+          <span class="icon-box sm glass"><span class="ms">bar_chart</span></span>
+        </div>
+      </div>
+
+      <div class="hero-search">
+        <input type="text" placeholder="搜索投资" aria-label="搜索投资">
+        <a class="hero-search-btn" href="frame_017.html" aria-label="搜索">
+          <span class="ms">search</span>
+        </a>
+      </div>
+
+      <nav class="primary-tabs" aria-label="一级分类">
+        <a class="is-active" href="frame_063.html">项目</a>
+        <a href="frame_065.html">拼团</a>
+        <a href="frame_124.html">股权</a>
+      </nav>
+    </header>
+
+    <div class="sub-filter-bar">
+      <div class="pill-tabs" data-tabs>
         <button type="button" data-tab class="is-active">新手区</button>
         <button type="button" data-tab>稳健区</button>
         <button type="button" data-tab>会员区</button>
         <button type="button" data-tab>活动区</button>
         <button type="button" data-tab>精选区</button>
       </div>
-      <div class="list">
-        <div class="pcard" data-href="frame_064.html">
-          <div class="top"></div>
-          <div class="cover"><img class="img-cover" src="../assets/f063_cover.png" alt="项目封面"><span class="badge">待开放</span></div>
-          <div class="name">高性能硅基MEMS传感器...</div>
-          <div class="line l1">分红模式：按天付收益，到期返本</div>
-          <div class="line l2">开放时间：2025.12.12 23:00:00</div>
-          <div class="bar"><i></i></div><div class="pct">50%</div>
-          <div class="m m1"><b>2.88%</b><span>项目收益</span></div>
-          <div class="m m2"><b>120天</b><span>投资周期</span></div>
-          <div class="m m3"><b>1000-50000</b><span>限投金额(USDT)</span></div>
-          <div class="cd"><span>开放倒计时</span><span class="vals"><span class="box">01</span><span>天</span><span class="box">01</span><span>:</span><span class="box">02</span><span>:</span><span class="box">03</span></span></div>
-          <a class="btn-outline go" href="frame_064.html">查看详情</a>
-        </div>
-        <div class="pcard" data-href="frame_064.html">
-          <div class="top"></div>
-          <div class="cover"><img class="img-cover" src="../assets/f063_cover.png" alt="项目封面"><span class="badge">待开放</span></div>
-          <div class="name">高性能硅基MEMS传感器...</div>
-          <div class="line l1">分红模式：按天付收益，到期返本</div>
-          <div class="line l2">开放时间：2025.12.12 23:00:00</div>
-          <div class="bar"><i></i></div><div class="pct">50%</div>
-          <div class="m m1"><b>2.88%</b><span>项目收益</span></div>
-          <div class="m m2"><b>120天</b><span>投资周期</span></div>
-          <div class="m m3"><b>1000-50000</b><span>限投金额(USDT)</span></div>
-          <div class="cd"><span>开放倒计时</span><span class="vals"><span class="box">01</span><span>天</span><span class="box">01</span><span>:</span><span class="box">02</span><span>:</span><span class="box">03</span></span></div>
-          <a class="btn-outline go" href="frame_064.html">查看详情</a>
-        </div>
-      </div>
     </div>
+
+    <main class="proj-list">
+      <!-- 待开放卡片 1 -->
+      <article class="card card-lg proj-card">
+        <a class="proj-top" href="frame_064.html">
+          <div class="proj-thumb">
+            <img src="../assets/crops/stitch_investment_detail.png" alt="高性能硅基MEMS传感器">
+            <span class="proj-status-wait">待开放</span>
+          </div>
+          <div class="proj-info">
+            <div class="proj-title">高性能硅基MEMS传感器...</div>
+            <div class="proj-meta-line">分红模式：按天付收益，到期返本</div>
+            <div class="proj-meta-line tabular">开放时间：2025.12.12 23:00:00</div>
+          </div>
+        </a>
+        <div class="proj-progress-row">
+          <div class="proj-bar-track"><div class="proj-bar-fill"></div></div>
+          <span class="proj-pct tabular">50%</span>
+        </div>
+        <div class="proj-bottom">
+          <div class="proj-metrics">
+            <div class="metric-col">
+              <div class="metric-val highlight tabular">2.88%</div>
+              <div class="metric-lbl">项目收益</div>
+            </div>
+            <div class="metric-col center">
+              <div class="metric-val tabular">120天</div>
+              <div class="metric-lbl">投资周期</div>
+            </div>
+            <div class="metric-col right">
+              <div class="metric-val tabular">1000-50000</div>
+              <div class="metric-lbl">限投金额(USDT)</div>
+            </div>
+          </div>
+
+          <div class="countdown-strip">
+            <span class="countdown-label">开放倒计时</span>
+            <div class="countdown-boxes tabular">
+              <span class="cd-num">01</span><span>天</span>
+              <span class="cd-num">01</span><span>:</span>
+              <span class="cd-num">02</span><span>:</span>
+              <span class="cd-num">03</span>
+            </div>
+          </div>
+
+          <a class="btn-outline btn-block proj-cta-outline" href="frame_064.html">查看详情</a>
+        </div>
+      </article>
+
+      <!-- 待开放卡片 2（延展原图底部露出的第二张待开放项目） -->
+      <article class="card card-lg proj-card">
+        <a class="proj-top" href="frame_064.html">
+          <div class="proj-thumb">
+            <img src="../assets/crops/stitch_investment_detail.png" alt="高性能硅基MEMS传感器">
+            <span class="proj-status-wait">待开放</span>
+          </div>
+          <div class="proj-info">
+            <div class="proj-title">高性能硅基MEMS传感器...</div>
+            <div class="proj-meta-line">分红模式：按天付收益，到期返本</div>
+            <div class="proj-meta-line tabular">开放时间：2025.12.12 23:00:00</div>
+          </div>
+        </a>
+        <div class="proj-progress-row">
+          <div class="proj-bar-track"><div class="proj-bar-fill"></div></div>
+          <span class="proj-pct tabular">50%</span>
+        </div>
+        <div class="proj-bottom">
+          <div class="proj-metrics">
+            <div class="metric-col">
+              <div class="metric-val highlight tabular">2.88%</div>
+              <div class="metric-lbl">项目收益</div>
+            </div>
+            <div class="metric-col center">
+              <div class="metric-val tabular">120天</div>
+              <div class="metric-lbl">投资周期</div>
+            </div>
+            <div class="metric-col right">
+              <div class="metric-val tabular">1000-50000</div>
+              <div class="metric-lbl">限投金额(USDT)</div>
+            </div>
+          </div>
+
+          <div class="countdown-strip">
+            <span class="countdown-label">开放倒计时</span>
+            <div class="countdown-boxes tabular">
+              <span class="cd-num">01</span><span>天</span>
+              <span class="cd-num">01</span><span>:</span>
+              <span class="cd-num">02</span><span>:</span>
+              <span class="cd-num">03</span>
+            </div>
+          </div>
+
+          <a class="btn-outline btn-block proj-cta-outline" href="frame_064.html">查看详情</a>
+        </div>
+      </article>
+    </main>
+
+    <nav class="bottom-tabbar" aria-label="底部主导航">
+      <a href="frame_037.html"><span class="ms">home</span><span>首页</span></a>
+      <a href="frame_051.html"><span class="ms">workspace_premium</span><span>智臻源</span></a>
+      <a class="is-active" href="frame_056.html"><span class="ms fill">trending_up</span><span>投资</span></a>
+      <a href="frame_049.html"><span class="ms">support_agent</span><span>客服</span></a>
+      <a href="frame_071.html"><span class="ms">person</span><span>我的</span></a>
+    </nav>
   </div>
-  <nav class="tabbar">
-    <a href="frame_037.html"><span class="ms fill">home</span>首页</a>
-    <a href="frame_051.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAiCAYAAAA6RwvCAAAFgUlEQVR4nM1Y+1PbRhD+7vSwjDG2MY4xxiZAwBmTN0matJOZ/tAf+k93pjNtJ31NApSUVwJxCITE2NgG2+h5nTtZsswrgdC0OyOETtrdb3e/3ZNMIGUYziOMAYTgsoVeTIlgoD+GkBrqrLD/AghDSJYxmZ7E7OQDJKKDgVvsy2aECwHFaDSPJ1PfYnx4CpRK+By5EBDGGCzLgsOAmJrAo/HHeFz4BvHPyI58fhgEluOgcdiA5ZigSh9kqJhMTmMkkcXS9gusbS1DN/RzkftCGbEcG9VGGW2rCcgERCIghCAsRXDv6kN8d+d75DPjoDRo/uwMkTPbl3Wj4RxIDgzhSvwKDNPE3kEFw4kRXM/MIKJGPGvicQ7KhoPS7gYWSwuo1MsuEO7plOycDoS5yxKVkEuNYSZ7C4N9Q64SARzioHZYg6aEEFH7QQjtASK0CXCg72P+9XOsb63BssyOV/KJQJi7FJJDuD56A4VMEZqs9UTtG6OA4eiQqQKZyp37/I/3LIHpWFjeXMTi+jxahwcBI2eRlXkgVMzkb2MqXUBI1twoCXOdoOuMr0lEhmEb4EnhgIJg+DlEVVzPFcHgYHF9Ae3D5rEy0dNAFDmI4QJCiguCP8nPwj51rz3t7foWnq78hFK5BAdO5zn3EAoU0LQwCvkZ5NOcxMfjP7YiEYqRwRzGkxMIK2G/1kfTzc8Oc7BZLeHZy99Ra1RQP6ihTwsjO5TzueCW0f1fC4VxLTeNSu0Ddvfe8w7oNkNvNhg0WcX4lWuIRmJ+NMEMeJHazMbS20U8XfoZtUZVeNtv1rGwMYe9ZhWSJIlScV2hTwBJlpAYGMRANO6CCEjPFQVFPJpCNDwA6ndBt9bioAQmM/BXaQ7z68/Q5uTrlMBhNuqNXew2yrBhdwJwdbxu4rNFU8OQJPl0IBKl6A9HoSiKiMbLhn8QPlUtvNxew+rmEnS9HRwewoZpmWJutPU2CKV+h7k2OvY8/pzGESIeoMKAACGcdM9iLrT3sf5uFc1WHeAbnWewQ3QecX9fFGpIdTMS4JhHdmHryF4kH93MiF8O4b6HoDz1lf1dtIyWT8YeEKBIJtLIpccEMRmnum+HZ4QK8rf0A1g2H27kZCAOGFpGU9SXR+Ya6maL+7OYJQAfBcGvUqkM7he/QjIxBPCZ44HtVI7PkXqzhmbrgLcc58LJHLEdG5X6DuqtPdcy7daXk06wPjqIkKodAUEwnBrF1zefIJPKdls9QFIiUeiWgY3tV9hrdOyfWBoBmaGt61h5+zfi0TgG+4f8AcUVxcYXSyKbGkWjWYNp6FBkFZP5AmaLDxHrT7hZDPDCzwZzUK7uYHvnDUz98Oz2Bfh8cPC+siV2zX1jH1RyCemRjWfj1vQ9TOYK0MIRTE8U8eDGI8T646IcwrHfbZ0ZRIBqo4L5lWco75V7uuz0TY+5l4okIz8ygdnCQ8SjCZ8n3pTkm9fa2xWMpEYxnMz4WfA54Xcaw4fqe/w69ws2t0vdbvkokGDtCRFT8Pb0PUyNFqDIilj3nOnmIXaq2whrYaQSacjekOrcNywDq6+XMPfiT9QbNb/8n/4awMVTYEw4yA7ncWv6LkaSWVDZragYcLaJV1trKFc/IJseRSKWFEPvzbsSltYWXQBBexd6Q+sxwERGcpkx3Jy+g8xQVpCXgzEsHc+X/sDi6gIM0xBqjuPgPPJxIL6IFwgBTFVUTIxN4W7xPpKxIQGmdrCHH3/7AZtbGy5bzynnAHK8ZFpIQ+FaEXeKs9BCfVhYfi740G41j7Xn5QPxJLBXRCIRTF4toE/rw/LaC9RqFYC3/RcBcgQML4+sKHBsB7ZtnftD/QIfWAEJ7Dcckmme/pb+r3379sgl/ExxOUDw+fK/AfIPC1sFX5+SWdoAAAAASUVORK5CYII=" alt="">智臻源</a>
-    <a class="is-active" href="frame_056.html"><span class="ms fill">area_chart</span>投资</a>
-    <a href="frame_049.html"><span class="ms">headset_mic</span>客服</a>
-    <a href="frame_071.html"><span class="ms fill">person</span>我的</a>
-  </nav>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

@@ -1,51 +1,128 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>049 客服（在线客服入口主 Tab 页）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 845px; min-height: 0; background: var(--bg-deep); }
-  .hero-wrap { position: relative; width: 390px; height: 479px; overflow: hidden; }
-  .hero-wrap img { display: block; width: 390px; height: 479px; object-fit: cover; }
-  .hero-wrap::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 110px;
-                      background: var(--gradient-fade-to-deep); height: 160px; }
-  .statusbar { position: absolute; left: 0; right: 0; top: 0; z-index: 2; }
-  .welcome { position: relative; z-index: 2; margin: 18px 0 0; text-align: center; font: 600 22px/32px var(--font-display); color: var(--on-primary); }
-  .cta-wrap { display: flex; justify-content: center; margin-top: 26px; }
-  .cta { width: 284px; height: 50px; display: inline-flex; align-items: center; justify-content: center; font: 600 17px/1 var(--font-body); background: var(--gradient-cta-on-deep); box-shadow: var(--shadow-glow-on-deep); }
-  .work-sep { margin: 28px 36px 0; border-top: 1px solid var(--divider-on-deep); }
-  .work-time { margin: 16px 0 0; text-align: center; font: 400 13px/20px var(--font-body); color: var(--text-on-deep-secondary); }
-  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 83px; display: flex; padding-top: 8px; background: var(--bg-deep-bar); border-top-color: var(--divider-on-deep); }
-  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; font: 400 12px/16px var(--font-body); }
-  .tabbar .ms { font-size: 24px; }
-  .tabbar .is-active { font-weight: 700; color: var(--on-primary); }
-  .tabbar .is-inactive { color: var(--text-on-deep-muted); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>049 客服（在线客服入口主 Tab 页）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .cs-hero {
+      padding: 0 16px 56px;
+    }
+    .cs-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0 6px;
+    }
+    .cs-main {
+      padding: 0 16px 24px;
+      margin-top: -42px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cs-photo-card {
+      padding: 6px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .cs-photo-frame {
+      width: 100%;
+      aspect-ratio: 444 / 388;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface-tinted);
+    }
+    .cs-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .cs-welcome-card {
+      padding: 24px 20px 22px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      box-shadow: var(--shadow-xs);
+    }
+    .cs-greeting {
+      margin: 0;
+      font: 700 21px/30px var(--font-display);
+      color: var(--text-primary);
+    }
+    .cs-cta {
+      margin-top: 20px;
+      height: 48px;
+      font-size: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .cs-hours {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-base);
+      font: 400 13px/21px var(--font-body);
+      color: var(--text-secondary);
+    }
+    .cs-hours-val {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="hero-wrap">
-    <div class="statusbar on-dark"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <img src="../assets/f049_photo.png" alt="智臻源在线客服团队">
-  </div>
+<body data-page-id="049" data-family="master_03">
+  <div class="phone-shell has-tabbar">
+    <header class="hero-navy cs-hero">
+      <div class="status-bar on-dark" style="padding-left:10px;padding-right:6px">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+      <div class="cs-brand">
+        <div class="brand-mark on-dark">
+          <span class="gem"><span class="ms fill">support_agent</span></span>
+          <span class="brand-name">智臻源</span>
+        </div>
+      </div>
+    </header>
 
-  <div class="welcome">Hi，尊敬的用户<br>欢迎联系在线客服</div>
-  <div class="cta-wrap">
-    <a class="btn-primary cta" href="frame_050.html">在线客服</a>
-  </div>
-  <div class="work-sep"></div>
-  <div class="work-time">在线客服工作时间:<br>周一至周五 08:00-20:00</div>
+    <main class="page-body cs-main">
+      <div class="cs-photo-card">
+        <div class="cs-photo-frame">
+          <img src="../assets/crops/f049_service_team.png" alt="智臻源在线客服团队">
+        </div>
+      </div>
 
-  <nav class="tabbar">
-    <a class="is-inactive" href="frame_037.html"><span class="ms fill">home</span>首页</a>
-    <a class="is-inactive" href="frame_190.html"><span class="ms fill">description</span>订单</a>
-    <a class="is-active" href="frame_049.html"><span class="ms fill">headset_mic</span>客服</a>
-    <a class="is-inactive" href="frame_071.html"><span class="ms fill">person</span>我的</a>
-  </nav>
-</div>
-<script src="../interaction.js"></script>
+      <section class="card cs-welcome-card">
+        <h1 class="cs-greeting">
+          Hi，尊敬的用户<br>
+          欢迎联系在线客服
+        </h1>
+
+        <a class="btn-primary btn-block cs-cta" href="frame_050.html">在线客服</a>
+
+        <div class="cs-hours">
+          <div>在线客服工作时间:</div>
+          <div class="cs-hours-val">周一至周五 08:00-20:00</div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-tabbar">
+      <a href="frame_020.html"><span class="ms">home</span><span>首页</span></a>
+      <a href="frame_027.html"><span class="ms">receipt_long</span><span>订单</span></a>
+      <a class="is-active" href="frame_049.html"><span class="ms">support_agent</span><span>客服</span></a>
+      <a href="frame_074.html"><span class="ms">person</span><span>我的</span></a>
+    </nav>
+  </div>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

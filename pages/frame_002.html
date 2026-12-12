@@ -1,83 +1,115 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>002 手机号登录页（初始未填写/禁用态）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 844px; }
-  .brand { position: absolute; left: 18px; top: 48px; display: flex; align-items: center; gap: 6px; }
-  .brand img { width: 37px; height: 38px; }
-  .brand span { font: 700 22px/1 var(--font-display); color: var(--primary); letter-spacing: 1px; }
-  .lang { position: absolute; left: 294px; top: 52px; width: 79px; height: 33px; border-radius: var(--radius-full);
-          background: var(--surface); border: 1px solid var(--border-card); display: flex; align-items: center; justify-content: center; gap: 3px;
-          font: 500 12px/1 var(--font-body); color: var(--text-primary); }
-  .lang .ms { font-size: 16px; }
-  .lang .ms.sm { font-size: 14px; }
-  .hero { position: absolute; left: 12px; top: 97px; width: 363px; height: 243px; }
-  .seg-login { position: absolute; left: 25px; top: 342px; width: 340px; height: 38px; display: flex;
-               background: var(--bg-page-secondary); border-radius: var(--radius-full); }
-  .seg-login a { flex: 1; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-full);
-                 font: 600 15px/1 var(--font-body); color: var(--text-secondary); border: 1px solid transparent; }
-  .seg-login a.is-active { background: var(--surface); color: var(--primary); border-color: var(--border-control); box-shadow: var(--shadow-sm); }
-  .field { position: absolute; left: 24px; width: 341px; height: 57px; border-radius: var(--radius-full);
-           background: var(--surface); border: 1px solid var(--border-control); display: flex; align-items: center; padding: 0 16px 0 18px; gap: 10px; }
-  .field .lead { color: var(--primary); font-size: 22px; }
-  .field input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 400 15px/1 var(--font-body); color: var(--text-primary); }
-  .field input::placeholder { color: var(--text-muted); }
-  .field .code { display: flex; align-items: center; gap: 2px; font: 600 16px/1 var(--font-body); color: var(--text-primary); }
-  .field .code .ms { font-size: 16px; }
-  .field .tail { color: var(--text-muted); font-size: 20px; display: inline-flex; }
-  .f1 { top: 396px; } .f2 { top: 467px; }
-  .agree { position: absolute; left: 0; right: 0; top: 541px; display: flex; align-items: center; justify-content: center; gap: 6px;
-           font: 400 13px/24px var(--font-body); color: var(--text-secondary); }
-  .agree .check { width: 20px; height: 20px; cursor: pointer; }
-  .agree u { color: var(--text-primary); text-underline-offset: 3px; cursor: pointer; }
-  .submit { position: absolute; left: 24px; top: 579px; width: 341px; height: 48px; font: 500 15px/48px var(--font-body); text-align: center; }
-  .links { position: absolute; left: 25px; right: 32px; top: 641px; display: flex; justify-content: space-between; font: 400 13px/18px var(--font-body); }
-  .links .muted { color: var(--text-secondary); margin-right: 8px; }
-  .links a { color: var(--primary); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>002 手机号登录页（初始未填写/禁用态）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .login-top { padding: 4px 24px 12px; display: flex; align-items: center; justify-content: space-between; }
+    .lang-pill {
+      height: 30px; padding: 0 12px; border-radius: var(--radius-full);
+      background: var(--surface); border: 1px solid var(--border-outline);
+      display: inline-flex; align-items: center; gap: 4px;
+      font: 500 12px/1 var(--font-body); color: var(--text-secondary);
+    }
+    .lang-pill .ms { font-size: 15px; color: var(--primary); }
+    .hero-banner {
+      margin: 4px 24px 0; height: 184px; border-radius: var(--radius-lg);
+      background: var(--gradient-primary-card); color: var(--on-primary);
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px; box-shadow: var(--shadow-card);
+    }
+    .hero-banner::before {
+      content: ""; position: absolute; inset: -30% -10% auto auto; width: 200px; height: 200px;
+      border-radius: var(--radius-full); background: radial-gradient(circle, var(--surface-glass-20), transparent 70%);
+    }
+    .hero-cluster { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+    .hero-orb {
+      width: 56px; height: 56px; border-radius: var(--radius-lg);
+      background: var(--surface-glass-20); border: 1px solid var(--on-primary-25);
+      display: flex; align-items: center; justify-content: center; color: var(--on-primary);
+    }
+    .hero-orb.main { width: 72px; height: 72px; border-radius: var(--radius-xl); background: var(--surface-glass-30); color: var(--accent); }
+    .hero-orb .ms { font-size: 28px; }
+    .hero-orb.main .ms { font-size: 38px; }
+    .hero-ai-tag {
+      padding: 3px 14px; border-radius: var(--radius-full);
+      background: var(--surface-glass-20); border: 1px solid var(--on-primary-25);
+      font: 700 14px/20px var(--font-mono); letter-spacing: 2px; color: var(--on-primary);
+    }
+    .form-area { padding: 18px 24px 28px; display: flex; flex-direction: column; gap: 14px; }
+    .area-code { display: inline-flex; align-items: center; gap: 2px; font-weight: 600; color: var(--text-primary); padding-right: 6px; border-right: 1px solid var(--divider-soft); font-variant-numeric: tabular-nums; }
+    .field-pill input { font-variant-numeric: tabular-nums; }
+    .agree-row { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+    .agree-row a { color: var(--primary); text-decoration: underline; }
+    .foot-links { display: flex; align-items: center; justify-content: space-between; font-size: 13px; margin-top: 6px; }
+    .foot-links a { color: var(--color-primary); font-weight: 600; }
+    .foot-links span a { margin-left: 6px; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+<body data-page-id="002" data-family="master_01">
+  <div class="phone-shell">
+    <div class="status-bar">
+      <span class="tabular">9:41</span>
+      <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+    </div>
 
-  <div class="brand"><img class="img" src="data:image/png;base64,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" alt="Logo"><span>智臻源</span></div>
-  <a class="lang" href="frame_016.html"><span class="ms">language</span>中文<span class="ms sm">expand_more</span></a>
+    <div class="login-top">
+      <div class="brand-mark">
+        <span class="gem"><span class="ms fill">diamond</span></span>
+        <span class="brand-name">智臻源</span>
+      </div>
+      <a class="lang-pill" href="frame_016.html">
+        <span class="ms">language</span><span>中文</span><span class="ms">expand_more</span>
+      </a>
+    </div>
 
-  <img class="img hero" src="../assets/f002_hero.png" alt="AI 购物篮插画">
+    <div class="hero-banner">
+      <div class="hero-cluster">
+        <div class="hero-orb"><span class="ms">shopping_bag</span></div>
+        <div class="hero-orb main"><span class="ms fill">smart_toy</span></div>
+        <div class="hero-orb"><span class="ms">headphones</span></div>
+      </div>
+      <div class="hero-ai-tag">AI · SMART MALL</div>
+    </div>
 
-  <div class="seg-login" data-tabs>
-    <a class="is-active" data-tab href="frame_002.html">手机号登录</a>
-    <a data-tab href="frame_003.html">邮箱账号登录</a>
+    <div class="form-area">
+      <div class="seg-tabs" data-tabs>
+        <a class="is-active" data-tab href="frame_002.html">手机号登录</a>
+        <a data-tab href="frame_003.html">邮箱账号登录</a>
+      </div>
+
+      <div class="field-pill" style="margin-top:4px">
+        <span class="ms text-brand">smartphone</span>
+        <button type="button" class="area-code"><span>+86</span><span class="ms" style="font-size:16px">expand_more</span></button>
+        <input id="login-phone" type="tel" placeholder="请输入手机号">
+        <button type="button" data-clear-input="login-phone" aria-label="清除"><span class="ms text-muted" style="font-size:18px">cancel</span></button>
+      </div>
+
+      <div class="field-pill">
+        <span class="ms text-brand">lock</span>
+        <input id="login-pwd" type="password" placeholder="请输入密码">
+        <button type="button" data-toggle-password="login-pwd" aria-label="切换密码显示"><span class="ms text-muted" style="font-size:18px">visibility_off</span></button>
+      </div>
+
+      <div class="agree-row">
+        <button type="button" class="check" data-toggle aria-label="同意协议"></button>
+        <span>阅读并同意 <a href="frame_042.html">用户服务协议</a> 和 <a href="frame_042.html">隐私政策</a></span>
+      </div>
+
+      <a class="btn-primary btn-block is-disabled" href="frame_037.html" style="margin-top:4px">登录</a>
+
+      <div class="foot-links">
+        <span class="text-secondary">没有账户? <a href="frame_004.html">创建账户</a></span>
+        <a href="frame_006.html">忘记密码?</a>
+      </div>
+    </div>
+
+    <div style="margin-top:auto" class="home-indicator"></div>
   </div>
-
-  <label class="field f1">
-    <span class="ms lead">smartphone</span>
-    <button type="button" class="code">+86<span class="ms">expand_more</span></button>
-    <input type="tel" placeholder="请输入手机号">
-    <button type="button" class="tail" aria-label="清除"><span class="ms fill">cancel</span></button>
-  </label>
-  <label class="field f2">
-    <span class="ms lead">lock</span>
-    <input id="pwd" type="password" placeholder="请输入密码">
-    <button type="button" class="tail" data-toggle-password="pwd" aria-label="显示密码"><span class="ms">visibility_off</span></button>
-  </label>
-
-  <div class="agree">
-    <span class="check" data-toggle></span>阅读并同意 <u>用户服务协议</u> 和 <u>隐私政策</u>
-  </div>
-
-  <button type="button" class="btn-primary is-disabled submit">登录</button>
-
-  <div class="links">
-    <span><span class="muted">没有账户?</span><a href="frame_004.html">创建账户</a></span>
-    <a href="frame_006.html">忘记密码?</a>
-  </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

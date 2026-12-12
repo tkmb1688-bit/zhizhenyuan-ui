@@ -1,90 +1,97 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>102 提现主页（默认投资余额态）</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { display: flex; flex-direction: column; min-height: 844px; }
-  .head { position: relative; background: var(--bg-page-secondary); padding-bottom: 14px; flex: none; }
-  .head .art { position: absolute; left: 59px; top: 15px; width: 233px; height: 92px; }
-  .head .statusbar, .head .navbar { position: relative; z-index: 1; }
-  .navbar .right a { height: 36px; padding: 0 12px; font: 600 14px/36px var(--font-body); }
-  .yeb { margin: 11px 17px 0; height: 50px; border-radius: var(--radius-md); background: var(--gradient-primary); color: var(--on-primary);
-         display: flex; align-items: center; padding: 0 14px 0 12px; position: relative; z-index: 1; }
-  .yeb img { width: 28px; height: 28px; border-radius: 6px; mix-blend-mode: lighten; }
-  .yeb .name { margin-left: 8px; font: 500 15px/20px var(--font-body); }
-  .yeb .more { margin-left: auto; display: flex; align-items: center; font: 500 15px/20px var(--font-body); }
-  .yeb .more .ms { font-size: 18px; }
-  .scroll { flex: 1; padding: 0 17px 20px; }
-  .row-h { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; height: 22px; }
-  .row-h b { font: 500 15px/22px var(--font-body); color: var(--text-primary); }
-  .row-h span { font: 400 13px/18px var(--font-body); color: var(--text-muted); }
-  .way { margin-top: 13px; height: 60px; display: flex; align-items: center; padding: 0 14px 0 12px; }
-  .way img { width: 30px; height: 30px; border-radius: var(--radius-full); clip-path: circle(44%); flex: none; }
-  .way .txt { margin-left: 10px; }
-  .way .txt div { font: 500 14px/19px var(--font-body); color: var(--text-primary); }
-  .way .txt small { display: block; font: 400 12px/16px var(--font-body); color: var(--text-muted); }
-  .way .ms { margin-left: auto; color: var(--text-muted); }
-  .amt { margin-top: 13px; padding: 18px 12px 12px; }
-  .amt .in { display: flex; align-items: center; border-bottom: 1px solid var(--border-control); padding-bottom: 8px; }
-  .amt input { flex: 1; min-width: 0; border: 0; background: transparent; font: 500 22px/30px var(--font-body); color: var(--text-primary); padding: 0; }
-  .amt input::placeholder { color: var(--text-muted); }
-  .amt input:focus { outline: none; }
-  .amt .unit { font: 600 14px/20px var(--font-body); color: var(--text-primary); }
-  .amt .sub { display: flex; justify-content: space-between; margin-top: 8px; font: 400 13px/18px var(--font-body); color: var(--text-primary); }
-  .hint { margin-top: 14px; font: 500 13px/18px var(--font-body); color: var(--primary); }
-  .rules { margin-top: 23px; padding: 12px 12px 14px; font: 400 14px/21px var(--font-body); color: var(--text-secondary); }
-  .rules p { margin: 0; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>102 提现主页（默认投资余额态）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .wd-hero { padding: 0 16px 18px; }
+    .yeb-bar {
+      margin-top: 8px; padding: 10px 14px; border-radius: var(--radius-md);
+      background: var(--surface-glass-15); border: 1px solid var(--on-primary-25);
+      display: flex; align-items: center; justify-content: space-between; color: var(--on-primary);
+    }
+    .yeb-bar .l { display: flex; align-items: center; gap: 10px; font: 600 15px/22px var(--font-body); }
+    .yeb-bar .r { display: inline-flex; align-items: center; font-size: 14px; font-weight: 500; }
+    .wd-body { flex: 1; padding: 4px 16px 0; }
+    .sec-head { margin: 18px 0 8px; display: flex; align-items: center; justify-content: space-between; }
+    .sec-head h2 { margin: 0; font: 600 16px/22px var(--font-display); }
+    .sec-head .tip { font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .method-card { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .method-card .l { display: flex; align-items: center; gap: 12px; }
+    .method-card .t { font: 600 15px/20px var(--font-body); }
+    .method-card .s { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+    .amt-card { padding: 14px 16px; }
+    .amt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-base); }
+    .amt-row .input-clean { font: 500 20px/28px var(--font-body); font-variant-numeric: tabular-nums; }
+    .amt-row .unit { font-weight: 600; }
+    .amt-sub { padding-top: 10px; font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .reward-tip { margin-top: 8px; font-size: 12px; color: var(--text-gold-on-white); }
+    .rule-card { margin-top: 12px; padding: 14px 16px; border-radius: var(--radius-lg); font-size: 13px; line-height: 21px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .rule-card p { margin: 0; }
+    .rule-card p + p { margin-top: 3px; }
+    .end-gap { height: 12px; }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="head">
-    <img class="art" src="../assets/f105_header.png" alt="">
-    <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-    <div class="navbar">
-      <div class="left"><a class="back-btn" href="frame_071.html" data-back="frame_071.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-      <div class="title">提现</div>
-      <div class="right"><a class="btn-primary" href="frame_107.html">提现记录</a></div>
-    </div>
-    <a class="yeb" href="frame_108.html">
-      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhCAYAAABX5MJvAAAGBklEQVR42r2XaWxUVRTH/+e+bei8KdN1oC0dobSlKNJaBCkulKJBEhUKAgqouIT4RVxiNBg1wRjcExM1xAQEQa01KGoEFFCUTVlKRYOILKUsAh0t3WY6M++944eZee10yjIsnmTy3rzc+87v/M+5575LGL8EccYcuRLh/zI54cmFOI+BMgDqdr1IePmCR8YcAwAbmJHfyLNyvkFGShD/BlQs9U3Gjw1uOm24kgahhHScB8JBASy65hMuzmq2g4/hHWtxYmrVDp1eW9yRjCoiWRUWeDZzQZqvRyQRy+vbgY/WVLS7RVtSSohkBksUgjenAaqigBIkjfwKMpvxiGfbo1cMIkfugELh846rDw16M66GLieEyQAzg3txwHbmGGArcPmViBbYibAbre2pYLbAvZYOoz0oY0+LJwNESFDjLOqIsxZibxOIUOMbddTXoYK4W/TROaZp4sMT1ThlOrsc9OmDiTeUPgBFPSuI6NW5EICioI+uExQVkGVAUQBZxrfNxfnvHpqIpg4NpmHAMAyYhoFQ2MKmv4qw4kh/AuSoM8K8CYW89KmSD16651qWnXqvAcoJUgmBmWML+YXZwzCwv449B/9Fq9+AIML+Y634dGMj1u5z0Hc7vKhKawjqGqsWE7b7suhvw424NAhCeWE63LqKeVOGwLSYF6z8g6yO9rg0yz0VmDuhhBfMGY7sNAcAoLw40+a8pdSDByYUYMtvp/nxRXUd6w6pGpi7mhLFy11ekPt9WWEaFFlAkQXmVRdjX2ML12w+RDAMe15cOkoH9bOenj7UBmBmGCbD32kgbFhgZiiywM3DPah5bozz+qIBK+0AusssBDRXXzwzvahycG6q/X6XU8Xz912L6wpy1ncfL+w/RJhd5aUYAAAYJmNj/UlMW7AJy9cdhr/TiPogeD06HpqQX625UtH9HaruwtSKQfzTwrE8+aZ8qEpXnJIgDMhKwR0jPVUUq484JTQHbh3RH64UJb5LCsIxXwC7/vShLWDYz/toEu4e60VZnsvW//bRZfdvf3M81754E0aWZEKWEveOFIeMaWO9GHmVZ0kM3i7MMYOzuCeAIgtUlvVD/fsTe13JiiRwQ0kmfj7kA4JBrNn5+7Lhebw0TS9ERqoDQkSCUGQBiuZfEgRPugPpTsyBJD0Iy+pSojhXR4pDTmrj0RSBylIPdq+elQlmIBzGK7W7yTuzlm5+YsPOmS9vwVuf7cNxnx+Wxd3gCcUDXIj1juS89jBVkTBmWDbGz11bD+a87iul7uCJ6+sOML7YehAb6k7yO4+NQNGAVBARZElgcG4qNE2jYLCTBS7RHIqESRU5uaTrid0wCrT+10Za9u1hNLeFzt22z7Yxnc9SHBIenliAUd407nW/iPahk80BhAzT9mVZDI46tCHOdBgwTStpCCJCltuB+fdejWmVoybF9Qv7npDm0iAJEV36FvYfa0UoGIxXQtEyJrf5jYuujdtG5OCuUc4vqqsq7rQ7aLRGNF3HpDG5yHI7wMwIm4w/j7YB4RBA1AVRu3H7qkDQuOja0NRI35g/NfvLubcPZV43xwlNw+iSXP782QoeOSTTTkVLewhn/NbnME2AqGt13HjNwDdSHMolFakiE8qLMlD+ZAYAtPPqWQnfG/5OEx9vaMDORt8URNNjK1HUX3vK7VKv6CGHmXHinwC+2t60ktvbkABxsasjGYCmliBeWv4bdh44PhWS1ON7ggjN7WF0BiO7ZciwQAAcqgQh6BKdR769/mkN4fWavVix9QghHLZViOuYq3YdpZKv+/KQ/FTU/HAEbl3BC/cNQ0FOKmQJdu9PNnrTAprOdOLVmr14e81+QiAQBxCBiL08HMbC2t3UfX2HRfpds25pW1VZmo0UhwJJXBhMJLWAP2hib0ML5i+ux4Y9RwmW1eup7NzHwChMVZmXn50xFOXFGXCoEmRJQAiCoAhUzKnFgGla6AybON7kx3tf/YV3vztACPgTok/+LBot2Opxo+9MV1u/HFfmQWGejvxsJxRFgmUxTjcH0HDSj217m/DNL3+j7vApivWBy3cgvoL2H08wmYL7D/4DAAAAAElFTkSuQmCC" alt="余额宝">
-      <span class="name">余额宝</span>
-      <span class="more">闲置资金再添利<span class="ms">chevron_right</span></span>
-    </a>
+<body data-page-id="102" data-family="master_07">
+  <div class="phone-shell">
+    <header class="hero-navy wd-hero">
+      <div class="status-bar on-dark" style="padding-left:10px;padding-right:6px">
+        <span>9:41</span>
+        <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+      </div>
+      <div class="nav-bar on-dark" style="padding:0">
+        <div class="nav-left"><a class="back-btn glass" href="frame_074.html" data-back="frame_074.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
+        <div class="nav-title">提现</div>
+        <div class="nav-right"><a class="btn-accent" href="frame_107.html">提现记录</a></div>
+      </div>
+      <a class="yeb-bar" href="frame_108.html">
+        <span class="l"><span class="icon-box glass sm"><span class="ms fill">savings</span></span>余额宝</span>
+        <span class="r">闲置资金再添利<span class="ms">chevron_right</span></span>
+      </a>
+    </header>
+
+    <main class="wd-body">
+      <div class="sec-head"><h2>提现方式</h2></div>
+      <a class="card card-lg method-card" href="frame_103.html">
+        <span class="l">
+          <span class="icon-box error round"><span class="ms">toll</span></span>
+          <span><div class="t">投资余额</div><div class="s">划转至投资余额并继续投资奖励1%</div></span>
+        </span>
+        <span class="ms text-secondary">chevron_right</span>
+      </a>
+
+      <div class="sec-head">
+        <h2>提现金额</h2>
+        <span class="tip">提现余额 10000 USDT</span>
+      </div>
+      <section class="card card-lg amt-card">
+        <div class="amt-row">
+          <input class="input-clean" type="text" inputmode="decimal" placeholder="请输入金额">
+          <span class="unit">USDT</span>
+        </div>
+        <div class="amt-sub">实际到账 0 USDT</div>
+      </section>
+      <div class="reward-tip">划转到「投资余额」继续投资 奖励1%</div>
+
+      <section class="card-tinted rule-card">
+        <p>1.提现到USDT钱包或者银行卡请先前往“个人中心”“提现管理”绑定相关信息</p>
+        <p>2.根据反洗钱法规定，第一次需通过银行卡或者支付宝成功提现一次，才能进行USDT提现</p>
+        <p>3.提现到投资余额奖励1%，当奖励金额不足0.01 USDT时不奖励，并且仅奖励到小数点后两位</p>
+        <p>4.提现到投资余额不受提现次数，提现时间和最低提现金额的限制</p>
+        <p>5.每次提现的最低金额为50 USDT</p>
+        <p>6.提现申请时间为 09:00-18:00</p>
+        <p>7.人民币提现到帐时间为72小时内，USDT提现到帐时间为48小时内</p>
+        <p>8.会员等级越高，到帐速度越快</p>
+        <p>9.会员每日可以申请提现1次(投资过的正式会员才能发起提现)</p>
+      </section>
+      <div class="end-gap"></div>
+    </main>
+    <div class="home-indicator"></div>
   </div>
-
-  <div class="scroll">
-    <div class="row-h"><b>提现方式</b></div>
-    <a class="card way" href="frame_104.html">
-      <img src="data:image/png;base64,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" alt="">
-      <div class="txt"><div>投资余额</div><small>划转至投资余额并继续投资奖励1%</small></div>
-      <span class="ms">chevron_right</span>
-    </a>
-
-    <div class="row-h"><b>提现金额</b><span>提现余额 10000 USDT</span></div>
-    <div class="card amt">
-      <div class="in"><input type="text" inputmode="decimal" placeholder="请输入金额"><span class="unit">USDT</span></div>
-      <div class="sub"><span>实际到账&nbsp; 0 USDT</span></div>
-    </div>
-    <div class="hint">划转到「投资余额」继续投资 奖励1%</div>
-
-    <div class="card rules">
-      <p>1.提现到USDT钱包或者银行卡请先前往“个人中心”“提现管理”绑定相关信息</p>
-      <p>2.根据反洗钱法规定，第一次需通过银行卡或者支付宝成功提现一次，才能进行USDT提现</p>
-      <p>3.提现到投资余额奖励1%，当奖励金额不足0.01 USDT时不奖励，并且仅奖励到小数点后两位</p>
-      <p>4.提现到投资余额不受提现次数，提现时间和最低提现金额的限制</p>
-      <p>5.每次提现的最低金额为50 USDT</p>
-      <p>6.提现申请时间为 09:00-18:00</p>
-      <p>7.人民币提现到帐时间为72小时内，USDT提现到帐时间为48小时内</p>
-      <p>8.会员等级越高，到帐速度越快</p>
-      <p>9.会员每日可以申请提现1次(投资过的正式会员才能发起提现)</p>
-    </div>
-  </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>

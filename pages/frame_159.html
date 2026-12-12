@@ -1,61 +1,175 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>159 实名认证 - 审核失败状态页</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block">
-<link rel="stylesheet" href="../theme.css">
-<style>
-  .phone { height: 845px; }
-  .body { padding: 0 17px; }
-  .badge { display: block; width: 97px; height: 102px; margin: 33px auto 0; }
-  .state { margin: 26px 0 0; text-align: center; font: 600 18px/24px var(--font-display); color: var(--text-primary); }
-  .sub { margin: 1px 0 0; text-align: center; font: 500 13px/18px var(--font-body); }
-  .sub.warn { color: var(--warning); }
-  .sub.err { color: var(--error); }
-  .info { margin-top: 17px; background: var(--surface-tinted); border-radius: var(--radius-lg); padding: 0 3px 3px; }
-  .info h2 { margin: 0; padding: 0 0 0 18px; height: 39px; font: 600 13px/39px var(--font-display); color: var(--on-surface-tinted); }
-  .info .rows { background: var(--surface); border-radius: var(--radius-md); padding: 0 9px; }
-  .info .row { height: 48px; display: flex; align-items: center; justify-content: space-between; }
-  .info .row + .row { border-top: 1px solid var(--divider-soft); }
-  .info .row span:first-child { color: var(--text-secondary); font-size: 13.5px; }
-  .info .row span:last-child { color: var(--text-primary); font-size: 13.5px; font-weight: 500; }
-  .redo { display: block; margin-top: 18px; height: 48px; font: 600 15px/46px var(--font-body); text-align: center; color: var(--text-primary); }
-  .tips { margin-top: 18px; background: var(--surface); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 12px 12px 14px; box-shadow: var(--shadow-sm); }
-  .tips p { margin: 0 0 9px; font: 400 13.5px/19px var(--font-body); color: var(--text-secondary); }
-  .tips p:last-child { margin-bottom: 0; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>159 实名认证（审核失败）</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../layout-components.css">
+  <style>
+    .kyc-state-main {
+      padding: 18px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .state-hero {
+      padding: 10px 0 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .state-emblem {
+      width: 92px;
+      height: 92px;
+      margin-bottom: 4px;
+      border-radius: var(--radius-full);
+      background: var(--surface-tinted);
+      border: 2px solid var(--color-primary);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .state-emblem .main-ic {
+      font-size: 50px;
+      color: var(--color-primary);
+    }
+    .state-corner {
+      position: absolute;
+      left: -2px;
+      bottom: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-full);
+      background: var(--color-error);
+      border: 3px solid var(--surface-card);
+      color: var(--on-error);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .state-corner .ms { font-size: 20px; }
+    .state-title {
+      margin: 0;
+      font: 700 18px/26px var(--font-display);
+      color: var(--text-primary);
+    }
+    .state-reason {
+      margin: 0;
+      font: 500 13px/20px var(--font-body);
+      color: var(--color-error);
+    }
+    .info-card {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+    }
+    .info-card-head {
+      padding: 12px 16px;
+      background: var(--surface-tinted);
+      border-bottom: 1px solid var(--border);
+      font: 600 14px/20px var(--font-display);
+      color: var(--primary);
+    }
+    .info-card-body {
+      padding: 4px 16px;
+    }
+    .info-card-body .kv-row {
+      padding: 14px 0;
+    }
+    .info-card-body .kv-row .k {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .info-card-body .kv-row .v {
+      font: 600 14px/20px var(--font-mono);
+      color: var(--text-primary);
+    }
+    .tips-card {
+      padding: 16px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+    }
+    .tips-title {
+      font: 600 13px/20px var(--font-display);
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .tips-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+  </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar"><span>9:41</span><span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
-  <div class="navbar">
-    <div class="left"><a class="back-btn" href="frame_074.html" data-back="frame_074.html" aria-label="返回"><span class="ms">chevron_left</span></a></div>
-    <div class="title">实名认证</div>
-  </div>
-  <div class="body">
-    <img class="badge" src="../assets/f159_badge.png" alt="认证状态徽章">
-    <div class="state">审核失败</div>
-    <div class="sub err">原因：原因原因后台返回文字信息</div>
-    <section class="info">
-      <h2>实名信息</h2>
-      <div class="rows">
-        <div class="row"><span>真实姓名</span><span>王*小</span></div>
-        <div class="row"><span>身份证号码</span><span>11011319**************</span></div>
+<body data-page-id="159" data-family="master_10">
+  <div class="phone-shell">
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span>
+    </div>
+
+    <div class="nav-bar">
+      <div class="nav-left">
+        <button type="button" class="back-btn light" data-back="frame_074.html" aria-label="返回">
+          <span class="ms">chevron_left</span>
+        </button>
       </div>
-    </section>
-    <a class="btn-outline redo" href="frame_156.html">重新修改</a>
-    <section class="tips">
-      <p>温馨提示：</p>
-      <p>1 实名年龄在18岁-65岁及以上才会发放推广注册奖励给推荐人，平台其它收益和奖励不受此限制</p>
-      <p>2 审核时间为客服在线的2个小时内，审核结果会显示在本页面</p>
-      <p>3 审核失败请重新提交（不超过3次）</p>
-      <p>4 审核失败请检查证件上传顺序和资料是否清晰真实</p>
-      <p>5 照片文件过大会增加上传时间，请耐心等待照片显示出来再进行下一步操作</p>
-    </section>
+      <h1 class="nav-title">实名认证</h1>
+      <div class="nav-right"></div>
+    </div>
+
+    <main class="kyc-state-main">
+      <section class="state-hero">
+        <div class="state-emblem" aria-hidden="true">
+          <span class="ms fill main-ic">person</span>
+          <span class="state-corner"><span class="ms">close</span></span>
+        </div>
+        <h2 class="state-title">审核失败</h2>
+        <p class="state-reason">原因：原因原因后台返回文字信息</p>
+      </section>
+
+      <section class="card info-card">
+        <div class="info-card-head">实名信息</div>
+        <div class="info-card-body">
+          <div class="kv-row">
+            <span class="k">真实姓名</span>
+            <span class="v">王*小</span>
+          </div>
+          <div class="kv-row">
+            <span class="k">身份证号码</span>
+            <span class="v tabular">11011319************</span>
+          </div>
+        </div>
+      </section>
+
+      <a class="btn-outline btn-block" href="frame_156.html">重新修改</a>
+
+      <section class="tips-card">
+        <div class="tips-title">温馨提示：</div>
+        <ul class="tips-list">
+          <li>1 实名年龄在18岁-65岁及以上才会发放推广注册奖励给推荐人，平台其它收益和奖励不受此限制</li>
+          <li>2 审核时间为客服在线的2个小时内，审核结果会显示在本页面</li>
+          <li>3 审核失败请重新提交（不超过3次）</li>
+          <li>4 审核失败请检查证件上传顺序和资料是否清晰真实</li>
+          <li>5 照片文件过大会增加上传时间，请耐心等待照片显示出来再进行下一步操作</li>
+        </ul>
+      </section>
+    </main>
   </div>
-</div>
-<script src="../interaction.js"></script>
+  <script src="../interaction-engine.js"></script>
 </body>
 </html>
